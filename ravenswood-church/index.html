@@ -5377,6 +5377,26 @@ function rbcAdcal(){var c=document.getElementById('adcal');if(!c)return;
   btns.forEach(function(b){b.onclick=function(){draw(b.getAttribute('data-mode'));};});
   off.hidden=true;on.hidden=false;draw(window.innerWidth<640?'AGENDA':(c.getAttribute('data-mode')||'AGENDA'));}
 rbcAdcal();
+/* Live church calendar test: add ?cal=live to the address. Reads calendar.json (built every hour from the church calendar) and fills the Home, Events and Adults event lists with the same cards. Without ?cal=live the page is unchanged. */
+(function(){
+  if(!/[?&]cal=live\b/.test(location.search))return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var tiles=['background:var(--gunmetal)','background:var(--robin);color:var(--gunmetal)'];
+  function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%2]+'"><b>'+esc(e.t)+'</b></div>';
+    return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(e.who)+'</p></div></div>';}
+  function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
+    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div><a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a></div>';}
+  fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    var ev=(j.events||[]).filter(function(e){return ymd(e.d)>=TODAY;});if(!ev.length)return;
+    var list=document.querySelector('#events .evcards.mt');if(list)list.innerHTML=ev.map(card).join('');
+    var chip=document.querySelector('#events .feedchip');if(chip)chip.textContent='From the church calendar. Updates every hour.';
+    var ad=document.getElementById('adcal');if(ad){var on=ad.querySelector('.adcal-on'),off=ad.querySelector('.adcal-off'),ph=ad.querySelector('.adcal-ph');
+      var a=ev.filter(function(e){return /adults|church|singles/.test(e.cat);}).slice(0,6);
+      var c=off&&off.querySelector('.evcards');if(!c&&off){c=document.createElement('div');c.className='evcards';off.appendChild(c);}
+      if(c&&a.length){c.innerHTML=a.map(card).join('');if(on)on.hidden=true;off.hidden=false;if(ph)ph.style.display='none';}}
+    var home=document.querySelector('.evlist[data-limit]');if(home){var n=+home.getAttribute('data-limit')||3;home.innerHTML=ev.slice(0,n).map(row).join('');}
+  }).catch(function(){});
+})();
 </script>
 <script>
 function cvgo(n){go('series-weare');var t=document.getElementById('wv'+n);if(!t)return;setTimeout(function(){t.classList.add('in');t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('hl');setTimeout(function(){t.classList.remove('hl');},2200);},60);}
