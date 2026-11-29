@@ -77,8 +77,24 @@ def long_day(d):
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else RULES["calendar_ical"]
     if re.match(r"https?://", src):
-        req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
-        data = urllib.request.urlopen(req, timeout=60).read()
+        cid = "ravenswoodbaptist%40gmail.com"
+        tries = [src,
+                 "https://calendar.google.com/calendar/ical/ravenswoodbaptist@gmail.com/public/basic.ics",
+                 f"https://calendar.google.com/calendar/ical/{cid}/public/full.ics",
+                 f"https://www.google.com/calendar/ical/{cid}/public/basic.ics",
+                 f"https://calendar.google.com/calendar/embed?src={cid}&ctz=America%2FChicago"]
+        data = None
+        for u in tries:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                body = urllib.request.urlopen(req, timeout=60).read()
+                print("OK", len(body), u)
+                if data is None and b"BEGIN:VCALENDAR" in body:
+                    data = body
+            except Exception as ex:
+                print("FAIL", u, ex)
+        if data is None:
+            sys.exit("Could not read the calendar feed")
     else:
         data = pathlib.Path(src).read_bytes()
     cal = icalendar.Calendar.from_ical(data)
