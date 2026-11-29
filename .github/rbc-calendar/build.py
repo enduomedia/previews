@@ -94,7 +94,9 @@ def main():
             except Exception as ex:
                 print("FAIL", u, ex)
         if data is None:
-            sys.exit("Could not read the calendar feed")
+            # Keep the last good calendar.json and try again next hour.
+            print("Could not read the calendar feed. The calendar may not be public yet.")
+            return
     else:
         data = pathlib.Path(src).read_bytes()
     cal = icalendar.Calendar.from_ical(data)
