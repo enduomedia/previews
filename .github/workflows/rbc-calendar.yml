@@ -20,7 +20,7 @@ jobs:
       - run: python .github/rbc-calendar/build.py
       - name: Save if changed
         run: |
-          git add -A ravenswood-church/calendar.json ravenswood-church/img/cal
+          git add -A ravenswood-church
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "Enduo Media"
           git config user.email "brittany@enduo.media"

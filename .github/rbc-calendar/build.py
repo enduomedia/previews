@@ -41,14 +41,14 @@ def clean_dashes(s):
     """Swap separator dashes for a colon (outside parentheses) or a comma (inside)."""
     s = re.sub(r"\s+", " ", str(s)).strip()
     out, depth = [], 0
-    for p in re.split(r"(\s+[–—-]\s+|[–—]|\(|\))", s):
+    for p in re.split(r"(\s+[\u2013\u2014-]\s+|[\u2013\u2014]|\(|\))", s):
         if p == "(":
             depth += 1
             out.append(p)
         elif p == ")":
             depth = max(0, depth - 1)
             out.append(p)
-        elif p and re.fullmatch(r"\s+[–—-]\s+|[–—]", p):
+        elif p and re.fullmatch(r"\s+[\u2013\u2014-]\s+|[\u2013\u2014]", p):
             out.append(", " if depth else ": ")
         else:
             out.append(p)
