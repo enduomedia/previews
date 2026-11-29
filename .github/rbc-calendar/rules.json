@@ -1,35 +1,16 @@
 {
-  "_how_this_works": "Every hour the calendar job reads the public RBC Ministry Main calendar and writes ravenswood-church/calendar.json. An event is skipped when its title contains any word or phrase in hide_if_title_has (not case sensitive). Images are picked from the first image_rules entry whose words appear in the title. Categories drive the Events page filter buttons.",
-  "calendar_ical": "https://calendar.google.com/calendar/ical/ravenswoodbaptist%40gmail.com/public/basic.ics",
+  "_how_this_works": "Every hour the calendar job reads the church's PUBLIC Website Calendar and writes ravenswood-church/calendar.json. Only a calendar made just for the website goes in calendar_id. Never put RBC Ministry Main here. Each event uses its own attached graphic (or an image link in its description) and the first other link in the description becomes its Register or More Info button. Events with no graphic show a title tile. hide_if_title_has is a safety net only.",
+  "calendar_id": "",
   "days_ahead": 120,
   "max_events": 60,
   "hide_if_title_has": [
     "vacation", "out of office", "ooo", "pto", "day off", "sick",
     "birthday", "bday", "anniversary",
-    "staff", "board", "deacon meeting", "elder", "meeting", "budget",
+    "staff", "board", "deacon meeting", "elders meeting", "meeting", "budget",
     "property", "install", "maintenance", "repair", "cleaning", "custodial",
     "rehearsal", "practice",
     "offices closed", "office closed",
-    "sermon series", "regular sunday pm events", "kids church sunday am",
-    "busy", "private", "tentative", "tbd", "hold"
-  ],
-  "image_rules": [
-    {"has": ["christmas eve"], "img": "img/x_eve.jpg", "alt": "Christmas Eve Candlelight artwork"},
-    {"has": ["carol"], "img": "img/x_carols.jpg", "alt": "Carols at Ravenswood artwork"},
-    {"has": ["christmas story"], "img": "img/x_matter.jpg?v=2", "alt": "Christmas at Ravenswood artwork"},
-    {"has": ["christmas at ravenswood"], "img": "img/x_main.jpg", "alt": "Christmas at Ravenswood artwork"},
-    {"has": ["thanksgiving service"], "img": "img/e_thanks.jpg", "alt": "Thanksgiving Service graphic"},
-    {"has": ["campus improvement", "work day", "workday"], "img": "img/e_campus.jpg", "alt": "Campus Improvement Day graphic"},
-    {"has": ["baptism"], "img": "img/ph_baptism_2.jpg", "alt": "A baptism at Ravenswood"},
-    {"has": ["marriage"], "img": "img/mw_2026.jpg", "alt": "Marriage Weekend at Ravenswood"},
-    {"has": ["easter", "sunrise", "good friday"], "img": "img/e26_sunrise.jpg", "alt": "Easter at Ravenswood"},
-    {"has": ["vbs", "vacation bible school"], "img": "img/vbs26_1.jpg", "alt": "Vacation Bible School at Ravenswood"},
-    {"has": ["teen girls"], "img": "img/y_girls.jpg", "alt": "Ravenswood Youth girls"},
-    {"has": ["teen camp", "youth", "winter retreat"], "img": "img/y_camp.jpg", "alt": "Ravenswood Youth"},
-    {"has": ["awana"], "img": "img/aw_6497.jpg", "alt": "Awana at Ravenswood"},
-    {"has": ["kids church", "kids' church", "bonus sunday", "petting zoo"], "img": "img/p_kids.jpg", "alt": "Kids at Ravenswood"},
-    {"has": ["group"], "img": "img/ph_smallgroup_1.jpg", "alt": "A small group at Ravenswood"},
-    {"has": ["lord's supper", "communion", "worship"], "img": "img/p_worship.jpg", "alt": "Worship at Ravenswood"}
+    "busy", "private", "tentative", "tbd"
   ],
   "categories": [
     {"cat": "kids", "label": "Ravenswood Kids", "has": ["kids", "awana", "vbs", "bonus sunday", "petting zoo", "nativity"]},

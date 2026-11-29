@@ -16,11 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install icalendar recurring-ical-events
+      - run: pip install icalendar recurring-ical-events pillow
       - run: python .github/rbc-calendar/build.py
       - name: Save if changed
         run: |
-          git add ravenswood-church/calendar.json
+          git add -A ravenswood-church/calendar.json ravenswood-church/img/cal
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "Enduo Media"
           git config user.email "brittany@enduo.media"

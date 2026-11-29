@@ -1875,6 +1875,8 @@ section.kvbs{margin-top:-56px;margin-bottom:-56px;}
 .adcal-ph h3{font-size:32px;}
 .adcal-ph p{margin:6px 0 12px;color:#5b5e64;}
 .adcal .evcards{margin-top:22px;}
+.evcard .evloc{font-size:14px;opacity:.75;margin-top:4px;}
+.evcard .evbtn{margin-top:14px;}
 .adcal-tog{display:flex;gap:0;margin-bottom:14px;}
 .adcal-tog button{font-family:'RBCHead',sans-serif;font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--gunmetal);border:2px solid var(--gunmetal);padding:9px 20px;cursor:pointer;border-radius:0;}
 .adcal-tog button+button{border-left:0;}
@@ -5383,9 +5385,10 @@ rbcAdcal();
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tiles=['background:var(--gunmetal)','background:var(--robin);color:var(--gunmetal)'];
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%2]+'"><b>'+esc(e.t)+'</b></div>';
-    return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3><p>'+esc(e.who)+'</p></div></div>';}
+    var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'');
+    return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
-    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div><a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a></div>';}
+    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a>')+'</div>';}
   fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
     var ev=(j.events||[]).filter(function(e){return ymd(e.d)>=TODAY;});if(!ev.length)return;
     var list=document.querySelector('#events .evcards.mt');if(list)list.innerHTML=ev.map(card).join('');
