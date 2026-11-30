@@ -231,10 +231,11 @@ def main():
         links = [u for u in links if not (drive_id(u) and drive_id(u) in att_ids)]
         loc = clean_dashes(str(ev.get("LOCATION", "")).strip())
         blurb = clean_dashes(text.split("\n")[0])[:220] if text else ""
-        if blurb.strip().lower() == title.strip().lower():
+        same = lambda a: re.sub(r"[^a-z0-9]", "", a.lower()) == re.sub(r"[^a-z0-9]", "", title.lower())
+        if same(blurb):
             blurb = ""
         full = "\n".join(clean_dashes(l) for l in text.split("\n")) if text else ""
-        if full.strip().lower() == title.strip().lower():
+        if same(full):
             full = ""
         item = {
             "t": title,
