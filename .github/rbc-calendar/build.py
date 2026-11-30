@@ -225,8 +225,14 @@ def main():
             if img:
                 break
 
+        # Google Calendar can repeat an attached graphic as a link in the description.
+        # That is the graphic, not a page, so it never becomes the card's button.
+        att_ids = {drive_id(u) for u in att_imgs if drive_id(u)}
+        links = [u for u in links if not (drive_id(u) and drive_id(u) in att_ids)]
         loc = clean_dashes(str(ev.get("LOCATION", "")).strip())
         blurb = clean_dashes(text.split("\n")[0])[:220] if text else ""
+        if blurb.strip().lower() == title.strip().lower():
+            blurb = ""
         item = {
             "t": title,
             "start": start_iso,
