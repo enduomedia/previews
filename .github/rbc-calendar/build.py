@@ -233,6 +233,9 @@ def main():
         blurb = clean_dashes(text.split("\n")[0])[:220] if text else ""
         if blurb.strip().lower() == title.strip().lower():
             blurb = ""
+        full = "\n".join(clean_dashes(l) for l in text.split("\n")) if text else ""
+        if full.strip().lower() == title.strip().lower():
+            full = ""
         item = {
             "t": title,
             "start": start_iso,
@@ -242,6 +245,7 @@ def main():
             "cat": cat["cat"],
             "who": cat["label"],
             "about": blurb,
+            "desc": full[:1500],
             "loc": loc,
             "img": img,
             "alt": f"{title} graphic" if img else None,

@@ -1919,6 +1919,23 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .rbcbox-ft a{color:var(--gunmetal);font-weight:700;}
 @media(max-width:640px){.rbcbox{padding:0;}.rbcbox-dlg{width:100%;height:100%;height:100dvh;}.rbcbox-hd{padding:10px 10px 10px 16px;}.rbcbox-hd h2{font-size:24px;}.rbcbox-ft{padding:10px 16px calc(12px + env(safe-area-inset-bottom));}}
 @media(prefers-reduced-motion:reduce){.rbcbox-scrim,.rbcbox-dlg{transition:none;}}
+/* ===== Event details lightbox ===== */
+.evcard.more{cursor:pointer;transition:border-color .2s ease;}
+.evcard.more:hover,.evcard.more:focus-visible{border-color:var(--gunmetal);}
+.evcard.more:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+.evmore{display:inline-block;margin-top:10px;font-family:'RBCHead',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--crimson);border-bottom:2px solid currentColor;line-height:1.3;}
+.evbox .rbcbox-dlg{height:auto;max-height:88vh;width:min(720px,100%);}
+.evbox .rbcbox-hd h2{font-size:28px;}
+.evbox-bd{overflow:auto;-webkit-overflow-scrolling:touch;}
+.evbox-img{aspect-ratio:16/9;background:var(--gunmetal);}
+.evbox-img img{display:block;width:100%;height:100%;object-fit:cover;}
+.evbox-in{padding:22px 26px 28px;}
+.evbox-when{font-family:'RBCHead',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--gunmetal);}
+.evbox-loc,.evbox-who{font-size:15.5px;color:#5b5e64;margin-top:2px;}
+.evbox-desc{margin-top:16px;}
+.evbox-desc p{margin:0 0 12px;font-size:17px;line-height:1.6;}
+.evbox-in .btn{margin-top:8px;}
+@media(max-width:640px){.evbox .rbcbox-dlg{height:auto;max-height:100dvh;}.evbox-in{padding:18px 18px calc(24px + env(safe-area-inset-bottom));}}
 
 /* ===== Item 5: core values bands, We Are Ravenswood, reveals, next steps cards ===== */
 .cvhint{margin-top:14px;font-size:16px;color:#5b5e64;max-width:760px;}
@@ -5345,6 +5362,13 @@ arm();var o=new MutationObserver(function(){arm()});o.observe(document.body,{att
     <div class="rbcbox-ft"><span class="pdfnote">Yet Not I, But Christ. Print it, fold it and keep it in your Bible.</span><span class="pdfacts"><a href="files/ravenswood-2026-bible-reading-plan.pdf" target="_blank" rel="noopener">Open in a new tab</a><a class="btn btn-red" href="files/ravenswood-2026-bible-reading-plan.pdf" download="Ravenswood 2026 Bible Reading Plan.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>Download PDF</span></a></span></div>
   </div>
 </div>
+<div id="evbox" class="rbcbox evbox" hidden>
+  <div class="rbcbox-scrim" data-evclose></div>
+  <div class="rbcbox-dlg" role="dialog" aria-modal="true" aria-labelledby="evbox-t">
+    <div class="rbcbox-hd"><h2 id="evbox-t">Event</h2><button type="button" class="rbcbox-x" data-evclose aria-label="Close event details">&times;</button></div>
+    <div class="evbox-bd" id="evbox-bd"></div>
+  </div>
+</div>
 <div id="rbcbox" class="rbcbox" hidden>
   <div class="rbcbox-scrim" data-rbcclose></div>
   <div class="rbcbox-dlg" role="dialog" aria-modal="true" aria-labelledby="rbcbox-t">
@@ -5410,7 +5434,28 @@ rbcAdcal();
   var tiles=['background:var(--crimson);color:#fff','background:var(--gunmetal);color:#fff','background:var(--robin);color:var(--gunmetal)','background:var(--platinum);color:var(--gunmetal)'];
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
     var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'');
+    if(e.desc){var k=EVS.push(e)-1;
+      return '<div class="evcard more" data-ev="'+k+'" role="button" tabindex="0" aria-haspopup="dialog" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'<span class="evmore">Read more</span></div></div>';}
     return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
+  /* Event details lightbox: a card whose event has a description opens it. */
+  var EVS=[],evb=document.getElementById('evbox'),evLast=null,evT=null;
+  function evOpen(e,trig){if(!evb)return;clearTimeout(evT);evLast=trig||document.activeElement;
+    document.getElementById('evbox-t').textContent=e.t;
+    var x=(e.img?'<div class="evbox-img"><img src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'')+'<div class="evbox-in"><div class="evbox-when">'+esc(e.long||e.lab)+'</div>'+(e.loc?'<div class="evbox-loc">'+esc(e.loc)+'</div>':'')+'<div class="evbox-who">'+esc(e.who)+'</div><div class="evbox-desc">'+String(e.desc).split(/\n+/).map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'</div>'+(e.link?'<a class="btn btn-red" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'')+'</div>';
+    document.getElementById('evbox-bd').innerHTML=x;evb.hidden=false;document.documentElement.classList.add('rbc-lock');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){evb.classList.add('open');});});evb.querySelector('.rbcbox-x').focus();}
+  function evClose(){if(!evb||evb.hidden)return;evb.classList.remove('open');document.documentElement.classList.remove('rbc-lock');
+    evT=setTimeout(function(){evb.hidden=true;document.getElementById('evbox-bd').innerHTML='';},260);
+    if(evLast&&evLast.focus){try{evLast.focus({preventScroll:true});}catch(er){evLast.focus();}}evLast=null;}
+  document.addEventListener('click',function(ev){
+    var c=ev.target.closest&&ev.target.closest('[data-evclose]');if(c&&evb&&evb.contains(c)){ev.preventDefault();evClose();return;}
+    if(ev.target.closest&&ev.target.closest('a,button'))return;
+    var cd=ev.target.closest&&ev.target.closest('.evcard.more[data-ev]');if(cd&&EVS[+cd.getAttribute('data-ev')])evOpen(EVS[+cd.getAttribute('data-ev')],cd);});
+  document.addEventListener('keydown',function(ev){
+    if(evb&&!evb.hidden){if(ev.key==='Escape'||ev.key==='Esc'){ev.preventDefault();evClose();return;}
+      if(ev.key==='Tab'){var f=[].slice.call(evb.querySelectorAll('button,a[href]'));if(!f.length)return;var a=f[0],z=f[f.length-1];
+        if(!evb.contains(document.activeElement)){ev.preventDefault();a.focus();}else if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus();}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus();}}return;}
+    if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches('.evcard.more[data-ev]')){ev.preventDefault();var cd=document.activeElement;evOpen(EVS[+cd.getAttribute('data-ev')],cd);}});
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
     return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a>')+'</div>';}
   fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
