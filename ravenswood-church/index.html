@@ -3071,9 +3071,9 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
         <p class="pv-hint">Sunday Morning Worship is at 10:30 AM.</p>
         <select id="pv-date" required><option value="">Select a Sunday...</option></select>
         <label>Who's coming with you?</label>
-        <p class="pv-hint">Add children from the nursery through 6th grade so we can have them ready to check in to the Nursery or Kids' Church.</p>
+        <p class="pv-hint">Add any other adults coming with you, so we can watch for you.</p>
         <div id="pv-people"></div>
-        <div class="pv-add"><button type="button" onclick="pvAdd('adult')">+ Add adult</button><button type="button" onclick="pvAdd('child')">+ Add child</button></div>
+        <div class="pv-add"><button type="button" onclick="pvAdd('adult')">+ Add adult</button></div>
         <label for="pv-heard">How did you hear about us?</label>
         <select id="pv-heard" onchange="document.getElementById('pv-heard-other').style.display=this.value==='Other'?'block':'none'"><option value="">Select...</option><option>A friend or family member</option><option>Drove or walked by</option><option>Online search</option><option>Social media</option><option>Ravenswood Christian School</option><option>Other</option></select>
         <input id="pv-heard-other" placeholder="Tell us how" style="display:none;margin-top:10px">
@@ -3099,7 +3099,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
         var g=function(id){var e=document.getElementById(id);return e?e.value.trim():'';},msg=document.getElementById('pv-msg'),btn=document.getElementById('pv-btn');
         var say=function(t,bad){msg.textContent=t;msg.className='pv-msg'+(bad?' bad':' ok');};
         var d={first:g('pv-first'),last:g('pv-last'),email:g('pv-email'),phone:g('pv-phone'),sunday:g('pv-date'),people:[],heard:g('pv-heard'),heard_other:g('pv-heard')==='Other'?g('pv-heard-other'):'',access:g('pv-access'),access_more:g('pv-access')==='Yes'?g('pv-access-detail'):'',bible:g('pv-bible'),question:g('pv-q'),website:g('pv-hpx')};
-        [].forEach.call(document.querySelectorAll('#pv-people .pv-person'),function(p){var o={type:p.dataset.type==='child'?'child':'adult',first:'',last:'',birthdate:'',grade:'',notes:''};[].forEach.call(p.querySelectorAll('[data-k]'),function(e){o[e.dataset.k]=e.value.trim();});if(o.first||o.last)d.people.push(o);});
+        [].forEach.call(document.querySelectorAll('#pv-people .pv-person'),function(p){var o={type:'adult',first:'',last:'',birthdate:'',grade:'',notes:''};[].forEach.call(p.querySelectorAll('[data-k]'),function(e){o[e.dataset.k]=e.value.trim();});if(o.first||o.last)d.people.push(o);});
         var miss=[];if(!d.first)miss.push('first name');if(!d.last)miss.push('last name');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))miss.push('a valid email');if(!d.sunday)miss.push('which Sunday');
         if(miss.length){say('Please add '+miss.join(', ')+'.',true);return false;}
         var fallback="Sorry, something went wrong on our end. Please email hello@ravenswood.church and we'll make sure we're ready for you.";
@@ -5127,10 +5127,10 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
   <div class="pagehead dark"><div class="wrap"><div class="eyebrow">Legal</div><h1>Privacy Policy</h1><p>How Ravenswood Baptist Church handles the information you share with us.</p></div></div>
   <section>
     <div class="wrap narrow legal">
-      <p class="lupd">Last updated November 23, 2026</p>
+      <p class="lupd">Last updated November 30, 2026</p>
       <h2>Information You Share With Us</h2>
       <p>We only collect information you choose to give us. Our website forms are Plan a Visit, the Digital Connect Card, the Digital Next Steps Card, the Prayer Card and the Contact form. Depending on the form, you may share your name, email, phone number, mailing address, the Sunday you plan to visit, how you heard about us, the ministries you'd like to hear about, your next step of faith, a prayer request or a message.</p>
-      <p>On Plan a Visit, a parent or guardian can add the children coming along, with each child's name, birthdate, grade and any allergies, so we can have them ready for the Nursery or Kids' Church. You can also tell us about any accessibility needs so we can help.</p>
+      <p>On Plan a Visit, you can add the other adults coming with you and tell us about any accessibility needs so we can help.</p>
       <p>A few sign-ups, like group sign-ups, Discipleship and Coffee With Pastor, open a form from Breeze right on our site. Others, like Awana, open Breeze in a new tab. What you enter there goes directly to Breeze.</p>
       <h2>Where It Goes</h2>
       <p>Form submissions are sent to our church office at <a href="mailto:hello@ravenswood.church">hello@ravenswood.church</a> and may be kept in Breeze, the church management system we use for our church family's contact information, groups and kids' check-in. Only church staff and ministry leaders who need it to care for you can see it.</p>
@@ -5153,7 +5153,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <h2>Sharing</h2>
       <p>We never sell or rent your personal information. We share it only with the people and services needed to respond to you, or when required by law.</p>
       <h2>Children</h2>
-      <p>This website is meant for adults. We don't knowingly collect information directly from children under 13. Children's details on Plan a Visit and ministry sign-ups should come from a parent or guardian. If you believe a child has sent us information, contact us and we will delete it.</p>
+      <p>This website is meant for adults. We don't knowingly collect information directly from children under 13. Children's details on ministry sign-ups should come from a parent or guardian. If you believe a child has sent us information, contact us and we will delete it.</p>
       <h2>Your Choices</h2>
       <p>You can ask us to update or remove your information at any time by contacting the church office.</p>
       <h2>Changes to This Policy</h2>
