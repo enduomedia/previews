@@ -5383,8 +5383,8 @@ rbcAdcal();
 (function(){
   if(/[?&]cal=off\b/.test(location.search))return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var tiles=['background:var(--gunmetal)','background:var(--robin);color:var(--gunmetal)'];
-  function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%2]+'"><b>'+esc(e.t)+'</b></div>';
+  var tiles=['background:var(--crimson);color:#fff','background:var(--gunmetal);color:#fff','background:var(--robin);color:var(--gunmetal)','background:var(--platinum);color:var(--gunmetal)'];
+  function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
     var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'');
     return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
