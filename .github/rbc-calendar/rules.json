@@ -32,7 +32,11 @@
     "busy",
     "private",
     "tentative",
-    "tbd"
+    "tbd",
+    "no awana",
+    "no pm events",
+    "no sunday pm",
+    "blocked"
   ],
   "categories": [
     {
