@@ -5436,7 +5436,7 @@ rbcAdcal();
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
     var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'';
     var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
-    var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
+    var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
       return '<div class="evcard more" data-ev="'+k+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
     return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
