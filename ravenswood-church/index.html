@@ -5379,9 +5379,9 @@ function rbcAdcal(){var c=document.getElementById('adcal');if(!c)return;
   btns.forEach(function(b){b.onclick=function(){draw(b.getAttribute('data-mode'));};});
   off.hidden=true;on.hidden=false;draw(window.innerWidth<640?'AGENDA':(c.getAttribute('data-mode')||'AGENDA'));}
 rbcAdcal();
-/* Live church calendar test: add ?cal=live to the address. Reads calendar.json (built every hour from the church calendar) and fills the Home, Events and Adults event lists with the same cards. Without ?cal=live the page is unchanged. */
+/* Live church calendar: on by default. Reads calendar.json (built every hour from RBC Web Events) and fills the Home, Events and Adults event lists with the same cards. Add ?cal=off to the address to see the old placeholder events. */
 (function(){
-  if(!/[?&]cal=live\b/.test(location.search))return;
+  if(/[?&]cal=off\b/.test(location.search))return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tiles=['background:var(--gunmetal)','background:var(--robin);color:var(--gunmetal)'];
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%2]+'"><b>'+esc(e.t)+'</b></div>';
