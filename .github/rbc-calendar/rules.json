@@ -3,8 +3,7 @@
   "calendar_id": "c_d210ea75b13f13239975df9532c0717dd4b2b3d2bba0745475e3796104842223@group.calendar.google.com",
   "days_ahead": 120,
   "max_events": 60,
-  "hide_if_title_has": [],
-  "_paused_hide_if_title_has": [
+  "hide_if_title_has": [
     "vacation",
     "out of office",
     "ooo",
@@ -35,7 +34,6 @@
     "tentative",
     "tbd"
   ],
-  "_paused_note": "Paused November 30, 2026 so the church can see everything on RBC Web Events. To turn the safety net back on, move this list back into hide_if_title_has.",
   "categories": [
     {
       "cat": "kids",
