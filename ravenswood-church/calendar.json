@@ -9,35 +9,10 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
-  },
-  {
-   "t": "Ministry Christmas Parties (PM)",
-   "start": "2026-12-06",
-   "d": "2026-12-06",
-   "lab": "Sun, Dec 6",
-   "long": "Sunday, December 6",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "God's Story, My Hope Giveaway",
-   "start": "2026-12-06",
-   "d": "2026-12-06",
-   "lab": "Sun, Dec 6",
-   "long": "Sunday, December 6",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "loc": "",
-   "img": "img/cal/06305becf192.jpg",
-   "alt": "God's Story, My Hope Giveaway graphic"
   },
   {
    "t": "Kids Church Sunday AM",
@@ -48,6 +23,35 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "God's Story, Our Hope Book",
+   "start": "2026-12-06",
+   "d": "2026-12-06",
+   "lab": "Sun, Dec 6",
+   "long": "Sunday, December 6",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "God's Story, My Hope Giveaway",
+   "desc": "God's Story, My Hope Giveaway\nOne free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "loc": "",
+   "img": "img/cal/06305becf192.jpg",
+   "alt": "God's Story, Our Hope Book graphic"
+  },
+  {
+   "t": "Ministry Christmas Parties (PM)",
+   "start": "2026-12-06",
+   "d": "2026-12-06",
+   "lab": "Sun, Dec 6",
+   "long": "Sunday, December 6",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -61,6 +65,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -74,11 +79,26 @@
    "cat": "adults",
    "who": "Ravenswood Adults",
    "about": "Ladies' Christmas Cookie Fellowship",
+   "desc": "Ladies' Christmas Cookie Fellowship",
    "loc": "",
    "img": null,
    "alt": null,
    "link": "https://drive.google.com/open?id=1nwOC8ltY7SbZOBd2ceBLjtar-po64Sip&usp=drive_fs",
    "btn": "More Info"
+  },
+  {
+   "t": "God's Story, Our Hope Book",
+   "start": "2026-12-13",
+   "d": "2026-12-13",
+   "lab": "Sun, Dec 13",
+   "long": "Sunday, December 13",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "God's Story, My Hope Giveaway",
+   "desc": "God's Story, My Hope Giveaway\nOne free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "loc": "",
+   "img": "img/cal/06305becf192.jpg",
+   "alt": "God's Story, Our Hope Book graphic"
   },
   {
    "t": "Baptism Sunday",
@@ -89,6 +109,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -102,6 +123,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -115,6 +137,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -128,9 +151,24 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "Goats, Sheep, Donkeys",
+   "desc": "Goats, Sheep, Donkeys",
    "loc": "",
    "img": null,
    "alt": null
+  },
+  {
+   "t": "God's Story, Our Hope Book",
+   "start": "2026-12-20",
+   "d": "2026-12-20",
+   "lab": "Sun, Dec 20",
+   "long": "Sunday, December 20",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "God's Story, My Hope Giveaway",
+   "desc": "God's Story, My Hope Giveaway\nOne free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "loc": "",
+   "img": "img/cal/06305becf192.jpg",
+   "alt": "God's Story, Our Hope Book graphic"
   },
   {
    "t": "Pastor's Christmas Story",
@@ -141,6 +179,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -154,9 +193,24 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
+  },
+  {
+   "t": "God's Story, Our Hope Book",
+   "start": "2026-12-27",
+   "d": "2026-12-27",
+   "lab": "Sun, Dec 27",
+   "long": "Sunday, December 27",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "God's Story, My Hope Giveaway",
+   "desc": "God's Story, My Hope Giveaway\nOne free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "loc": "",
+   "img": "img/cal/06305becf192.jpg",
+   "alt": "God's Story, Our Hope Book graphic"
   },
   {
    "t": "AM Lord's Supper",
@@ -167,6 +221,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -180,6 +235,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -193,6 +249,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -206,6 +263,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -219,6 +277,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -232,6 +291,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -245,6 +305,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -258,6 +319,7 @@
    "cat": "singles",
    "who": "Ravenswood Singles",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -271,6 +333,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -284,6 +347,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -297,6 +361,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -310,6 +375,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -323,6 +389,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -336,6 +403,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -349,6 +417,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -362,6 +431,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -375,6 +445,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -388,6 +459,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -401,6 +473,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -414,6 +487,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -427,6 +501,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -440,6 +515,7 @@
    "cat": "singles",
    "who": "Ravenswood Singles",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -453,6 +529,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -466,6 +543,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -479,6 +557,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -492,6 +571,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -505,6 +585,7 @@
    "cat": "adults",
    "who": "Ravenswood Adults",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -518,6 +599,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -531,6 +613,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -544,19 +627,7 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Baptism Sunday",
-   "start": "2027-03-14",
-   "d": "2027-03-14",
-   "lab": "Sun, Mar 14",
-   "long": "Sunday, March 14",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -570,6 +641,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -583,6 +655,21 @@
    "cat": "youth",
    "who": "Ravenswood Youth",
    "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Baptism Sunday",
+   "start": "2027-03-14",
+   "d": "2027-03-14",
+   "lab": "Sun, Mar 14",
+   "long": "Sunday, March 14",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -596,6 +683,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -609,6 +697,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -622,19 +711,7 @@
    "cat": "church",
    "who": "Whole Church",
    "about": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Sunrise Service",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -648,6 +725,21 @@
    "cat": "singles",
    "who": "Ravenswood Singles",
    "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Sunrise Service",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -661,6 +753,7 @@
    "cat": "kids",
    "who": "Ravenswood Kids",
    "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
