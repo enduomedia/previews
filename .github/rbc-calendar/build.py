@@ -106,9 +106,9 @@ def parse_description(raw):
             urls.append(u)
     text = re.sub(r"https?://\S+", "", s)
     text = "\n".join(l.strip() for l in text.splitlines() if l.strip())
-    imgs = [u for u in urls if IMG_EXT.search(u) or drive_id(u)]
-    links = [u for u in urls if u not in imgs]
-    return text, imgs, links
+    # Graphics come only from the event's paperclip attachment. Every link in the
+    # description is a page link (the first one becomes the card's button).
+    return text, [], urls
 
 
 def fetch_image(url):
@@ -175,7 +175,8 @@ def main():
         raw = str(ev.get("SUMMARY", "")).strip()
         if not raw:
             continue
-        if str(ev.get("CLASS", "")).upper() in ("PRIVATE", "CONFIDENTIAL") or str(ev.get("STATUS", "")).upper() == "CANCELLED":
+        # An event set to Private in Google Calendar shows to the public only as "Busy".
+        if str(ev.get("CLASS", "")).upper() in ("PRIVATE", "CONFIDENTIAL") or str(ev.get("STATUS", "")).upper() == "CANCELLED" or raw.lower() == "busy":
             hidden.append(raw)
             continue
         if has_any(raw, RULES["hide_if_title_has"]):

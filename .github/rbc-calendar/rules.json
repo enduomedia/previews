@@ -3,21 +3,95 @@
   "calendar_id": "c_d210ea75b13f13239975df9532c0717dd4b2b3d2bba0745475e3796104842223@group.calendar.google.com",
   "days_ahead": 120,
   "max_events": 60,
-  "hide_if_title_has": [
-    "vacation", "out of office", "ooo", "pto", "day off", "sick",
-    "birthday", "bday", "anniversary",
-    "staff", "board", "deacon meeting", "elders meeting", "meeting", "budget",
-    "property", "install", "maintenance", "repair", "cleaning", "custodial",
-    "rehearsal", "practice",
-    "offices closed", "office closed",
-    "busy", "private", "tentative", "tbd"
+  "hide_if_title_has": [],
+  "_paused_hide_if_title_has": [
+    "vacation",
+    "out of office",
+    "ooo",
+    "pto",
+    "day off",
+    "sick",
+    "birthday",
+    "bday",
+    "anniversary",
+    "staff",
+    "board",
+    "deacon meeting",
+    "elders meeting",
+    "meeting",
+    "budget",
+    "property",
+    "install",
+    "maintenance",
+    "repair",
+    "cleaning",
+    "custodial",
+    "rehearsal",
+    "practice",
+    "offices closed",
+    "office closed",
+    "busy",
+    "private",
+    "tentative",
+    "tbd"
   ],
+  "_paused_note": "Paused November 30, 2026 so the church can see everything on RBC Web Events. To turn the safety net back on, move this list back into hide_if_title_has.",
   "categories": [
-    {"cat": "kids", "label": "Ravenswood Kids", "has": ["kids", "awana", "vbs", "bonus sunday", "petting zoo", "nativity"]},
-    {"cat": "youth", "label": "Ravenswood Youth", "has": ["youth", "teen"]},
-    {"cat": "singles", "label": "Ravenswood Singles", "has": ["singles", "college"]},
-    {"cat": "adults", "label": "Ravenswood Adults", "has": ["ladies", "women", "men's", "mens", "marriage", "adults", "cookie", "senior"]},
-    {"cat": "church serve", "label": "Serve Together", "has": ["campus improvement", "work day", "workday", "serve"]}
+    {
+      "cat": "kids",
+      "label": "Ravenswood Kids",
+      "has": [
+        "kids",
+        "awana",
+        "vbs",
+        "bonus sunday",
+        "petting zoo",
+        "nativity"
+      ]
+    },
+    {
+      "cat": "youth",
+      "label": "Ravenswood Youth",
+      "has": [
+        "youth",
+        "teen"
+      ]
+    },
+    {
+      "cat": "singles",
+      "label": "Ravenswood Singles",
+      "has": [
+        "singles",
+        "college"
+      ]
+    },
+    {
+      "cat": "adults",
+      "label": "Ravenswood Adults",
+      "has": [
+        "ladies",
+        "women",
+        "men's",
+        "mens",
+        "marriage",
+        "adults",
+        "cookie",
+        "senior"
+      ]
+    },
+    {
+      "cat": "church serve",
+      "label": "Serve Together",
+      "has": [
+        "campus improvement",
+        "work day",
+        "workday",
+        "serve"
+      ]
+    }
   ],
-  "default_category": {"cat": "church", "label": "Whole Church"}
+  "default_category": {
+    "cat": "church",
+    "label": "Whole Church"
+  }
 }
