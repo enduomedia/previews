@@ -80,6 +80,35 @@ def long_day(d):
     return d.strftime("%A, %B ") + str(d.day)
 
 
+def merge_weekly(events):
+    """Turns the same event repeating every week (same title, time, graphic and
+    description) into one card, like "Sundays, Dec 6 to Dec 27"."""
+    out, runs = [], {}
+    for x in events:
+        sd = dt.date.fromisoformat(x["start"][:10])
+        if x["d"] != sd.isoformat():  # multi-day events stay as they are
+            out.append(x)
+            continue
+        key = (x["t"], x["start"][10:], x.get("img"), x.get("desc"), x.get("link"))
+        run = runs.get(key)
+        if run and run["_last"] + dt.timedelta(days=7) == sd:
+            run["_last"] = sd
+            run["_n"] += 1
+            continue
+        x["_first"], x["_last"], x["_n"] = sd, sd, 1
+        runs[key] = x
+        out.append(x)
+    for x in out:
+        n, a, z = x.pop("_n", 1), x.pop("_first", None), x.pop("_last", None)
+        if n > 1:
+            day = a.strftime("%A") + "s"
+            tr = x["lab"].split(" · ", 1)[1] if " · " in x["lab"] else ""
+            x["lab"] = f"{day}, {short_md(a)} to {short_md(z)}" + (f" · {tr}" if tr else "")
+            x["long"] = f"Every {a.strftime('%A')}, {a.strftime('%B ')}{a.day} through {z.strftime('%B ')}{z.day}" + (f", {tr}" if tr else "")
+            x["d"] = z.isoformat()
+    return out
+
+
 IMG_EXT = re.compile(r"\.(?:jpe?g|png|webp|gif)(?:\?|$)", re.I)
 
 
@@ -266,6 +295,7 @@ def main():
         events.append(item)
 
     events.sort(key=lambda x: x["start"])
+    events = merge_weekly(events)
     events = events[: int(RULES.get("max_events", 60))]
     OUT.write_text(json.dumps({"events": events}, ensure_ascii=False, indent=1) + "\n")
     # Remove graphics no longer used by any upcoming event.
