@@ -229,6 +229,15 @@ def main():
         # That is the graphic, not a page, so it never becomes the card's button.
         att_ids = {drive_id(u) for u in att_imgs if drive_id(u)}
         links = [u for u in links if not (drive_id(u) and drive_id(u) in att_ids)]
+        # If someone pasted a Drive link to the graphic instead of attaching it,
+        # use it as the graphic. A Drive link that isn't an image (a PDF, a form) stays a link.
+        if not img:
+            for u in [x for x in links if drive_id(x)]:
+                got = save_image(u, used)
+                if got:
+                    img = got
+                    links = [x for x in links if x != u]
+                    break
         loc = clean_dashes(str(ev.get("LOCATION", "")).strip())
         blurb = clean_dashes(text.split("\n")[0])[:220] if text else ""
         same = lambda a: re.sub(r"[^a-z0-9]", "", a.lower()) == re.sub(r"[^a-z0-9]", "", title.lower())

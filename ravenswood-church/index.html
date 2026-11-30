@@ -1921,9 +1921,10 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 @media(prefers-reduced-motion:reduce){.rbcbox-scrim,.rbcbox-dlg{transition:none;}}
 /* ===== Event details lightbox ===== */
 .evcard.more{cursor:pointer;transition:border-color .2s ease;}
-.evcard.more:hover,.evcard.more:focus-visible{border-color:var(--gunmetal);}
-.evcard.more:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
-.evmore{display:inline-block;margin-top:10px;font-family:'RBCHead',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--crimson);border-bottom:2px solid currentColor;line-height:1.3;}
+.evcard.more:hover{border-color:var(--gunmetal);}
+button.evbtn{background:transparent;}
+.evbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.evbtns .evbtn{margin-top:0;}
 .evbox .rbcbox-dlg{height:auto;max-height:88vh;width:min(720px,100%);}
 .evbox .rbcbox-hd h2{font-size:28px;}
 .evbox-bd{overflow:auto;-webkit-overflow-scrolling:touch;}
@@ -5433,9 +5434,11 @@ rbcAdcal();
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tiles=['background:var(--crimson);color:#fff','background:var(--gunmetal);color:#fff','background:var(--robin);color:var(--gunmetal)','background:var(--platinum);color:var(--gunmetal)'];
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
-    var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'');
+    var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'';
+    var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
+    var more=(e.about?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
-      return '<div class="evcard more" data-ev="'+k+'" role="button" tabindex="0" aria-haspopup="dialog" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'<span class="evmore">Read more</span></div></div>';}
+      return '<div class="evcard more" data-ev="'+k+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
     return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
   /* Event details lightbox: a card whose event has a description opens it. */
   var EVS=[],evb=document.getElementById('evbox'),evLast=null,evT=null;
@@ -5449,13 +5452,14 @@ rbcAdcal();
     if(evLast&&evLast.focus){try{evLast.focus({preventScroll:true});}catch(er){evLast.focus();}}evLast=null;}
   document.addEventListener('click',function(ev){
     var c=ev.target.closest&&ev.target.closest('[data-evclose]');if(c&&evb&&evb.contains(c)){ev.preventDefault();evClose();return;}
-    if(ev.target.closest&&ev.target.closest('a,button'))return;
-    var cd=ev.target.closest&&ev.target.closest('.evcard.more[data-ev]');if(cd&&EVS[+cd.getAttribute('data-ev')])evOpen(EVS[+cd.getAttribute('data-ev')],cd);});
+    var rb=ev.target.closest&&ev.target.closest('.evread');
+    if(!rb&&ev.target.closest&&ev.target.closest('a,button'))return;
+    var cd=ev.target.closest&&ev.target.closest('.evcard.more[data-ev]');if(cd&&EVS[+cd.getAttribute('data-ev')])evOpen(EVS[+cd.getAttribute('data-ev')],rb||cd.querySelector('.evread')||cd);});
   document.addEventListener('keydown',function(ev){
     if(evb&&!evb.hidden){if(ev.key==='Escape'||ev.key==='Esc'){ev.preventDefault();evClose();return;}
       if(ev.key==='Tab'){var f=[].slice.call(evb.querySelectorAll('button,a[href]'));if(!f.length)return;var a=f[0],z=f[f.length-1];
         if(!evb.contains(document.activeElement)){ev.preventDefault();a.focus();}else if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus();}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus();}}return;}
-    if((ev.key==='Enter'||ev.key===' ')&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches('.evcard.more[data-ev]')){ev.preventDefault();var cd=document.activeElement;evOpen(EVS[+cd.getAttribute('data-ev')],cd);}});
+});
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
     return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a>')+'</div>';}
   fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
