@@ -3744,6 +3744,18 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </div>
     </div>
   </section>
+  <section class="mistbg flat" id="kids-upcoming" hidden>
+    <div class="wrap">
+      <div class="eyebrow">Upcoming Events</div>
+      <h2 style="font-size:clamp(40px,4.6vw,62px)">What's Coming Up</h2>
+      <p class="lead mt" style="max-width:720px">Events for Ravenswood Kids and their families. All times are Central.</p>
+      <div id="kidscal" class="adcal mt2">
+        <div class="adcal-off">
+          <div class="evcards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="tealbg">
     <div class="wrap grid2">
       <img loading="lazy" class="photo r43 bw angle-r" src="img/kd_8473.jpg" alt="A smiling boy hugging his dad at church">
@@ -3806,6 +3818,18 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     <div class="wrap grid2">
       <div><div class="eyebrow">For Parents</div><h2 style="font-size:clamp(40px,4.6vw,62px)"><span class="ol w">Faith Begins</span><br>at Home</h2></div>
       <div><p class="lead">We believe spiritual growth begins at home, so our focus goes beyond teenagers to the whole family. We keep parents informed and involved, so families can grow together in faith.</p></div>
+    </div>
+  </section>
+  <section class="mistbg flat" id="youth-upcoming" hidden>
+    <div class="wrap">
+      <div class="eyebrow">Upcoming Events</div>
+      <h2 style="font-size:clamp(40px,4.6vw,62px)">What's Coming Up</h2>
+      <p class="lead mt" style="max-width:720px">Events for Ravenswood Youth. All times are Central.</p>
+      <div id="youthcal" class="adcal mt2">
+        <div class="adcal-off">
+          <div class="evcards"></div>
+        </div>
+      </div>
     </div>
   </section>
   <section>
@@ -5397,6 +5421,7 @@ rbcAdcal();
       var a=ev.filter(function(e){return /adults|church|singles/.test(e.cat);}).slice(0,6);
       var c=off&&off.querySelector('.evcards');if(!c&&off){c=document.createElement('div');c.className='evcards';off.appendChild(c);}
       if(c&&a.length){c.innerHTML=a.map(card).join('');if(on)on.hidden=true;off.hidden=false;if(ph)ph.style.display='none';}}
+    [['kidscal',/kids/],['youthcal',/youth/]].forEach(function(x){var box=document.getElementById(x[0]);if(!box)return;var a=ev.filter(function(e){return x[1].test(e.cat);}).slice(0,6);var c=box.querySelector('.evcards');if(!c||!a.length)return;c.innerHTML=a.map(card).join('');var sec=box.closest('section');if(sec)sec.hidden=false;});
     var home=document.querySelector('.evlist[data-limit]');if(home){var n=+home.getAttribute('data-limit')||3;home.innerHTML=ev.slice(0,n).map(row).join('');}
   }).catch(function(){});
 })();
