@@ -1,0 +1,41 @@
+name: Drive image test
+on:
+  push:
+    branches: [drive-image-test]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install icalendar recurring-ical-events pillow
+      - name: Build from a test calendar with Drive attachments
+        run: |
+          D=$(date -u -d "+10 days" +%Y%m%d)
+          cat > /tmp/test.ics <<ICS
+          BEGIN:VCALENDAR
+          VERSION:2.0
+          PRODID:-//Google Inc//Google Calendar 70.9054//EN
+          BEGIN:VEVENT
+          DTSTART:${D}T153000Z
+          DTEND:${D}T163000Z
+          UID:test-carols@example
+          SUMMARY:TEST Christmas Carol Sing
+          DESCRIPTION:Test event. Sign up here: https://ravenswoodbaptist.breezechms.com/form/VBS2027
+          ATTACH;FILENAME=Carols at Ravenswood.jpg;FMTTYPE=image/jpeg:https://drive.google.com/open?id=1tt4sUnWma9ccoTbYVZdXREiKyabz-qYa
+          END:VEVENT
+          BEGIN:VEVENT
+          DTSTART:${D}T180000Z
+          DTEND:${D}T190000Z
+          UID:test-eve@example
+          SUMMARY:TEST Christmas Eve
+          ATTACH;FILENAME=Christmas Eve Candlelight.jpg;FMTTYPE=image/jpeg:https://drive.google.com/file/d/1tT5Bd7m_D9KASe4LiG5w_zlW-f65jhtT/view?usp=drive_web
+          END:VEVENT
+          END:VCALENDAR
+          ICS
+          sed -i 's/^          //' /tmp/test.ics
+          python .github/rbc-calendar/build.py /tmp/test.ics
+          ls -la ravenswood-church/img/cal/
+          python -c "from PIL import Image;import glob;[print(f,Image.open(f).size) for f in glob.glob('ravenswood-church/img/cal/*.jpg')]"
