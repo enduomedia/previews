@@ -121,6 +121,9 @@ def parse_description(raw):
     """Returns (plain text, image urls, other links) from a Google Calendar description."""
     s = str(raw or "")
     hrefs = re.findall(r'href="([^"]+)"', s)
+    # A linked Google Drive file (usually the event's graphic) shows as its file
+    # name or a label in Google Calendar. Drop that label so it doesn't become text.
+    s = re.sub(r'<a\b[^>]*href="[^"]*drive\.google\.com[^"]*"[^>]*>.*?</a>', " ", s, flags=re.I | re.S)
     s = re.sub(r"<br\s*/?>|</p>|</li>", "\n", s, flags=re.I)
     s = re.sub(r"<[^>]+>", "", s)
     s = html.unescape(s)
