@@ -435,20 +435,6 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Kids Church/Easter Egg Hunt",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -456,6 +442,20 @@
    "long": "Sunday, March 28",
    "cat": "kids",
    "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
