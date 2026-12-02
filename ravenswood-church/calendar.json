@@ -85,20 +85,6 @@
    "alt": null
   },
   {
-   "t": "Pastor's Christmas Story",
-   "start": "2026-12-20",
-   "d": "2026-12-20",
-   "lab": "Sun, Dec 20",
-   "long": "Sunday, December 20",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Petting Zoo (during kids church)",
    "start": "2026-12-20",
    "d": "2026-12-20",
@@ -108,6 +94,20 @@
    "who": "Ravenswood Kids",
    "about": "Goats, Sheep, Donkeys",
    "desc": "Goats, Sheep, Donkeys",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Pastor's Christmas Story",
+   "start": "2026-12-20",
+   "d": "2026-12-20",
+   "lab": "Sun, Dec 20",
+   "long": "Sunday, December 20",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
    "alt": null
@@ -197,20 +197,6 @@
    "alt": null
   },
   {
-   "t": "Name Tag Sunday",
-   "start": "2027-01-17",
-   "d": "2027-01-17",
-   "lab": "Sun, Jan 17",
-   "long": "Sunday, January 17",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Kids Church",
    "start": "2027-01-17",
    "d": "2027-01-17",
@@ -218,6 +204,20 @@
    "long": "Sunday, January 17",
    "cat": "kids",
    "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Name Tag Sunday",
+   "start": "2027-01-17",
+   "d": "2027-01-17",
+   "lab": "Sun, Jan 17",
+   "long": "Sunday, January 17",
+   "cat": "church",
+   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
@@ -435,20 +435,6 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Sunrise Service",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -456,6 +442,20 @@
    "long": "Sunday, March 28",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
