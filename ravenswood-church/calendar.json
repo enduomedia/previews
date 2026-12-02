@@ -393,20 +393,6 @@
    "alt": null
   },
   {
-   "t": "Baptism Sunday",
-   "start": "2027-03-14",
-   "d": "2027-03-14",
-   "lab": "Sun, Mar 14",
-   "long": "Sunday, March 14",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Teen Easter Outreach 5 PM",
    "start": "2027-03-14",
    "d": "2027-03-14",
@@ -414,6 +400,20 @@
    "long": "Sunday, March 14",
    "cat": "youth",
    "who": "Ravenswood Youth",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Baptism Sunday",
+   "start": "2027-03-14",
+   "d": "2027-03-14",
+   "lab": "Sun, Mar 14",
+   "long": "Sunday, March 14",
+   "cat": "church",
+   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
@@ -435,20 +435,6 @@
    "alt": null
   },
   {
-   "t": "Sunrise Service",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Singles Easter Luncheon",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -456,6 +442,20 @@
    "long": "Sunday, March 28",
    "cat": "singles",
    "who": "Ravenswood Singles",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Sunrise Service",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "church",
+   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
