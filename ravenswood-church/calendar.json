@@ -75,7 +75,7 @@
    "img": "img/cal/c11a84e2c0b7.jpg",
    "alt": "Baptism Sunday graphic",
    "link": "https://ravenswood.church/baptism-and-membership/",
-   "btn": "Learn About Baptism"
+   "btn": "Baptism Info"
   },
   {
    "t": "Christmas Carol Sing",
@@ -92,24 +92,7 @@
    "img": null,
    "alt": null,
    "link": "https://ravenswood.church/christmas/",
-   "btn": "Christmas at Ravenswood"
-  },
-  {
-   "t": "Pastor's Christmas Story",
-   "start": "2026-12-20",
-   "d": "2026-12-20",
-   "until": "2026-12-20T23:59:59-06:00",
-   "lab": "Sun, Dec 20",
-   "long": "Sunday, December 20",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null,
-   "link": "https://ravenswood.church/christmas/",
-   "btn": "Christmas at Ravenswood"
+   "btn": "Christmas Plans"
   },
   {
    "t": "Petting Zoo (during kids church)",
@@ -127,6 +110,23 @@
    "alt": null
   },
   {
+   "t": "Pastor's Christmas Story",
+   "start": "2026-12-20",
+   "d": "2026-12-20",
+   "until": "2026-12-20T23:59:59-06:00",
+   "lab": "Sun, Dec 20",
+   "long": "Sunday, December 20",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null,
+   "link": "https://ravenswood.church/christmas/",
+   "btn": "Christmas Plans"
+  },
+  {
    "t": "Christmas Eve Service",
    "start": "2026-12-24",
    "d": "2026-12-24",
@@ -141,7 +141,7 @@
    "img": null,
    "alt": null,
    "link": "https://ravenswood.church/christmas/",
-   "btn": "Christmas at Ravenswood"
+   "btn": "Christmas Plans"
   },
   {
    "t": "AM Lord's Supper",
@@ -205,7 +205,7 @@
    "img": null,
    "alt": null,
    "link": "https://ravenswood.church/baptism-and-membership/",
-   "btn": "Learn About Baptism"
+   "btn": "Baptism Info"
   },
   {
    "t": "Singles Game Night",
@@ -268,21 +268,6 @@
    "alt": null
   },
   {
-   "t": "Bonus Kids Church",
-   "start": "2027-01-31",
-   "d": "2027-01-31",
-   "until": "2027-01-31T23:59:59-06:00",
-   "lab": "Sun, Jan 31",
-   "long": "Sunday, January 31",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Lord's Supper",
    "start": "2027-01-31",
    "d": "2027-01-31",
@@ -291,6 +276,21 @@
    "long": "Sunday, January 31",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Bonus Kids Church",
+   "start": "2027-01-31",
+   "d": "2027-01-31",
+   "until": "2027-01-31T23:59:59-06:00",
+   "lab": "Sun, Jan 31",
+   "long": "Sunday, January 31",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
    "about": "",
    "desc": "",
    "loc": "",
@@ -433,6 +433,23 @@
    "alt": null
   },
   {
+   "t": "Baptism Sunday",
+   "start": "2027-03-14",
+   "d": "2027-03-14",
+   "until": "2027-03-14T23:59:59-05:00",
+   "lab": "Sun, Mar 14",
+   "long": "Sunday, March 14",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null,
+   "link": "https://ravenswood.church/baptism-and-membership/",
+   "btn": "Baptism Info"
+  },
+  {
    "t": "Teen Easter Outreach 5 PM",
    "start": "2027-03-14",
    "d": "2027-03-14",
@@ -448,23 +465,6 @@
    "alt": null
   },
   {
-   "t": "Baptism Sunday",
-   "start": "2027-03-14",
-   "d": "2027-03-14",
-   "until": "2027-03-14T23:59:59-05:00",
-   "lab": "Sun, Mar 14",
-   "long": "Sunday, March 14",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null,
-   "link": "https://ravenswood.church/baptism-and-membership/",
-   "btn": "Learn About Baptism"
-  },
-  {
    "t": "Good Friday (7PM)",
    "start": "2027-03-26",
    "d": "2027-03-26",
@@ -473,21 +473,6 @@
    "long": "Friday, March 26",
    "cat": "church",
    "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
@@ -518,6 +503,21 @@
    "long": "Sunday, March 28",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
