@@ -5286,7 +5286,7 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
    data-until = shows through this date, then disappears (e.g. Christmas leaves the menu after Dec 25).
    data-from  = hidden until this date (e.g. the Christmas recap appears Dec 26).
    .watch     = sermon button: data-day (Sunday it airs), data-yt (direct YouTube link once posted), no link yet shows Video coming soon. */
-var NOW=(function(){var m=location.search.match(/asof=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);if(!m)return new Date();return m[2]?new Date(m[1]+'T'+m[2]+':00-06:00'):new Date(m[1]+'T12:00:00');})();
+var NOW=(function(){var m=decodeURIComponent(location.search).match(/asof=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);if(!m)return new Date();return m[2]?new Date(m[1]+'T'+m[2]+':00-06:00'):new Date(m[1]+'T12:00:00');})();
 var TODAY=(function(){var d=new Date(NOW.getTime());d.setHours(0,0,0,0);return d;})();
 function ymd(s){return new Date(s+'T00:00:00');}
 /* data-until and data-from also take a Chicago time, e.g. 2026-12-24T17:00:00-06:00, so things can switch at a set hour. */
