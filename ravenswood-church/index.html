@@ -5207,7 +5207,8 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <img loading="lazy" class="tlogo" src="img/logo_h.png" alt="Ravenswood Baptist Church">
       <h1>Welcome to Ravenswood!</h1>
       <p>We're so glad you're here. Tap below to connect, sign up or take your next step.</p>
-      <a class="tfeat" data-until="2026-12-24" href="#events" onclick="go('events');return false"><span>Featured</span><b>Sign Up: Christmas Eve Candlelight</b><i>Thursday, December 24 · 4:30 PM</i></a>
+      <a class="tfeat" data-until="2026-12-24T17:00:00-06:00" href="#events" onclick="go('events');return false"><span>Featured</span><b>Sign Up: Christmas Eve Candlelight</b><i>Thursday, December 24 · 4:30 PM</i></a>
+      <a class="tfeat" data-from="2026-12-24T17:00:00-06:00" data-until="2027-01-03T12:30:00-06:00" href="#sermons" onclick="go('sermons');return false"><span>New Series</span><b>The Good Life</b><i>Begins Sunday, January 3 · 10:30 AM</i></a>
       <div class="tlinks">
         <a href="#connect" onclick="go('connect');return false" class="t-teal">Digital Connect Card</a>
         <a href="#prayer" onclick="go('prayer');return false">Prayer Request</a>
@@ -5215,8 +5216,11 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
         <a href="https://ravenswoodbaptist.breezechms.com/give/online" target="_blank" rel="noopener" class="t-red">Give Online</a>
         <a href="#events" onclick="go('events');return false">Upcoming Events</a>
         <a href="https://www.youtube.com/@ravenswoodbaptistchurch/live" target="_blank" rel="noopener">Watch Live</a>
-        <a href="#next" onclick="go('next');return false">Bible Reading Plan</a>
-        <a href="#serve" onclick="go('serve');return false">Spiritual Gifts Test</a>
+        <a href="#readingplan" onclick="go('readingplan');return false" data-until="2027-01-01T00:00:00-06:00">Bible Reading Plan</a>
+        <a href="/read/" data-from="2027-01-01T00:00:00-06:00">Bible Reading Plan</a>
+        <a href="/serve/#gifts">Spiritual Gifts Test</a>
+        <a href="#groups" onclick="go('groups');return false">Join a Group</a>
+        <a href="#baptism" onclick="go('baptism');return false">Baptism &amp; Membership</a>
       </div>
       <div class="devnote"><b>HIDDEN PAGE.</b> Lives at ravenswood.church/today and is not in the menu, so people only reach it from QR codes, tap tags and signs in the building. Staff change the featured spot and buttons themselves in Elementor: each one is a simple button with a label and a link.</div>
     </div>
