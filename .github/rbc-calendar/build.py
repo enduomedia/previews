@@ -309,6 +309,12 @@ def main():
         if links:
             item["link"] = links[0]
             item["btn"] = button_for(links[0], text)
+        else:
+            for rule in RULES.get("auto_links", []):
+                if has_any(title, rule["has"]):
+                    item["link"] = rule["link"]
+                    item["btn"] = rule.get("btn", "More Info")
+                    break
         events.append(item)
 
     events.sort(key=lambda x: x["start"])

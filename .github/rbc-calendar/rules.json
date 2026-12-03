@@ -1,5 +1,5 @@
 {
-  "_how_this_works": "Every hour the calendar job reads the church's PUBLIC Website Calendar and writes ravenswood-church/calendar.json. Only a calendar made just for the website goes in calendar_id. Never put RBC Ministry Main here. Each event uses its own attached graphic (or an image link in its description) and the first other link in the description becomes its Register or More Info button. Events with no graphic show a title tile. hide_if_title_has is a safety net only. An event with a start time drops off the website 30 minutes after it starts (drop_after_start_minutes). An all-day event stays through its last day, unless all_day_start_times gives it a start time by title (Christmas Eve is 4:30 PM, so it drops off at 5 PM).",
+  "_how_this_works": "Every hour the calendar job reads the church's PUBLIC Website Calendar and writes ravenswood-church/calendar.json. Only a calendar made just for the website goes in calendar_id. Never put RBC Ministry Main here. Each event uses its own attached graphic (or an image link in its description) and the first other link in the description becomes its Register or More Info button. Events with no graphic show a title tile. hide_if_title_has is a safety net only. An event with a start time drops off the website 30 minutes after it starts (drop_after_start_minutes). An all-day event stays through its last day, unless all_day_start_times gives it a start time by title (Christmas Eve is 4:30 PM, so it drops off at 5 PM). When an event has no link of its own, auto_links gives it one by title (Baptism Sunday goes to the Baptism and Membership page). A link in the event's description always wins.",
   "calendar_id": "c_d210ea75b13f13239975df9532c0717dd4b2b3d2bba0745475e3796104842223@group.calendar.google.com",
   "days_ahead": 120,
   "max_events": 60,
@@ -106,6 +106,32 @@
         "christmas eve"
       ],
       "time": "16:30"
+    }
+  ],
+  "auto_links": [
+    {
+      "has": [
+        "baptism"
+      ],
+      "link": "https://ravenswood.church/baptism-and-membership/",
+      "btn": "Learn About Baptism"
+    },
+    {
+      "has": [
+        "groups begin",
+        "small group"
+      ],
+      "link": "https://ravenswood.church/groups/",
+      "btn": "Find a Group"
+    },
+    {
+      "has": [
+        "christmas eve",
+        "christmas carol sing",
+        "pastor's christmas story"
+      ],
+      "link": "https://ravenswood.church/christmas/",
+      "btn": "Christmas at Ravenswood"
     }
   ]
 }

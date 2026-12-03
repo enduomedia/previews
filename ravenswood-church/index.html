@@ -5460,7 +5460,7 @@ rbcAdcal();
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tiles=['background:var(--crimson);color:#fff','background:var(--gunmetal);color:#fff','background:var(--robin);color:var(--gunmetal)','background:var(--platinum);color:var(--gunmetal)'];
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
-    var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'';
+    var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'"'+(/^https:\/\/ravenswood\.church\//.test(e.link)?'':' target="_blank" rel="noopener"')+'><span>'+esc(e.btn||'More Info')+'</span></a>':'';
     var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
     var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
@@ -5470,7 +5470,7 @@ rbcAdcal();
   var EVS=[],evb=document.getElementById('evbox'),evLast=null,evT=null;
   function evOpen(e,trig){if(!evb)return;clearTimeout(evT);evLast=trig||document.activeElement;
     document.getElementById('evbox-t').textContent=e.t;
-    var x=(e.img?'<div class="evbox-img"><img src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'')+'<div class="evbox-in"><div class="evbox-when">'+esc(e.long||e.lab)+'</div>'+(e.loc?'<div class="evbox-loc">'+esc(e.loc)+'</div>':'')+'<div class="evbox-who">'+esc(e.who)+'</div><div class="evbox-desc">'+String(e.desc).split(/\n+/).map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'</div>'+(e.link?'<a class="btn btn-red" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'')+'</div>';
+    var x=(e.img?'<div class="evbox-img"><img src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'')+'<div class="evbox-in"><div class="evbox-when">'+esc(e.long||e.lab)+'</div>'+(e.loc?'<div class="evbox-loc">'+esc(e.loc)+'</div>':'')+'<div class="evbox-who">'+esc(e.who)+'</div><div class="evbox-desc">'+String(e.desc).split(/\n+/).map(function(l){return '<p>'+esc(l)+'</p>';}).join('')+'</div>'+(e.link?'<a class="btn btn-red" href="'+esc(e.link)+'"'+(/^https:\/\/ravenswood\.church\//.test(e.link)?'':' target="_blank" rel="noopener"')+'><span>'+esc(e.btn||'More Info')+'</span></a>':'')+'</div>';
     document.getElementById('evbox-bd').innerHTML=x;evb.hidden=false;document.documentElement.classList.add('rbc-lock');
     requestAnimationFrame(function(){requestAnimationFrame(function(){evb.classList.add('open');});});evb.querySelector('.rbcbox-x').focus();}
   function evClose(){if(!evb||evb.hidden)return;evb.classList.remove('open');document.documentElement.classList.remove('rbc-lock');
@@ -5495,7 +5495,7 @@ rbcAdcal();
   window.addEventListener('hashchange',evDeep);
   function evKey(e){return (e.start.slice(0,10)+'-'+String(e.t).toLowerCase().replace(/[^a-z0-9]+/g,'-')).replace(/-+$/,'').slice(0,60);}
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
-    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events/ev-'+evKey(e)+'" onclick="go(\'events/ev-'+evKey(e)+'\');rbcEvDeep();return false"><span>Details</span></a>')+'</div>';}
+    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'"'+(/^https:\/\/ravenswood\.church\//.test(e.link)?'':' target="_blank" rel="noopener"')+'><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events/ev-'+evKey(e)+'" onclick="go(\'events/ev-'+evKey(e)+'\');rbcEvDeep();return false"><span>Details</span></a>')+'</div>';}
   fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
     var ev=(j.events||[]).filter(function(e){return e.until?new Date(e.until)>NOW:ymd(e.d)>=TODAY;});if(!ev.length)return;
     var list=document.querySelector('#events .evcards.mt');if(list){list.innerHTML=ev.map(card).join('');evDeep();}
