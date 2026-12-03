@@ -73,7 +73,9 @@
    "desc": "For information on participating in believer's baptism in one of our services, email hello@ravenswood.church.",
    "loc": "",
    "img": "img/cal/c11a84e2c0b7.jpg",
-   "alt": "Baptism Sunday graphic"
+   "alt": "Baptism Sunday graphic",
+   "link": "https://ravenswood.church/baptism-and-membership/",
+   "btn": "Learn About Baptism"
   },
   {
    "t": "Christmas Carol Sing",
@@ -88,7 +90,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/christmas/",
+   "btn": "Christmas at Ravenswood"
   },
   {
    "t": "Pastor's Christmas Story",
@@ -103,7 +107,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/christmas/",
+   "btn": "Christmas at Ravenswood"
   },
   {
    "t": "Petting Zoo (during kids church)",
@@ -133,7 +139,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/christmas/",
+   "btn": "Christmas at Ravenswood"
   },
   {
    "t": "AM Lord's Supper",
@@ -178,7 +186,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/groups/",
+   "btn": "Find a Group"
   },
   {
    "t": "Baptism Sunday",
@@ -193,7 +203,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/baptism-and-membership/",
+   "btn": "Learn About Baptism"
   },
   {
    "t": "Singles Game Night",
@@ -448,7 +460,9 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/baptism-and-membership/",
+   "btn": "Learn About Baptism"
   },
   {
    "t": "Good Friday (7PM)",
@@ -466,14 +480,14 @@
    "alt": null
   },
   {
-   "t": "Sunrise Service",
+   "t": "Singles Easter Luncheon",
    "start": "2027-03-28",
    "d": "2027-03-28",
    "until": "2027-03-28T23:59:59-05:00",
    "lab": "Sun, Mar 28",
    "long": "Sunday, March 28",
-   "cat": "church",
-   "who": "Whole Church",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
@@ -496,14 +510,14 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
+   "t": "Sunrise Service",
    "start": "2027-03-28",
    "d": "2027-03-28",
    "until": "2027-03-28T23:59:59-05:00",
    "lab": "Sun, Mar 28",
    "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
+   "cat": "church",
+   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
