@@ -1923,7 +1923,8 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .evcard.more{cursor:pointer;transition:border-color .2s ease;}
 .evcard.more:hover{border-color:var(--gunmetal);}
 button.evbtn{background:transparent;}
-.evbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.evbtns{display:flex;flex-wrap:nowrap;gap:8px;margin-top:14px;}
+.evbtns .btn{flex:1 1 auto;justify-content:center;padding:14px 12px;font-size:15px;white-space:nowrap;}
 .evbtns .evbtn{margin-top:0;}
 .evbox .rbcbox-dlg{height:auto;max-height:88vh;width:min(720px,100%);}
 .evbox .rbcbox-hd h2{font-size:28px;}
@@ -5462,7 +5463,7 @@ rbcAdcal();
   function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
     var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'"'+(/^https:\/\/ravenswood\.church\//.test(e.link)?'':' target="_blank" rel="noopener"')+'><span>'+esc(e.btn||'More Info')+'</span></a>':'';
     var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
-    var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
+    var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk.replace('btn-outd','btn-red')+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
       return '<div class="evcard more" data-ev="'+k+'" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
     return '<div class="evcard" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
