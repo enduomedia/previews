@@ -235,6 +235,19 @@ def main():
             start_iso = s.isoformat()
         if ed < today:
             continue
+        # When the event leaves the website. A one-day event with a start time leaves 30 minutes
+        # after it starts (nobody is heading out the door by then). Everything else stays through
+        # its last day. all_day_start_times gives a start time to all-day events by title.
+        mins = int(RULES.get("drop_after_start_minutes", 30))
+        until = dt.datetime.combine(ed, dt.time(23, 59, 59), CT)
+        if isinstance(s, dt.datetime) and ed == sd:
+            until = s + dt.timedelta(minutes=mins)
+        elif not isinstance(s, dt.datetime):
+            for r in RULES.get("all_day_start_times", []):
+                if has_any(raw, r["has"]):
+                    hh, mm = [int(x) for x in r["time"].split(":")]
+                    until = dt.datetime.combine(ed, dt.time(hh, mm), CT) + dt.timedelta(minutes=mins)
+                    break
 
         cat = RULES["default_category"]
         for c in RULES["categories"]:
@@ -282,6 +295,7 @@ def main():
             "t": title,
             "start": start_iso,
             "d": ed.isoformat(),
+            "until": until.isoformat(),
             "lab": lab,
             "long": long,
             "cat": cat["cat"],

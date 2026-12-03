@@ -2828,6 +2828,11 @@ button.evbtn{background:transparent;}
 .rpsv-x{position:absolute;top:-6px;right:-4px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2;}
 html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
 
+/* live now on the Home video */
+.livebar.on{color:#fff}.livebar.on .dot{animation:rbclive 1.2s ease-in-out infinite}@keyframes rbclive{50%{opacity:.25}}
+.video.islive .vfbtn{background:#E0262F}
+/* event highlighted after Details */
+#events .evcard{transition:box-shadow .4s ease}#events .evcard.evhl{box-shadow:0 0 0 4px var(--crimson)}
 /* VBS photos in full color */
 #vbs img:not(.tf-logo):not(.tf-plane):not(.tf-glider):not(.tf-rbc-kids),#vbs .bg,#vbs [data-bg]{filter:none !important;}
 @media(max-width:560px){.xevent .fb{padding:40px 22px;}.xevent h3{font-size:44px;}}
@@ -2882,7 +2887,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <li data-nav="events"><a href="#events" onclick="go('events');return false">Events</a>
         <div class="drop">
           <a href="#events" onclick="go('events');return false">All Events</a>
-          <a href="#christmas" onclick="go('christmas');return false" data-until="2026-12-25">Christmas at Ravenswood</a>
+          <a href="#christmas" onclick="go('christmas');return false" data-until="2026-12-24T17:00:00-06:00">Christmas at Ravenswood</a>
         </div></li>
       <li data-nav="next"><a href="#next" onclick="go('next');return false">Next Steps</a>
         <div class="drop">
@@ -2994,12 +2999,13 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
 
   <section>
     <div class="wrap">
-      <div class="grid2" style="align-items:end"><div><div class="eyebrow">Coming Up</div><h2>Upcoming Events</h2></div><div style="text-align:right"><a class="btn btn-outd" href="#events" onclick="go('events');return false"><span>All Events</span></a></div></div>
-      <a class="feature" data-until="2026-12-25" href="#christmas" onclick="go('christmas');return false">
+      <div><div class="eyebrow">Coming Up</div><h2>Upcoming Events</h2></div>
+      <a class="feature" data-until="2026-12-24T17:00:00-06:00" href="#christmas" onclick="go('christmas');return false">
         <img loading="lazy" src="img/x_main.jpg" alt="Christmas at Ravenswood artwork, a snowy Chicago street at night">
         <div class="fb"><div class="eyebrow">Featured</div><h3>Christmas at Ravenswood</h3><p class="mt">The Wonder of Christmas Sunday series begins November 29, and Christmas Eve Candlelight is Thursday, December 24 at 4:30 PM.</p><div class="btnrow"><span class="btn btn-red">See Christmas Plans</span></div></div>
       </a>
       <div class="evlist mt2" data-limit="3"><div class="ev" data-date="2026-11-14"><div class="d"><b>14</b><span>Nov</span></div><div><div class="tagm">Serve Together</div><h3>Fall Campus Improvement Day</h3><p>Saturday, November 14, 10 AM to 1 PM</p></div><a class="btn btn-outd" href="#serve" onclick="go('serve');return false"><span>Details</span></a></div><div class="ev" data-date="2026-11-22"><div class="d"><b>22</b><span>Nov</span></div><div><div class="tagm">Whole Church</div><h3>Thanksgiving Service and Lord's Supper</h3><p>Sunday, November 22, 5:00 PM</p></div><a class="btn btn-outd" href="#events" onclick="go('events');return false"><span>Details</span></a></div><div class="ev" data-date="2026-11-29"><div class="d"><b>29</b><span>Nov</span></div><div><div class="tagm">Christmas at Ravenswood</div><h3>The Wonder of Christmas Begins</h3><p>Sundays, November 29 through December 20, 10:30 AM</p></div><a class="btn btn-outd" href="#christmas" onclick="go('christmas');return false"><span>Details</span></a></div><div class="ev" data-date="2026-12-24"><div class="d"><b>24</b><span>Dec</span></div><div><div class="tagm">Christmas at Ravenswood</div><h3>Christmas Eve Candlelight</h3><p>Thursday, December 24, 4:30 PM</p></div><a class="btn btn-outd" href="#christmas" onclick="go('christmas');return false"><span>Details</span></a></div><div class="ev" data-date="2027-03-28"><div class="d"><b>28</b><span>Mar</span></div><div><div class="tagm">Whole Church</div><h3>Easter at Ravenswood</h3><p>Sunday, March 28, 10:30 AM</p></div><a class="btn btn-outd" href="#easter" onclick="go('easter');return false"><span>Details</span></a></div></div>
+      <div class="btnrow" style="margin-top:28px"><a class="btn btn-outd" href="#events" onclick="go('events');return false"><span>All Events</span></a></div>
       <div class="devnote"><b>UPDATES ITSELF.</b> On the live site, staff add an event once with its graphic. It shows here, on the Events page and on its ministry page, and drops off the day after it ends.</div>
     </div>
   </section>
@@ -3190,14 +3196,14 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
 
 <!-- ==================== CHRISTMAS ==================== -->
 <div class="page" id="christmas" data-title="Christmas at Ravenswood | Ravenswood Baptist Church">
-  <div class="recapbar" data-from="2026-12-26"><b>Recap</b><span>Christmas 2026 has come and gone. Here's a look back. Watch for what's next on our Events page.</span></div>
-  <div class="xhero" data-until="2026-12-25"><img loading="lazy" src="img/x_main.jpg" alt="Christmas at Ravenswood, a snowy Chicago street lit for Christmas"></div>
-  <div class="xbar" data-until="2026-12-25"><div class="wrap">
+  <div class="recapbar" data-from="2026-12-24T17:00:00-06:00"><b>Recap</b><span>Christmas 2026 has come and gone. Here's a look back. Watch for what's next on our Events page.</span></div>
+  <div class="xhero" data-until="2026-12-24T17:00:00-06:00"><img loading="lazy" src="img/x_main.jpg" alt="Christmas at Ravenswood, a snowy Chicago street lit for Christmas"></div>
+  <div class="xbar" data-until="2026-12-24T17:00:00-06:00"><div class="wrap">
     <div class="c"><span>Sundays, Nov 29 to Dec 20</span><b>The Wonder of Christmas</b><span style="text-transform:none;letter-spacing:0">Sundays at 10:30 AM</span></div>
     <div class="c"><span>A Night of Carols</span><b>Carols at Ravenswood</b><span style="text-transform:none;letter-spacing:0">Sunday, December 13 · 9:30 AM</span></div>
     <div class="c"><span>Thursday, December 24</span><b>Christmas Eve Candlelight</b><span style="text-transform:none;letter-spacing:0">4:30 PM</span></div>
   </div></div>
-  <section class="flat snow" data-from="2026-12-26">
+  <section class="flat snow" data-from="2026-12-24T17:00:00-06:00">
     <div class="wrap narrow center">
       <div class="xframe">
         <div class="eyebrow">Christmas 2026 Recap</div>
@@ -3207,7 +3213,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </div>
     </div>
   </section>
-  <section class="flat snow" data-until="2026-12-25">
+  <section class="flat snow" data-until="2026-12-24T17:00:00-06:00">
     <div class="wrap narrow center">
       <div class="xframe">
         <h1 class="xh1">Christmas <span class="xscript">at</span> Ravenswood</h1>
@@ -3218,7 +3224,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
   </section>
   <section class="flat xnavy snow">
     <div class="wrap">
-      <div class="eyebrow" data-until="2026-12-25">Sunday Series · 10:30 AM</div><div class="eyebrow" data-from="2026-12-26">The Four Messages · Watch Anytime</div>
+      <div class="eyebrow" data-until="2026-12-24T17:00:00-06:00">Sunday Series · 10:30 AM</div><div class="eyebrow" data-from="2026-12-24T17:00:00-06:00">The Four Messages · Watch Anytime</div>
       <h2 style="font-size:clamp(46px,5.4vw,74px)">The Wonder <span class="xscript">of</span> Christmas</h2>
       <p class="lead mt" style="color:var(--xcream)">Considering the great questions of Christmas.</p>
       <div class="xseries mt2">
@@ -3229,7 +3235,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </div>
     </div>
   </section>
-  <section class="flat" style="padding:0 !important" data-until="2026-12-25">
+  <section class="flat" style="padding:0 !important" data-until="2026-12-24T17:00:00-06:00">
     <div class="xevent">
       <img loading="lazy" src="img/x_eve.jpg" alt="Christmas Eve Candlelight artwork with carolers outside the church">
       <div class="fb">
@@ -3240,7 +3246,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </div>
     </div>
   </section>
-  <section class="flat" data-until="2026-12-25">
+  <section class="flat" data-until="2026-12-24T17:00:00-06:00">
     <div class="wrap grid2">
       <img loading="lazy" class="photo r169" src="img/x_carols.jpg" alt="Carols at Ravenswood artwork">
       <div>
@@ -3257,7 +3263,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </div>
     </div>
   </section>
-  <section class="flat xredbg snow" data-until="2026-12-25">
+  <section class="flat xredbg snow" data-until="2026-12-24T17:00:00-06:00">
     <div class="wrap grid2">
       <div>
         <div class="eyebrow">Your First Christmas With Us?</div>
@@ -3272,7 +3278,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       </ul>
     </div>
   </section>
-  <section class="flat" data-until="2026-12-25"><div class="wrap"><div class="devnote"><b>SEASONAL PAGE.</b> Lives at ravenswood.church/christmas. Through December 25 it promotes the season. On December 26 it leaves the menu and the homepage on its own and turns into a recap with every Christmas message, so it never sits there with old dates. Each sermon's button links to that Sunday's YouTube livestream: before the day it says when it streams live, and from that Sunday on it says Watch the message. To see the recap early, add ?asof=2026-12-26 to the address. Next fall, it switches back to promoting Christmas 2027 once the dates and artwork are ready.</div></div></section>
+  <section class="flat" data-until="2026-12-24T17:00:00-06:00"><div class="wrap"><div class="devnote"><b>SEASONAL PAGE.</b> Lives at ravenswood.church/christmas. Through December 25 it promotes the season. On December 26 it leaves the menu and the homepage on its own and turns into a recap with every Christmas message, so it never sits there with old dates. Each sermon's button links to that Sunday's YouTube livestream: before the day it says when it streams live, and from that Sunday on it says Watch the message. To see the recap early, add ?asof=2026-12-26 to the address. Next fall, it switches back to promoting Christmas 2027 once the dates and artwork are ready.</div></div></section>
 </div>
 <!-- ==================== DIGITAL CONNECT CARD ==================== -->
 <div class="page" id="connect" data-title="Digital Connect Card | Ravenswood Baptist Church">
@@ -5236,7 +5242,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <div><h4>Get Involved</h4>
         <a href="#ministries" onclick="go('ministries');return false">Ministries</a>
         <a href="#events" onclick="go('events');return false">Events</a>
-        <a href="#christmas" onclick="go('christmas');return false" data-until="2026-12-25">Christmas at Ravenswood</a>
+        <a href="#christmas" onclick="go('christmas');return false" data-until="2026-12-24T17:00:00-06:00">Christmas at Ravenswood</a>
         <a href="#kids" onclick="go('kids');return false">Ravenswood Kids</a>
         <a href="#awana" onclick="go('awana');return false">Awana</a>
         <a href="#next" onclick="go('next');return false">Next Steps</a>
@@ -5280,12 +5286,16 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
    data-until = shows through this date, then disappears (e.g. Christmas leaves the menu after Dec 25).
    data-from  = hidden until this date (e.g. the Christmas recap appears Dec 26).
    .watch     = sermon button: data-day (Sunday it airs), data-yt (direct YouTube link once posted), no link yet shows Video coming soon. */
-var TODAY=(function(){var m=location.search.match(/asof=(\d{4}-\d{2}-\d{2})/);var d=m?new Date(m[1]+'T12:00:00'):new Date();d.setHours(0,0,0,0);return d;})();
+var NOW=(function(){var m=location.search.match(/asof=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);if(!m)return new Date();return m[2]?new Date(m[1]+'T'+m[2]+':00-06:00'):new Date(m[1]+'T12:00:00');})();
+var TODAY=(function(){var d=new Date(NOW.getTime());d.setHours(0,0,0,0);return d;})();
 function ymd(s){return new Date(s+'T00:00:00');}
+/* data-until and data-from also take a Chicago time, e.g. 2026-12-24T17:00:00-06:00, so things can switch at a set hour. */
+function rbcGone(v){return v.indexOf('T')>-1?new Date(v)<=NOW:ymd(v)<TODAY;}
+function rbcNotYet(v){return v.indexOf('T')>-1?new Date(v)>NOW:ymd(v)>TODAY;}
 (function(){
 document.querySelectorAll('[data-date]').forEach(function(e){if(ymd(e.getAttribute('data-date'))<TODAY)e.remove();});
-document.querySelectorAll('[data-until]').forEach(function(e){if(ymd(e.getAttribute('data-until'))<TODAY)e.remove();});
-document.querySelectorAll('[data-from]').forEach(function(e){if(ymd(e.getAttribute('data-from'))>TODAY)e.remove();});
+document.querySelectorAll('[data-until]').forEach(function(e){if(rbcGone(e.getAttribute('data-until')))e.remove();});
+document.querySelectorAll('[data-from]').forEach(function(e){if(rbcNotYet(e.getAttribute('data-from')))e.remove();});
 document.querySelectorAll('[data-limit]').forEach(function(l){var n=+l.getAttribute('data-limit');[].slice.call(l.querySelectorAll('[data-date]')).forEach(function(e,i){if(i>=n)e.remove();});});
 document.querySelectorAll('.watch').forEach(function(a){var day=ymd(a.getAttribute('data-day')),yt=a.getAttribute('data-yt'),q=a.getAttribute('data-q');
   if(day>TODAY){a.classList.add('soon');a.textContent='Streams live '+day.toLocaleDateString('en-US',{month:'long',day:'numeric'})+', 10:30 AM';if(yt){a.href=yt;a.target='_blank';a.rel='noopener';}else{a.removeAttribute('href');}}
@@ -5438,8 +5448,8 @@ rbcAdcal();
     var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
     var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
-      return '<div class="evcard more" data-ev="'+k+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
-    return '<div class="evcard" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
+      return '<div class="evcard more" data-ev="'+k+'" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
+    return '<div class="evcard" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
   /* Event details lightbox: a card whose event has a description opens it. */
   var EVS=[],evb=document.getElementById('evbox'),evLast=null,evT=null;
   function evOpen(e,trig){if(!evb)return;clearTimeout(evT);evLast=trig||document.activeElement;
@@ -5460,11 +5470,19 @@ rbcAdcal();
       if(ev.key==='Tab'){var f=[].slice.call(evb.querySelectorAll('button,a[href]'));if(!f.length)return;var a=f[0],z=f[f.length-1];
         if(!evb.contains(document.activeElement)){ev.preventDefault();a.focus();}else if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus();}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus();}}return;}
 });
+  /* Details on the Home list opens the Events page at that event (events/#ev-key), scrolls to it and opens its Read More. */
+  function evDeep(){var m=decodeURIComponent(location.hash||'').match(/ev-([a-z0-9-]+)/);if(!m)return;
+    var c=document.querySelector('#events [data-key="'+m[1]+'"]');if(!c)return;
+    setTimeout(function(){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('evhl');setTimeout(function(){c.classList.remove('evhl');},2600);
+      var k=c.getAttribute('data-ev');if(k!==null&&EVS[+k])setTimeout(function(){evOpen(EVS[+k],c.querySelector('.evread')||c);},700);},250);}
+  window.rbcEvDeep=function(){setTimeout(evDeep,60);};
+  window.addEventListener('hashchange',evDeep);
+  function evKey(e){return (e.start.slice(0,10)+'-'+String(e.t).toLowerCase().replace(/[^a-z0-9]+/g,'-')).replace(/-+$/,'').slice(0,60);}
   function row(e){var s=new Date(e.start.slice(0,10)+'T12:00:00');
-    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events" onclick="go(\'events\');return false"><span>Details</span></a>')+'</div>';}
+    return '<div class="ev" data-date="'+esc(e.d)+'"><div class="d"><b>'+s.getDate()+'</b><span>'+s.toLocaleDateString('en-US',{month:'short'})+'</span></div><div><div class="tagm">'+esc(e.who)+'</div><h3>'+esc(e.t)+'</h3><p>'+esc(e.long)+'</p></div>'+(e.link?'<a class="btn btn-outd" href="'+esc(e.link)+'" target="_blank" rel="noopener"><span>'+esc(e.btn||'More Info')+'</span></a>':'<a class="btn btn-outd" href="#events/ev-'+evKey(e)+'" onclick="go(\'events/ev-'+evKey(e)+'\');rbcEvDeep();return false"><span>Details</span></a>')+'</div>';}
   fetch('calendar.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-    var ev=(j.events||[]).filter(function(e){return ymd(e.d)>=TODAY;});if(!ev.length)return;
-    var list=document.querySelector('#events .evcards.mt');if(list)list.innerHTML=ev.map(card).join('');
+    var ev=(j.events||[]).filter(function(e){return e.until?new Date(e.until)>NOW:ymd(e.d)>=TODAY;});if(!ev.length)return;
+    var list=document.querySelector('#events .evcards.mt');if(list){list.innerHTML=ev.map(card).join('');evDeep();}
     var chip=document.querySelector('#events .feedchip');if(chip)chip.textContent='From the church calendar. Updates every hour.';
     var ad=document.getElementById('adcal');if(ad){var on=ad.querySelector('.adcal-on'),off=ad.querySelector('.adcal-off'),ph=ad.querySelector('.adcal-ph');
       var a=ev.filter(function(e){return /adults|church|singles/.test(e.cat);}).slice(0,6);
@@ -5983,6 +6001,23 @@ var c=read();if(c){apply(c);}else if(LIVE){show();}
 })();
 </script>
 <script>
+/* Home sermon video. On the live site it asks the site for the newest Sunday sermon on YouTube and plays that.
+   When the church is streaming live (it checks YouTube every couple of minutes), it shows the live stream instead.
+   If the check fails or nothing is live, it keeps the last sermon, so the spot is never empty.
+   Once someone starts watching, it never swaps the video out from under them. */
+(function(){
+  if(!/ravenswood\.church$/.test(location.hostname))return;
+  var v=document.querySelector('.video[data-yt^="videoseries"]');if(!v)return;
+  var bar=v.parentNode.querySelector('.livebar'),barTxt=bar?bar.innerHTML:'',cur='',touched=false;
+  window.addEventListener('blur',function(){setTimeout(function(){var f=v.querySelector('iframe');if(f&&document.activeElement===f)touched=true;},0);});
+  function setV(id,title,live){if(touched||id===cur)return;cur=id;v.setAttribute('data-yt',id);v.setAttribute('data-title',title||'Sunday sermon');
+    var f=v.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';f.title=title||'Sunday sermon';}
+    var cap=v.querySelector('.vfcap');if(cap)cap.textContent=live?'Live now. Watch the service':'Watch the latest sermon';
+    v.classList.toggle('islive',!!live);if(bar){bar.classList.toggle('on',!!live);bar.innerHTML=live?'<span class="dot"></span>We\'re live now. Join us!':barTxt;}}
+  function check(){fetch('/wp-json/rbc/v1/watch',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j)return;
+    if(j.live&&j.live.id)setV(j.live.id,j.live.title,true);else if(j.latest&&j.latest.id)setV(j.latest.id,j.latest.title,false);}).catch(function(){});}
+  check();setInterval(check,120000);
+})();
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.video.vf .vfplay');if(!b)return;var v=b.parentNode,y=v.getAttribute('data-yt');
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y+(y.indexOf('?')>-1?'&':'?')+'autoplay=1&rel=0&playsinline=1';f.title=v.getAttribute('data-title')||'Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.setAttribute('allowfullscreen','');
 v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x){}});
