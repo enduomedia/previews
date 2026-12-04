@@ -5182,8 +5182,9 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <p>Your answers stay on your own device. The test saves your progress in your browser's local storage so you can pick up where you left off, and your answers are never sent to the church. Printing or downloading your results creates a file on your device only. To clear your answers, tap Start Over or clear this site's data in your browser.</p>
       <p>The Daily Bible Reading page works the same way. Days you mark as read are saved only in your browser on your device and are never sent to the church.</p>
       <h2>Cookies and Tracking</h2>
-      <p>With your permission, this website uses Google Analytics to see how people use the site, such as which pages are visited, so we can make it better. Google Analytics sets cookies, and it only turns on if you click Accept all or turn on Analytics under Preferences. If you click Reject all, no analytics cookies are set.</p>
-      <p>Your choice is saved in your browser for 365 days. You can change it anytime with Cookie settings at the bottom of any page. This website does not use advertising cookies or tracking pixels.</p>
+      <p>With your permission, this website uses Google Analytics to see how people use the site, such as which pages are visited, so we can make it better. Google Analytics sets cookies, and it only turns on if you click Accept all or turn on Analytics under Preferences.</p>
+      <p>With your permission, this website also uses the Meta Pixel from Meta (the company behind Facebook and Instagram). It helps us see how many people visit the website from our Facebook and Instagram posts, and it lets us show our posts to people who have visited the site. The Meta Pixel sets cookies, and it only turns on if you click Accept all or turn on Facebook and Instagram under Preferences. If you click Reject all, no analytics or Meta Pixel cookies are set.</p>
+      <p>Your choice is saved in your browser for 365 days. You can change it anytime with Cookie settings at the bottom of any page.</p>
       <h2>Content From Other Services</h2>
       <p>Some parts of this site load content from other companies. When they load, these services may receive information such as your IP address and browser type, and may set their own cookies, under their own privacy policies.</p>
       <ul><li>YouTube (Google): sermon videos and video thumbnails</li><li>Google Calendar: our church events calendar</li><li>Breeze: sign-up, registration and giving forms</li></ul>
@@ -5985,11 +5986,12 @@ L.innerHTML=h;L.hidden=false;
 </script>
 <div class="ckb" id="ckb" role="dialog" aria-labelledby="ckb-h" aria-describedby="ckb-d" hidden>
   <h2 id="ckb-h">Cookies</h2>
-  <p id="ckb-d">With your permission, we use Google Analytics cookies to see how people use our website so we can make it better. Nothing is turned on unless you click Accept all.</p>
+  <p id="ckb-d">With your permission, we use Google Analytics and the Meta Pixel (Facebook and Instagram) to see how people find and use our website so we can make it better. Nothing is turned on unless you click Accept all.</p>
   <p>Read our <a href="#privacy" onclick="go('privacy');return false">Privacy Policy</a>.</p>
   <div class="ckb-prefs" id="ckb-prefs" hidden>
     <label class="ckb-opt"><input type="checkbox" checked disabled> <span><b>Essential</b><small>Remembers your cookie choice. Always on.</small></span></label>
     <label class="ckb-opt"><input type="checkbox" id="ckb-an"> <span><b>Analytics</b><small>Google Analytics. Helps us see which pages people visit.</small></span></label>
+    <label class="ckb-opt"><input type="checkbox" id="ckb-mk"> <span><b>Facebook and Instagram</b><small>Meta Pixel. Helps us see visits from our posts and share our posts with people who have visited.</small></span></label>
     <div class="ckb-row"><button type="button" class="btn ckbtn ckbtn-eq" id="ckb-save">Save my choices</button></div>
   </div>
   <div class="ckb-row" id="ckb-main">
@@ -6000,19 +6002,20 @@ L.innerHTML=h;L.hidden=false;
 </div>
 <script>
 (function(){
-var GA='G-359W70PW93',KEY='rbc_consent',DAYS=365,loaded=false,LIVE=/^(www\.)?ravenswood\.church$/i.test(location.hostname);
-var box=document.getElementById('ckb'),prefs=document.getElementById('ckb-prefs'),an=document.getElementById('ckb-an'),pb=document.getElementById('ckb-pref');
-function read(){try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.t&&(Date.now()-c.t)<DAYS*864e5)return c;}catch(e){}return null;}
-function write(a){var c={analytics:!!a,t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}return c;}
-function clearGA(){document.cookie.split(';').forEach(function(x){var k=x.split('=')[0].trim();if(/^_ga/.test(k)){['',location.hostname,'.'+location.hostname].forEach(function(d){document.cookie=k+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');});}});}
+var GA='G-359W70PW93',PX='1115945668161529',KEY='rbc_consent',DAYS=365,loaded=false,pxLoaded=false,LIVE=/^(www\.)?ravenswood\.church$/i.test(location.hostname);
+var box=document.getElementById('ckb'),prefs=document.getElementById('ckb-prefs'),an=document.getElementById('ckb-an'),mk=document.getElementById('ckb-mk'),pb=document.getElementById('ckb-pref');
+function read(){try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.t&&(Date.now()-c.t)<DAYS*864e5&&('marketing' in c))return c;}catch(e){}return null;}
+function write(a,m){var c={analytics:!!a,marketing:!!m,t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}return c;}
+function clearGA(){document.cookie.split(';').forEach(function(x){var k=x.split('=')[0].trim();if(/^_ga|^_fbp$|^_fbc$/.test(k)){['',location.hostname,'.'+location.hostname].forEach(function(d){document.cookie=k+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'');});}});}
 function loadGA(){if(loaded||!LIVE)return;loaded=true;window['ga-disable-'+GA]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA,{page_path:location.pathname+location.hash,page_title:document.title});var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(sc);
 var lh=location.hash;window.addEventListener('hashchange',function(){if(!loaded||location.hash===lh)return;lh=location.hash;setTimeout(function(){gtag('event','page_view',{page_path:location.pathname+location.hash,page_title:document.title,page_location:location.href});},80);});}
-function apply(c){if(c&&c.analytics){loadGA();}else{if(loaded){window['ga-disable-'+GA]=true;clearGA();location.reload();return;}clearGA();}}
+function loadPX(){if(pxLoaded||!LIVE)return;pxLoaded=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PX);fbq('track','PageView');}
+function apply(c){var a=!!(c&&c.analytics),m=!!(c&&c.marketing);if((loaded&&!a)||(pxLoaded&&!m)){if(loaded&&!a)window['ga-disable-'+GA]=true;clearGA();location.reload();return;}if(a)loadGA();if(m)loadPX();if(!a&&!m)clearGA();}
 function hide(){box.hidden=true;prefs.hidden=true;pb.setAttribute('aria-expanded','false');}
-function show(){var c=read();an.checked=!!(c&&c.analytics);box.hidden=false;}
-document.getElementById('ckb-acc').onclick=function(){hide();apply(write(true));};
-document.getElementById('ckb-rej').onclick=function(){hide();apply(write(false));};
-document.getElementById('ckb-save').onclick=function(){hide();apply(write(an.checked));};
+function show(){var c=read();an.checked=!!(c&&c.analytics);mk.checked=!!(c&&c.marketing);box.hidden=false;}
+document.getElementById('ckb-acc').onclick=function(){hide();apply(write(true,true));};
+document.getElementById('ckb-rej').onclick=function(){hide();apply(write(false,false));};
+document.getElementById('ckb-save').onclick=function(){hide();apply(write(an.checked,mk.checked));};
 pb.onclick=function(){var o=prefs.hidden;prefs.hidden=!o;pb.setAttribute('aria-expanded',o?'true':'false');};
 window.rbcCookieSettings=show;
 var c=read();if(c){apply(c);}else if(LIVE){show();}
