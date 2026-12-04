@@ -95,21 +95,6 @@
    "btn": "Christmas Plans"
   },
   {
-   "t": "Petting Zoo (during kids church)",
-   "start": "2026-12-20",
-   "d": "2026-12-20",
-   "until": "2026-12-20T23:59:59-06:00",
-   "lab": "Sun, Dec 20",
-   "long": "Sunday, December 20",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
-   "about": "Goats, Sheep, Donkeys",
-   "desc": "Goats, Sheep, Donkeys",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Pastor's Christmas Story",
    "start": "2026-12-20",
    "d": "2026-12-20",
@@ -125,6 +110,21 @@
    "alt": null,
    "link": "https://ravenswood.church/christmas/",
    "btn": "Christmas Plans"
+  },
+  {
+   "t": "Petting Zoo (during kids church)",
+   "start": "2026-12-20",
+   "d": "2026-12-20",
+   "until": "2026-12-20T23:59:59-06:00",
+   "lab": "Sun, Dec 20",
+   "long": "Sunday, December 20",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
+   "about": "Goats, Sheep, Donkeys",
+   "desc": "Goats, Sheep, Donkeys",
+   "loc": "",
+   "img": null,
+   "alt": null
   },
   {
    "t": "Christmas Eve Service",
@@ -159,7 +159,7 @@
    "alt": null
   },
   {
-   "t": "Teen Fundraiser (Hot Chocolate)",
+   "t": "Youth Fundraiser (Hot Chocolate)",
    "start": "2027-01-03",
    "d": "2027-01-03",
    "until": "2027-01-03T23:59:59-06:00",
@@ -223,21 +223,6 @@
    "alt": null
   },
   {
-   "t": "Kids Church",
-   "start": "2027-01-17",
-   "d": "2027-01-17",
-   "until": "2027-01-17T23:59:59-06:00",
-   "lab": "Sun, Jan 17",
-   "long": "Sunday, January 17",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Name Tag Sunday",
    "start": "2027-01-17",
    "d": "2027-01-17",
@@ -253,14 +238,14 @@
    "alt": null
   },
   {
-   "t": "Teen Girls' Fellowship",
-   "start": "2027-01-22T16:00:00-06:00",
-   "d": "2027-01-22",
-   "until": "2027-01-22T16:30:00-06:00",
-   "lab": "Fri, Jan 22 · 4 to 6 PM",
-   "long": "Friday, January 22, 4 to 6 PM",
-   "cat": "youth",
-   "who": "Ravenswood Youth",
+   "t": "Kids Church",
+   "start": "2027-01-17",
+   "d": "2027-01-17",
+   "until": "2027-01-17T23:59:59-06:00",
+   "lab": "Sun, Jan 17",
+   "long": "Sunday, January 17",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
    "about": "",
    "desc": "",
    "loc": "",
@@ -268,14 +253,14 @@
    "alt": null
   },
   {
-   "t": "Lord's Supper",
-   "start": "2027-01-31",
-   "d": "2027-01-31",
-   "until": "2027-01-31T23:59:59-06:00",
-   "lab": "Sun, Jan 31",
-   "long": "Sunday, January 31",
-   "cat": "church",
-   "who": "Whole Church",
+   "t": "Youth Girls' Fellowship",
+   "start": "2027-01-22T16:00:00-06:00",
+   "d": "2027-01-22",
+   "until": "2027-01-22T16:30:00-06:00",
+   "lab": "Fri, Jan 22 · 4 to 6 PM",
+   "long": "Friday, January 22, 4 to 6 PM",
+   "cat": "youth",
+   "who": "Ravenswood Youth",
    "about": "",
    "desc": "",
    "loc": "",
@@ -298,7 +283,22 @@
    "alt": null
   },
   {
-   "t": "Teen Fundraiser (Hot Chocolate)",
+   "t": "Lord's Supper",
+   "start": "2027-01-31",
+   "d": "2027-01-31",
+   "until": "2027-01-31T23:59:59-06:00",
+   "lab": "Sun, Jan 31",
+   "long": "Sunday, January 31",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Youth Fundraiser (Hot Chocolate)",
    "start": "2027-02-07",
    "d": "2027-02-07",
    "until": "2027-02-07T23:59:59-06:00",
@@ -313,7 +313,7 @@
    "alt": null
   },
   {
-   "t": "Teen Girls' Fellowship",
+   "t": "Youth Girls' Fellowship",
    "start": "2027-02-12T16:00:00-06:00",
    "d": "2027-02-12",
    "until": "2027-02-12T16:30:00-06:00",
@@ -403,7 +403,7 @@
    "alt": null
   },
   {
-   "t": "Teen Fundraiser (Hot Chocolate)",
+   "t": "Youth Fundraiser (Hot Chocolate)",
    "start": "2027-03-07",
    "d": "2027-03-07",
    "until": "2027-03-07T23:59:59-06:00",
@@ -418,7 +418,7 @@
    "alt": null
   },
   {
-   "t": "Teen Girls' Fellowship",
+   "t": "Youth Girls' Fellowship",
    "start": "2027-03-12T16:00:00-06:00",
    "d": "2027-03-12",
    "until": "2027-03-12T16:30:00-06:00",
@@ -450,7 +450,7 @@
    "btn": "Baptism Info"
   },
   {
-   "t": "Teen Easter Outreach 5 PM",
+   "t": "Youth Easter Outreach 5 PM",
    "start": "2027-03-14",
    "d": "2027-03-14",
    "until": "2027-03-14T23:59:59-05:00",
@@ -495,21 +495,6 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Sunrise Service",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -518,6 +503,21 @@
    "long": "Sunday, March 28",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
