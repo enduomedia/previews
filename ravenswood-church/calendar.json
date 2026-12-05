@@ -95,21 +95,6 @@
    "btn": "Christmas Plans"
   },
   {
-   "t": "Petting Zoo (during kids church)",
-   "start": "2026-12-20",
-   "d": "2026-12-20",
-   "until": "2026-12-20T23:59:59-06:00",
-   "lab": "Sun, Dec 20",
-   "long": "Sunday, December 20",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
-   "about": "Goats, Sheep, Donkeys",
-   "desc": "Goats, Sheep, Donkeys",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Pastor's Christmas Story",
    "start": "2026-12-20",
    "d": "2026-12-20",
@@ -125,6 +110,21 @@
    "alt": null,
    "link": "https://ravenswood.church/christmas/",
    "btn": "Christmas Plans"
+  },
+  {
+   "t": "Petting Zoo (during kids church)",
+   "start": "2026-12-20",
+   "d": "2026-12-20",
+   "until": "2026-12-20T23:59:59-06:00",
+   "lab": "Sun, Dec 20",
+   "long": "Sunday, December 20",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
+   "about": "Goats, Sheep, Donkeys",
+   "desc": "Goats, Sheep, Donkeys",
+   "loc": "",
+   "img": null,
+   "alt": null
   },
   {
    "t": "Christmas Eve Service",
@@ -433,6 +433,21 @@
    "alt": null
   },
   {
+   "t": "Youth Easter Outreach 5 PM",
+   "start": "2027-03-14",
+   "d": "2027-03-14",
+   "until": "2027-03-14T23:59:59-05:00",
+   "lab": "Sun, Mar 14",
+   "long": "Sunday, March 14",
+   "cat": "youth",
+   "who": "Ravenswood Youth",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Baptism Sunday",
    "start": "2027-03-14",
    "d": "2027-03-14",
@@ -450,21 +465,6 @@
    "btn": "Baptism Info"
   },
   {
-   "t": "Youth Easter Outreach 5 PM",
-   "start": "2027-03-14",
-   "d": "2027-03-14",
-   "until": "2027-03-14T23:59:59-05:00",
-   "lab": "Sun, Mar 14",
-   "long": "Sunday, March 14",
-   "cat": "youth",
-   "who": "Ravenswood Youth",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Good Friday (7PM)",
    "start": "2027-03-26",
    "d": "2027-03-26",
@@ -480,21 +480,6 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Kids Church/Easter Egg Hunt",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -503,6 +488,21 @@
    "long": "Sunday, March 28",
    "cat": "kids",
    "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
