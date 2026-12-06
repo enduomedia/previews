@@ -433,6 +433,21 @@
    "alt": null
   },
   {
+   "t": "Youth Easter Outreach 5 PM",
+   "start": "2027-03-14",
+   "d": "2027-03-14",
+   "until": "2027-03-14T23:59:59-05:00",
+   "lab": "Sun, Mar 14",
+   "long": "Sunday, March 14",
+   "cat": "youth",
+   "who": "Ravenswood Youth",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Baptism Sunday",
    "start": "2027-03-14",
    "d": "2027-03-14",
@@ -448,21 +463,6 @@
    "alt": null,
    "link": "https://ravenswood.church/baptism-and-membership/",
    "btn": "Baptism Info"
-  },
-  {
-   "t": "Youth Easter Outreach 5 PM",
-   "start": "2027-03-14",
-   "d": "2027-03-14",
-   "until": "2027-03-14T23:59:59-05:00",
-   "lab": "Sun, Mar 14",
-   "long": "Sunday, March 14",
-   "cat": "youth",
-   "who": "Ravenswood Youth",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
   },
   {
    "t": "Good Friday (7PM)",
