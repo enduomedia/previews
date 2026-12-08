@@ -5291,7 +5291,6 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
   </div>
   <section class="rp-main"><div class="wrap rp-wrap" id="bb-body" aria-live="polite"><p class="rp-load">Loading...</p></div></section>
   <div class="wrap"><div class="devnote"><b>HIDDEN PAGE.</b> Lives at ravenswood.church/bible. The whole Bible in the King James Version and the Berean Standard Bible (both public domain, stored on the site). Readers switch translations with the small chip above the text, and their choice is remembered on their device and shared with the reading plan. Links: /bible (last chapter read, or the book list), /bible/#john-3 (a chapter), /bible/#luke-1-37 (a verse, highlighted). Tap any verse to make a Feed (4:5) or Story (9:16) image. Pinned to the top of the links on ravenswood.church/today, so seat-back QR codes can point here.</div></div>
-</div>
 <div id="bbv" class="rbcbox rpv bbv" hidden>
   <div class="rbcbox-scrim" data-bbvclose></div>
   <div class="rbcbox-dlg" role="dialog" aria-modal="true" aria-labelledby="bbv-t">
@@ -5304,6 +5303,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <div class="rp-acts"><button type="button" class="red" data-bbv="dl">Download Image</button><button type="button" data-bbv="share" hidden>Share</button></div>
     </div>
   </div>
+</div>
 </div>
 
 <div class="page" id="today" data-title="Ravenswood Today | Ravenswood Baptist Church">
@@ -6271,7 +6271,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     ctx.save();ctx.globalAlpha=.75;ctx.font=af();spaced(ctx,ab,sx+w+Math.round(size*.36),y,2);ctx.restore();return w+aw;}
   /* the verse block sits in the middle of the safe area: top..bot */
   function area(H){return H>1500?{top:300,bot:H-330,foot:H-240}:{top:130,bot:H-190,foot:H-90};}
-  var PH={};function photo(n){if(!PH[n])PH[n]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='img/'+n;});return PH[n];}
+  var PH={};function photo(n){if(!PH[n])PH[n]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=n;});return PH[n];}
   function cover(ctx,im,W,H,fx,fy){var s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;ctx.drawImage(im,(W-w)*(fx==null?.5:fx),(H-h)*(fy==null?.5:fy),w,h);}
   function vgrad(ctx,W,H,stops){var g=ctx.createLinearGradient(0,0,0,H);stops.forEach(function(s){g.addColorStop(s[0],s[1]);});ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   function slantRect(ctx,x,y,w,h,k){ctx.beginPath();ctx.moveTo(x+k,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-k,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();}
@@ -6280,14 +6280,14 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   /* Style list. Each one is drawn at the size asked for (Feed 1080 x 1350 or Story 1080 x 1920). Dark backgrounds only. */
   var STY=[
     /* 1 Chicago skyline photo, verse over the dark sky */
-    {n:'Skyline',sw:'linear-gradient(#111,#555)',img:'skyline.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+    {n:'Skyline',sw:'linear-gradient(#111,#555)',img:'img/skyline.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       if(im){ctx.save();ctx.globalAlpha=.9;var s=W/im.width*1.25,h=im.height*s;ctx.drawImage(im,(W-im.width*s)/2,H-h,im.width*s,h);ctx.restore();}
       vgrad(ctx,W,H,[[0,'rgba(20,21,24,1)'],[.42,'rgba(20,21,24,.92)'],[.7,'rgba(20,21,24,.35)'],[1,'rgba(20,21,24,.55)']]);
       ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,(A.bot-A.top)*.55,96,30,1.3),y=A.top+30;
       ctx.fillStyle=C.red;ctx.fillRect(100,y,70,7);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,100,y+50);refLine(ctx,v.ref,100,y+50+F.h+80,48,C.teal,'left');
       brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.85)','#fff');}},
     /* 2 the sanctuary from the back in black and white, deep shade where the words sit */
-    {n:'Sanctuary',sw:'linear-gradient(#666,#1E2024)',img:'b_worship.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+    {n:'Sanctuary',sw:'linear-gradient(#666,#1E2024)',img:'img/b_worship.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       if(im){cover(ctx,im,W,H,.5,.35);ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(0,0,W,H);ctx.restore();}
       vgrad(ctx,W,H,[[0,'rgba(30,32,36,.35)'],[.3,'rgba(30,32,36,.78)'],[.6,'rgba(30,32,36,.9)'],[1,'rgba(30,32,36,.96)']]);
       var top=A.top+(A.bot-A.top)*.18;ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,A.bot-top-140,96,30,1.3),blk=F.h+130,y=top+Math.max(0,(A.bot-top-blk)/2);
@@ -6358,7 +6358,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       var top=cy+rad+70;ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(700),860,A.bot-top-110,96,30,1.28),y=top+Math.max(0,(A.bot-top-F.h-110)/2);
       ctx.font=bodyF(700)(F.size);para(ctx,F,P,y);refLine(ctx,v.ref,P,y+F.h+86,48,C.teal,'left');brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.8)',C.red);}},
     /* 14 blurred congregation photo in black and white */
-    {n:'Gathered',sw:'linear-gradient(#777,#222)',img:'worship_bw.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+    {n:'Gathered',sw:'linear-gradient(#777,#222)',img:'img/worship_bw.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       if(im)cover(ctx,im,W,H,.5,.5);vgrad(ctx,W,H,[[0,'rgba(30,32,36,.5)'],[.5,'rgba(30,32,36,.78)'],[1,'rgba(30,32,36,.94)']]);
       ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,A.bot-A.top-140,96,30,1.3),blk=F.h+100,y=A.top+30+Math.max(0,(A.bot-A.top-30-blk)/2);
       ctx.fillStyle=C.teal;ctx.fillRect(100,y-44,80,8);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,100,y);refLine(ctx,v.ref,100,y+F.h+86,48,C.teal,'left');brand(ctx,cr,100,A.foot,'left','rgba(255,255,255,.85)','#fff');}}];
