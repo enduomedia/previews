@@ -6187,6 +6187,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function chip(){return '<button type="button" class="rp-trchip" aria-haspopup="true" aria-expanded="false" aria-label="Bible translation: '+TRS[TR].name+'. Change translation"><span class="ab">'+TRS[TR].abbr+'</span>'+CHEV+'</button>';}
   var cur=null,lastSub='';
+  function chapsBtn(on){var x=document.getElementById('bb-chapsbtn');x.hidden=!on;x.style.display=on?'':'none';}
   function say(t){msg.textContent=t||'';msg.hidden=!t;}
   function show(sub){sub=String(sub||'');lastSub=sub;say('');
     if(sub==='books')return books();
@@ -6196,17 +6197,17 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   window.bbShow=show;
   function parseSub(s){var m=/^([123]-)?([a-z-]+?)(?:-(\d+)(?:-(\d+)(?:-(\d+))?)?)?$/.exec(s||'');if(!m)return null;var b=BY[(m[1]||'')+m[2]];if(!b)return null;
     var c=m[3]?+m[3]:0;if(c>b.ch)c=b.ch;return {b:b,c:c,v:m[4]?+m[4]:0,v2:m[5]?+m[5]:0};}
-  function books(note){cur=null;titleEl.textContent='Read the Bible';document.getElementById('bb-chapsbtn').hidden=true;
+  function books(note){cur=null;titleEl.textContent='Read the Bible';chapsBtn(false);
     var l=lastGet(),lr=l&&parseSub(l),h='';
     if(lr&&lr.c)h+='<a class="bb-resume" href="'+link(l)+'" data-sub="'+esc(l)+'"><b>'+esc(chName(lr.b,lr.c))+'</b><span>Pick up where you left off &rarr;</span></a>';
     if(note)h+='<p class="bb-hint">'+esc(note)+'</p>';
     [['Old Testament',0,39,'ot'],['New Testament',39,66,'nt']].forEach(function(s){h+='<div class="bb-sec '+s[3]+'"><h2>'+s[0]+'</h2><div class="bb-bgrid">';
       for(var i=s[1];i<s[2];i++){var b=BK[i];h+='<a href="'+link(b.ch===1?b.slug+'-1':b.slug)+'" data-sub="'+(b.ch===1?b.slug+'-1':b.slug)+'">'+esc(b.name)+'</a>';}h+='</div></div>';});
     body.innerHTML=h;}
-  function chapters(b){cur={b:b};titleEl.textContent=b.name;document.getElementById('bb-chapsbtn').hidden=true;var l=parseSub(lastGet()),h='<div class="bb-sec '+(b.i<39?'ot':'nt')+'"><h2>Pick a Chapter</h2><div class="bb-cgrid">';
+  function chapters(b){cur={b:b};titleEl.textContent=b.name;chapsBtn(false);var l=parseSub(lastGet()),h='<div class="bb-sec '+(b.i<39?'ot':'nt')+'"><h2>Pick a Chapter</h2><div class="bb-cgrid">';
     for(var c=1;c<=b.ch;c++)h+='<a href="'+link(b.slug+'-'+c)+'" data-sub="'+b.slug+'-'+c+'"'+(l&&l.b===b&&l.c===c?' class="last" title="Last read"':'')+'>'+c+'</a>';
     body.innerHTML=h+'</div></div>';}
-  function chapter(r){var b=r.b,c=r.c,k=b.slug+'-'+c,my=TR;cur=r;lastSet(k);titleEl.textContent=chName(b,c);document.getElementById('bb-chapsbtn').hidden=b.ch===1;
+  function chapter(r){var b=r.b,c=r.c,k=b.slug+'-'+c,my=TR;cur=r;lastSet(k);titleEl.textContent=chName(b,c);chapsBtn(b.ch>1);
     var prev=c>1?{b:b,c:c-1}:(b.i>0?{b:BK[b.i-1],c:BK[b.i-1].ch}:null),next=c<b.ch?{b:b,c:c+1}:(b.i<65?{b:BK[b.i+1],c:1}:null);
     var pg=function(x,cls,lab){return x?'<a class="'+cls+'" href="'+link(x.b.slug+'-'+x.c)+'" data-sub="'+x.b.slug+'-'+x.c+'" aria-label="'+lab+', '+esc(chName(x.b,x.c))+'">'+(cls==='prev'?'&lsaquo; ':'')+esc(chName(x.b,x.c))+(cls==='next'?' &rsaquo;':'')+'</a>':'';};
     body.innerHTML='<div class="bb-bar"><div class="bb-crumb"><a href="'+link('books')+'" data-sub="books">Books</a> &nbsp;/&nbsp; '+(b.ch>1?'<a href="'+link(b.slug)+'" data-sub="'+b.slug+'">'+esc(b.name)+'</a> &nbsp;/&nbsp; Chapter '+c:esc(b.name))+'</div>'+chip()+'</div>'+
@@ -6399,7 +6400,8 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       if(!dlg.contains(document.activeElement)){e.preventDefault();first.focus();}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastF.focus();}else if(!e.shiftKey&&document.activeElement===lastF){e.preventDefault();first.focus();}}});
   window.bbVerseImage=function(slug,c,v,v2,sz,st){O={b:BY[slug],c:c,v:v,v2:v2||v};SZ=sz||'feed';ST=st||0;return selText().then(render).then(function(){return moC;});};
   /* first load straight onto #bible or #bible/john-3 */
-  if(page.classList.contains('active')){var h=location.hash.slice(1),i=h.indexOf('/');show(i>0?h.slice(i+1):'');}
+  /* preview links look like #bible/john-3; on the live site the page is /bible/ and the link is #john-3 */
+  if(page.classList.contains('active')){var h=location.hash.slice(1);if(h==='bible'||h.indexOf('bible/')===0)h=h.slice(6);show(h);}
 })();
 </script>
 <script>
