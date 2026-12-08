@@ -2367,6 +2367,11 @@ button.evbtn{background:transparent;}
 #readingplan.gl .rp-btn{border-color:var(--gl-m);color:var(--gl-m);background:rgba(255,255,255,.55);font-family:'GLSub',sans-serif;font-weight:400;letter-spacing:.04em;}
 #readingplan.gl .rp-btn:hover{background:var(--gl-m);color:var(--gl-c);}
 #readingplan.gl .rp-btn.on{background:var(--gl-r);border-color:var(--gl-r);color:#fff;}
+/* KJV / BSB switcher (2027 plan only). The choice is remembered on this device. */
+.rp-tr{display:flex;margin-left:4px;}.rp-tr[hidden]{display:none;}.rp-tr .rp-btn{padding:0 14px;}.rp-tr .rp-btn+.rp-btn{margin-left:-2px;}
+#readingplan.gl .rp-tr .rp-btn[aria-pressed="true"]{background:var(--gl-m);border-color:var(--gl-m);color:var(--gl-c);}
+.rp-text .v.om{cursor:default;color:inherit;opacity:.62;font-style:italic;}
+@media(max-width:560px){.rp-tr{margin-left:0;flex:1.25;}.rp-tr .rp-btn{flex:1;padding:0 8px;}}
 #readingplan.gl .rp-over,#readingplan.gl .rp-pass,#readingplan.gl .rp-card,#readingplan.gl .rp-cu,#readingplan.gl .rp-mo{box-shadow:0 2px 0 rgba(104,44,46,.14);}
 #readingplan.gl .rp-over .grp{font-family:'GLSub',sans-serif;font-weight:400;color:var(--gl-r);letter-spacing:.1em;}
 #readingplan.gl .rp-over a{font-family:'GLSub',sans-serif;font-weight:400;text-transform:none;font-size:21px;color:var(--gl-m);border-bottom-color:rgba(104,44,46,.14);}
@@ -4842,7 +4847,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <p class="rp-sub" id="rp-sub">&nbsp;</p>
       <div class="rp-nav">
         <nav class="rp-days" id="rp-days" aria-label="Pick a day"></nav>
-        <div class="rp-tools"><button type="button" class="rp-btn" id="rp-todaybtn">Today</button><button type="button" class="rp-btn" id="rp-yearbtn" aria-pressed="false">Full Year</button></div>
+        <div class="rp-tools"><button type="button" class="rp-btn" id="rp-todaybtn">Today</button><button type="button" class="rp-btn" id="rp-yearbtn" aria-pressed="false">Full Year</button><div class="rp-tr" id="rp-tr" role="group" aria-label="Bible translation" hidden><button type="button" class="rp-btn" data-tr="kjv" aria-pressed="true">KJV</button><button type="button" class="rp-btn" data-tr="bsb" aria-pressed="false">BSB</button></div></div>
       </div>
     </div>
   </div>
@@ -5602,9 +5607,15 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
 (function(){
   var page=document.getElementById('readingplan');if(!page)return;
   var body=document.getElementById('rp-body'),hDate=document.getElementById('rp-date'),hSub=document.getElementById('rp-sub'),daysEl=document.getElementById('rp-days');
-  var PLAN=null,KV=null,PLANS={},BOOKS={},SLUG={},loading=null,cur=null,curSt=0;
+  var PLAN=null,KV=null,PLANS={},BOOKS={},SLUG={},loading=null,cur=null,curSt=0,lastSub='';
+  /* Translations. KJV and BSB are public domain and load from local files. The 2026 plan always stays KJV.
+     To add an API translation later (ESV, NIV), add an entry with api:true and load one chapter at a time, with its copyright line, and no local copy. */
+  var TRS={kjv:{abbr:'KJV',path:'data/bible/'},bsb:{abbr:'BSB',path:'data/bible-bsb/'}},TR='kjv';
+  try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
+  function trNow(){return PLAN&&PLAN.year>2026?TR:'kjv';}
+  function trSync(){var w=document.getElementById('rp-tr');if(!w)return;w.hidden=!(PLAN&&PLAN.year>2026);w.querySelectorAll('[data-tr]').forEach(function(b){var on=b.getAttribute('data-tr')===TR;b.setAttribute('aria-pressed',on);});}
   /* 2027 and later: data/plan2027.json (Navigators Book-at-a-Time, two readings a day, each reading has a slot: 0 = first reading, 1 = second reading) and data/keyverses2027.json ({"m-d":{"a":first reading verse,"b":second reading verse}}). The plan shown follows the year of the day being viewed. */
-  function use(y){var p=PLANS[y]||(y>2026?PLANS[2027]:PLANS[2026])||PLANS[2026];if(p){PLAN=p.plan;KV=p.kv;var th=document.getElementById('rp-theme');if(th)th.textContent=PLAN.year>2026?PLAN.title:'Yet Not I, But Christ';page.classList.toggle('gl',PLAN.year>2026);var rv=document.getElementById('rpv');if(rv)rv.classList.toggle('gl',PLAN.year>2026);}}
+  function use(y){var p=PLANS[y]||(y>2026?PLANS[2027]:PLANS[2026])||PLANS[2026];if(p){PLAN=p.plan;KV=p.kv;var th=document.getElementById('rp-theme');if(th)th.textContent=PLAN.year>2026?PLAN.title:'Yet Not I, But Christ';page.classList.toggle('gl',PLAN.year>2026);var rv=document.getElementById('rpv');if(rv)rv.classList.toggle('gl',PLAN.year>2026);trSync();}}
   function two(){return PLAN&&PLAN.columns.length===2;}
   var POEM={'Job':1,'Psalms':1,'Proverbs':1,'Ecclesiastes':1,"Solomon's Song":1,'Lamentations':1};
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -5633,8 +5644,9 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       .then(function(a){PLANS[2026]={plan:a[0],kv:a[1]};if(a[2])PLANS[2027]={plan:a[2],kv:a[3]};
         [a[0],a[2]].forEach(function(P){if(P)P.days.forEach(function(d){d.readings.forEach(function(r){SLUG[r.book]=r.slug;});});});use(today().getFullYear());});
     loading.catch(function(){loading=null;});return loading;}
-  function book(slug){if(!BOOKS[slug])BOOKS[slug]=fetch('data/bible/'+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});
-    BOOKS[slug].catch(function(){delete BOOKS[slug];});return BOOKS[slug];}
+  function book(slug){var t=trNow(),k=t+'/'+slug;if(!BOOKS[k])BOOKS[k]=fetch(TRS[t].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});
+    BOOKS[k].catch(function(){delete BOOKS[k];});return BOOKS[k];}
+  var trEl=document.getElementById('rp-tr');if(trEl)trEl.addEventListener('click',function(e){var b=e.target.closest('[data-tr]');if(!b)return;var t=b.getAttribute('data-tr');if(!TRS[t]||t===TR)return;TR=t;try{localStorage.setItem('rbc_bible_tr',t);}catch(x){}trSync();var y=window.scrollY;show(lastSub);requestAnimationFrame(function(){window.scrollTo(0,y);});});
   function chips(sel){var t=today(),h='';
     for(var i=-3;i<=3;i++){var d=new Date(t.getTime());d.setDate(d.getDate()+i);var m=d.getMonth()+1,dd=d.getDate(),k=m+'-'+dd,cls='rp-day';
       if(i===0)cls+=' today';if(k===sel)cls+=' on';if(dd>25)cls+=' cu';else if(PLAN&&readAll()[d.getFullYear()+'-'+m+'-'+dd])cls+=' done';
@@ -5647,7 +5659,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   body.addEventListener('change',function(e){var c=e.target;if(!c.matches('[data-read]'))return;var p=c.getAttribute('data-read').split('-');setRead(+p[0],+p[1],c.checked);
     body.querySelectorAll('[data-read="'+c.getAttribute('data-read')+'"]').forEach(function(x){x.checked=c.checked;x.parentNode.classList.toggle('is-done',c.checked);});chips(cur);});
   /* ---------- views ---------- */
-  function show(sub){sub=sub||'';var tk=keyOf(today());
+  function show(sub){sub=sub||'';lastSub=sub;var tk=keyOf(today());
     if(!PLANS[2026]){body.innerHTML='<p class="rp-load">Loading today\'s reading...</p>';
       load().then(function(){show(sub);}).catch(function(){body.innerHTML='<p class="rp-load">We couldn\'t load the reading plan right now. Please check your connection and try again, or <a href="files/ravenswood-2026-bible-reading-plan.pdf" data-rbcpdf>open the printable plan</a>.</p>';});return;}
     if(sub==='year'){VY=today().getFullYear();use(VY);cur='year';chips('year');yearView();return;}
@@ -5696,7 +5708,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function passageHTML(r,B){var h='',multi=r.chapterEnd>r.chapterStart;
     for(var c=r.chapterStart;c<=r.chapterEnd;c++){var V=B[c-1]||[],a=(c===r.chapterStart&&r.verseStart)?r.verseStart:1,z=(c===r.chapterEnd&&r.verseEnd)?r.verseEnd:V.length;
       if(multi)h+='<h4>'+esc(bookName(r.book,1,1)+' '+c)+'</h4>';h+='<p>';
-      for(var v=a;v<=z&&v<=V.length;v++)h+='<span class="v" data-b="'+esc(r.book)+'" data-c="'+c+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>';
+      for(var v=a;v<=z&&v<=V.length;v++)h+=V[v-1]?'<span class="v" data-b="'+esc(r.book)+'" data-c="'+c+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om"><sup>'+v+'</sup>Some manuscripts include this verse. </span>';
       h+='</p>';}
     return h;}
   function inPass(r,b,c,v){if(r.book!==b)return false;var s=r.chapterStart*1000+(r.verseStart||1),e=r.chapterEnd*1000+(r.verseEnd||999),x=c*1000+v;return x>=s&&x<=e;}
@@ -5726,7 +5738,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   body.addEventListener('click',function(e){
     var k=e.target.closest('[data-k]');if(k&&body.contains(k)){e.preventDefault();go('readingplan/'+k.getAttribute('data-k'));return;}
     var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var p=document.getElementById('rp-p'+j.getAttribute('data-jump'));if(p){p.open=true;p.scrollIntoView({behavior:'smooth',block:'start'});}return;}
-    var v=e.target.closest('.v');if(v){body.querySelectorAll('.v.sel').forEach(function(x){x.classList.remove('sel');});v.classList.add('sel');
+    var v=e.target.closest('.v:not(.om)');if(v){body.querySelectorAll('.v.sel').forEach(function(x){x.classList.remove('sel');});v.classList.add('sel');
       var sup=v.querySelector('sup'),t=v.textContent.slice(sup?sup.textContent.length:0).trim();var ti=v.closest('.rp-text'),vg=ti&&ti.getAttribute('data-g')?ti.getAttribute('data-g'):(ti&&+ti.getAttribute('data-i')>=2?'ot':'nt');openV({book:v.getAttribute('data-b'),c:+v.getAttribute('data-c'),v:+v.getAttribute('data-v'),t:t},vg,stFor(vg),v);return;}
     var cd=e.target.closest('.rp-card');if(cd&&cd._v){var a=e.target.closest('[data-act]');
       if(a){if(a.getAttribute('data-act')==='dl')save(cd.querySelector('canvas'),cd._v);else share(cd.querySelector('canvas'),cd._v);}
@@ -5823,7 +5835,11 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var glFontP=null;function glFonts(){if(!glFontP){try{glFontP=Promise.all(['40px GLSub','56px GLHead'].map(function(f){return document.fonts.load(f);})).catch(function(){});}catch(e){glFontP=Promise.resolve();}}return glFontP;}
   function isGL(){return !!(PLAN&&PLAN.year>2026);}
   function glF(s){return s+'px '+GLSUB;}
-  function glRef(ctx,s,x,y,size,col,align,maxW){ctx.font=size+'px '+GLHEAD;while(ctx.measureText(s).width>(maxW||860)&&size>28){size-=2;ctx.font=size+'px '+GLHEAD;}ctx.fillStyle=col;ctx.textAlign=align||'left';ctx.fillText(s,x,y);ctx.textAlign='left';}
+  var GLTR='KJV';
+  /* reference plus small translation initials (KJV or BSB) right after it */
+  function glRef(ctx,s,x,y,size,col,align,maxW){var tf=function(){return Math.round(size*.46)+'px '+GLSUB;},gap=function(){return Math.round(size*.28);},tw=function(){ctx.font=tf();return ctx.measureText(GLTR).width+gap();},W=function(){ctx.font=size+'px '+GLHEAD;return ctx.measureText(s).width+tw();};
+    while(W()>(maxW||860)&&size>28)size-=2;var rw=(ctx.font=size+'px '+GLHEAD,ctx.measureText(s).width),total=rw+tw(),sx=align==='center'?x-total/2:align==='right'?x-total:x;
+    ctx.font=size+'px '+GLHEAD;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(s,sx,y);ctx.font=tf();ctx.save();ctx.globalAlpha=.8;ctx.fillText(GLTR,sx+rw+gap(),y);ctx.restore();ctx.textAlign='left';}
   function glBands(ctx,x,y,w,h){var bh=h/5;GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(x,y+i*bh,w,Math.ceil(bh));});}
   var GLSTY=[{n:'Stripes',sw:'linear-gradient(90deg,'+GL.y+' 0 6%,'+GL.o+' 6% 12%,'+GL.r+' 12% 18%,'+GL.p+' 18% 24%,'+GL.s+' 24% 30%,'+GL.c+' 30% 100%)'},
     {n:'Maroon',sw:GL.m},{n:'Checker',sw:'repeating-conic-gradient(#e3d3c3 0 25%,'+GL.c+' 0 50%) 0 0/14px 14px'},
@@ -5865,10 +5881,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+88,56,GL.m,'center',760);footer(ctx,cr,W/2,930,'center',GL.m,GL.m);},
     /* 9 the reference in the series lettering, cream letters with a maroon edge and a rainbow shadow */
     function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);
-      var rr=v.ref.replace(/ /g,'  '),s=120;ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width>800&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
+      var rr=v.ref.replace(/ /g,'  '),s=120,aw=function(){ctx.font=Math.round(s*.34)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>820&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
+      var A=aw();ctx.font=s+'px '+GLHEAD;var lw=ctx.measureText(rr).width,cx=W/2-A/2;
       ctx.font=s+'px '+GLSUB;var F=fit(ctx,v.text,glF,860,840-s-150,92,26,1.32),ry=80+Math.max(0,(840-(s*1.1+70+F.h))/2)+s;ctx.font=s+'px '+GLHEAD;ctx.textAlign='center';ctx.lineJoin='round';
-      [GL.s,GL.p,GL.r,GL.o].forEach(function(c,i){var k=(4-i)*Math.round(s/20);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=s/6;ctx.strokeText(rr,W/2+k,ry+k);ctx.fillText(rr,W/2+k,ry+k);});
-      ctx.strokeStyle=GL.m;ctx.lineWidth=s/6;ctx.strokeText(rr,W/2,ry);ctx.fillStyle=GL.c;ctx.fillText(rr,W/2,ry);ctx.textAlign='left';
+      [GL.s,GL.p,GL.r,GL.o].forEach(function(c,i){var k=(4-i)*Math.round(s/20);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=s/6;ctx.strokeText(rr,cx+k,ry+k);ctx.fillText(rr,cx+k,ry+k);});
+      ctx.strokeStyle=GL.m;ctx.lineWidth=s/6;ctx.strokeText(rr,cx,ry);ctx.fillStyle=GL.c;ctx.fillText(rr,cx,ry);ctx.textAlign='left';
+      ctx.font=Math.round(s*.34)+'px '+GLSUB;ctx.fillStyle=GL.m;ctx.fillText(GLTR,cx+lw/2+Math.round(s*.22)+Math.round(s/10),ry);
       ctx.fillStyle=GL.m;ctx.font=glF(F.size);var y=ry+70;
       para(ctx,F,W/2,y,'center');footer(ctx,cr,W/2,986,'center',GL.m,GL.m);},
     /* 10 terracotta with a rainbow band across the top */
@@ -5898,10 +5916,10 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function shown(t){return String(t).replace(/[,;:]\s*$/,'.');}
   function draw(cv,kv,g,st){g=g==='ot'?'ot':'nt';var N=isGL()?GLDRAW.length:5;st=((+st||0)%N+N)%N;cv._st=st;cv._g=g;
     if(isGL())return Promise.all([fonts(),glFonts(),crown(),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-card-checker.jpg'),glImg('goodlife-logo.png'),glImg('goodlife-grain.jpg'),glImg('goodlife-road.webp'),glImg('goodlife-card-road.jpg')]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
-      GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});glGrain(ctx,a[6]);return cv;});
+      GLTR=TRS[trNow()].abbr;GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});glGrain(ctx,a[6]);return cv;});
     return Promise.all([fonts(),crown()]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
       DRAW[g][st](ctx,{text:shown(kv.t),ref:vref(kv).toUpperCase()},a[1]);return cv;});}
-  function fname(kv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
+  function fname(kv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')+(isGL()?'-'+trNow():'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
   function blob(cv){return new Promise(function(ok){if(cv.toBlob)cv.toBlob(function(b){ok(b);},'image/png');else ok(null);});}
   var isTouch=false;try{isTouch=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}catch(e){}
   function dl(cv,kv){blob(cv).then(function(b){var a=document.createElement('a'),u=b?URL.createObjectURL(b):cv.toDataURL('image/png');a.href=u;a.download=fname(kv);document.body.appendChild(a);a.click();a.remove();if(b)setTimeout(function(){URL.revokeObjectURL(u);},4000);});}
