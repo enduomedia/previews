@@ -6379,10 +6379,10 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     var words=O.text.split(' ').length,ok=function(i){return !STY[i].max||words<=STY[i].max;};if(!ok(ST)){for(var q=0;q<STY.length;q++)if(ok(q)){ST=q;break;}}O.st=ST;
     var sw='<span>Style</span>';STY.forEach(function(x,i){if(!ok(i))return;sw+='<button type="button" data-bst="'+i+'" style="background:'+x.sw+'" aria-label="Style '+(i+1)+', '+x.n+'" aria-pressed="'+(i===ST)+'"></button>';});mo.querySelector('.bbv-sw').innerHTML=sw;
     mo.querySelector('#bbv-t').textContent=bookRef(O.b,O.c,O.v,O.v2)+' '+TRS[TR].abbr;
-    mo.querySelector('[data-bbv="less"]').hidden=O.v2<=O.v;mo.querySelector('[data-bbv="more"]').hidden=!(O.v2<(O.max||0)&&O.v2-O.v<3&&O.text.length<420);
+    var vis=function(el,on){el.hidden=!on;el.style.display=on?'':'none';};vis(mo.querySelector('[data-bbv="less"]'),O.v2>O.v);vis(mo.querySelector('[data-bbv="more"]'),O.v2<(O.max||0)&&O.v2-O.v<3&&O.text.length<420);
     return drawV(moC,O);}
   function openV(b,c,v,v2,trig){O={b:b,c:c,v:v,v2:v2};last=trig||document.activeElement;body.querySelectorAll('.v.sel').forEach(function(x){x.classList.remove('sel');});if(trig)trig.classList.add('sel');
-    selText().then(function(){mo.querySelector('[data-bbv="share"]').hidden=!canFile;mo.hidden=false;document.documentElement.classList.add('rbc-lock');requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add('open');});});render();mo.querySelector('.rbcbox-x').focus();});}
+    selText().then(function(){(function(b){b.hidden=!canFile;b.style.display=canFile?'':'none';})(mo.querySelector('[data-bbv="share"]'));mo.hidden=false;document.documentElement.classList.add('rbc-lock');requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add('open');});});render();mo.querySelector('.rbcbox-x').focus();});}
   function closeV(){if(mo.hidden)return;mo.classList.remove('open');document.documentElement.classList.remove('rbc-lock');setTimeout(function(){mo.hidden=true;},260);if(last&&last.focus){try{last.focus({preventScroll:true});}catch(e){}}}
   function fname(){return ('ravenswood-'+bookRef(O.b,O.c,O.v,O.v2)+'-'+TR+(SZ==='story'?'-story':'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
   function blob(cv){return new Promise(function(ok){if(cv.toBlob)cv.toBlob(function(b){ok(b);},'image/png');else ok(null);});}
