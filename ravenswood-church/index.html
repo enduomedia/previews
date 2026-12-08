@@ -2368,10 +2368,13 @@ button.evbtn{background:transparent;}
 #readingplan.gl .rp-btn:hover{background:var(--gl-m);color:var(--gl-c);}
 #readingplan.gl .rp-btn.on{background:var(--gl-r);border-color:var(--gl-r);color:#fff;}
 /* KJV / BSB switcher (2027 plan only). The choice is remembered on this device. */
-.rp-tr{display:flex;margin-left:4px;}.rp-tr[hidden]{display:none;}.rp-tr .rp-btn{padding:0 14px;}.rp-tr .rp-btn+.rp-btn{margin-left:-2px;}
-#readingplan.gl .rp-tr .rp-btn[aria-pressed="true"]{background:var(--gl-m);border-color:var(--gl-m);color:var(--gl-c);}
+.rp-trbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:2px solid var(--gl-m,#2B2E33);padding:14px 18px;margin:0 0 18px;}
+.rp-trbar .lbl{font-family:'GLSub',sans-serif;font-size:19px;color:var(--gl-m);line-height:1.2;}.rp-trbar .lbl small{display:block;font-family:inherit;font-size:14px;opacity:.75;margin-top:2px;}
+.rp-trbar .opts{display:flex;gap:8px;}.rp-trbar button{appearance:none;cursor:pointer;min-width:74px;min-height:50px;padding:0 16px;border:2px solid var(--gl-m);background:#fff;color:var(--gl-m);font-family:'GLSub',sans-serif;font-size:19px;letter-spacing:.04em;}
+.rp-trbar button:hover{background:var(--gl-c);}.rp-trbar button[aria-pressed="true"]{background:var(--gl-m);color:var(--gl-c);}
+.rp-trbar button:focus-visible{outline:3px solid var(--gl-o);outline-offset:2px;}
 .rp-text .v.om{cursor:default;color:inherit;opacity:.62;font-style:italic;}
-@media(max-width:560px){.rp-tr{margin-left:0;flex:1.25;}.rp-tr .rp-btn{flex:1;padding:0 8px;}}
+@media(max-width:560px){.rp-trbar{padding:12px;}.rp-trbar .opts{width:100%;}.rp-trbar button{flex:1;min-width:0;padding:0 6px;}}
 #readingplan.gl .rp-over,#readingplan.gl .rp-pass,#readingplan.gl .rp-card,#readingplan.gl .rp-cu,#readingplan.gl .rp-mo{box-shadow:0 2px 0 rgba(104,44,46,.14);}
 #readingplan.gl .rp-over .grp{font-family:'GLSub',sans-serif;font-weight:400;color:var(--gl-r);letter-spacing:.1em;}
 #readingplan.gl .rp-over a{font-family:'GLSub',sans-serif;font-weight:400;text-transform:none;font-size:21px;color:var(--gl-m);border-bottom-color:rgba(104,44,46,.14);}
@@ -4847,7 +4850,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
       <p class="rp-sub" id="rp-sub">&nbsp;</p>
       <div class="rp-nav">
         <nav class="rp-days" id="rp-days" aria-label="Pick a day"></nav>
-        <div class="rp-tools"><button type="button" class="rp-btn" id="rp-todaybtn">Today</button><button type="button" class="rp-btn" id="rp-yearbtn" aria-pressed="false">Full Year</button><div class="rp-tr" id="rp-tr" role="group" aria-label="Bible translation" hidden><button type="button" class="rp-btn" data-tr="kjv" aria-pressed="true">KJV</button><button type="button" class="rp-btn" data-tr="bsb" aria-pressed="false">BSB</button></div></div>
+        <div class="rp-tools"><button type="button" class="rp-btn" id="rp-todaybtn">Today</button><button type="button" class="rp-btn" id="rp-yearbtn" aria-pressed="false">Full Year</button></div>
       </div>
     </div>
   </div>
@@ -5613,7 +5616,10 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var TRS={kjv:{abbr:'KJV',path:'data/bible/'},bsb:{abbr:'BSB',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   function trNow(){return PLAN&&PLAN.year>2026?TR:'kjv';}
-  function trSync(){var w=document.getElementById('rp-tr');if(!w)return;w.hidden=!(PLAN&&PLAN.year>2026);w.querySelectorAll('[data-tr]').forEach(function(b){var on=b.getAttribute('data-tr')===TR;b.setAttribute('aria-pressed',on);});}
+  function trSync(){document.querySelectorAll('.rp-trbar [data-tr]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tr')===TR);});}
+  /* translation bar at the top of each day's readings (2027 plan only) */
+  function trBar(){if(!(PLAN&&PLAN.year>2026))return '';var h='';for(var t in TRS)h+='<button type="button" data-tr="'+t+'" aria-pressed="'+(t===TR)+'">'+TRS[t].abbr+'</button>';
+    return '<div class="rp-trbar"><div class="lbl" id="rp-trlbl">Bible Translation<small>Your choice is saved on this device.</small></div><div class="opts" role="group" aria-labelledby="rp-trlbl">'+h+'</div></div>';}
   /* 2027 and later: data/plan2027.json (Navigators Book-at-a-Time, two readings a day, each reading has a slot: 0 = first reading, 1 = second reading) and data/keyverses2027.json ({"m-d":{"a":first reading verse,"b":second reading verse}}). The plan shown follows the year of the day being viewed. */
   function use(y){var p=PLANS[y]||(y>2026?PLANS[2027]:PLANS[2026])||PLANS[2026];if(p){PLAN=p.plan;KV=p.kv;var th=document.getElementById('rp-theme');if(th)th.textContent=PLAN.year>2026?PLAN.title:'Yet Not I, But Christ';page.classList.toggle('gl',PLAN.year>2026);var rv=document.getElementById('rpv');if(rv)rv.classList.toggle('gl',PLAN.year>2026);trSync();}}
   function two(){return PLAN&&PLAN.columns.length===2;}
@@ -5646,7 +5652,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     loading.catch(function(){loading=null;});return loading;}
   function book(slug){var t=trNow(),k=t+'/'+slug;if(!BOOKS[k])BOOKS[k]=fetch(TRS[t].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});
     BOOKS[k].catch(function(){delete BOOKS[k];});return BOOKS[k];}
-  var trEl=document.getElementById('rp-tr');if(trEl)trEl.addEventListener('click',function(e){var b=e.target.closest('[data-tr]');if(!b)return;var t=b.getAttribute('data-tr');if(!TRS[t]||t===TR)return;TR=t;try{localStorage.setItem('rbc_bible_tr',t);}catch(x){}trSync();var y=window.scrollY;show(lastSub);requestAnimationFrame(function(){window.scrollTo(0,y);});});
+  body.addEventListener('click',function(e){var b=e.target.closest('.rp-trbar [data-tr]');if(!b)return;var t=b.getAttribute('data-tr');if(!TRS[t]||t===TR)return;TR=t;try{localStorage.setItem('rbc_bible_tr',t);}catch(x){}trSync();var y=window.scrollY;show(lastSub);requestAnimationFrame(function(){window.scrollTo(0,y);});});
   function chips(sel){var t=today(),h='';
     for(var i=-3;i<=3;i++){var d=new Date(t.getTime());d.setDate(d.getDate()+i);var m=d.getMonth()+1,dd=d.getDate(),k=m+'-'+dd,cls='rp-day';
       if(i===0)cls+=' today';if(k===sel)cls+=' on';if(dd>25)cls+=' cu';else if(PLAN&&readAll()[d.getFullYear()+'-'+m+'-'+dd])cls+=' done';
@@ -5684,7 +5690,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function dayView2(m,d,isToday){var day=dayOf(m,d),R=day.readings,S=[[],[]];R.forEach(function(r,i){S[r.slot?1:0].push(i);});
     var link=function(i){return '<a href="#rp-p'+i+'" data-jump="'+i+'">'+esc(refText(R[i]))+'</a>';};
     var pass=function(i){var r=R[i];return '<details class="rp-pass" id="rp-p'+i+'" open><summary><h3>'+esc(refText(r))+'</h3><span class="chev" aria-hidden="true"></span></summary><div class="rp-text'+(POEM[r.book]?' poem':'')+'" data-i="'+i+'" data-g="'+(r.slot?'ot':'nt')+'"><p class="rp-load">Loading...</p></div></details>';};
-    var h='<div class="rp-over"><h2>'+(isToday?'Today\'s Readings':'Readings for Day '+d)+'</h2><div><div class="grp">First Reading</div>'+S[0].map(link).join('')+'</div><div><div class="grp">Second Reading</div>'+S[1].map(link).join('')+'</div></div>'+
+    var h=trBar()+'<div class="rp-over"><h2>'+(isToday?'Today\'s Readings':'Readings for Day '+d)+'</h2><div><div class="grp">First Reading</div>'+S[0].map(link).join('')+'</div><div><div class="grp">Second Reading</div>'+S[1].map(link).join('')+'</div></div>'+
       checkbox(m,d,'Mark Day '+d+' as read')+'<p class="rp-hint">Tap any verse to turn it into a graphic you can save or share.</p>'+
       '<div class="rp-sec nt"><h2>First Reading</h2>'+S[0].map(pass).join('')+'</div><div class="rp-sec ot"><h2>Second Reading</h2>'+S[1].map(pass).join('')+'</div>'+
       checkbox(m,d,'I read Day '+d)+
