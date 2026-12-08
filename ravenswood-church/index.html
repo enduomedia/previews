@@ -5881,8 +5881,8 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     return {lines:lines,size:size,lh:lh,h:lines.length*lh};}
   function para(ctx,F,x,y,align){ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';F.lines.forEach(function(l,i){ctx.fillText(l,x,y+F.size*.8+i*F.lh);});ctx.textAlign='left';}
   function tint(cr,col){var o=document.createElement('canvas');o.width=cr.width;o.height=cr.height;var oc=o.getContext('2d');oc.drawImage(cr,0,0);oc.globalCompositeOperation='source-in';oc.fillStyle=col;oc.fillRect(0,0,o.width,o.height);return o;}
-  /* footer: small crown + church name on one line */
-  function footer(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD BAPTIST CHURCH',sp=5;ctx.font='600 31px '+HEAD;ctx.fillStyle=col;
+  /* footer: small crown + ravenswood.church (Duston, Dec 7: not the full church name on Bible graphics) */
+  function footer(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD.CHURCH',sp=6;ctx.font='600 31px '+HEAD;ctx.fillStyle=col;
     var tw=spacedW(ctx,name,sp),cw=cr?46:0,gap=cr?16:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
     if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-31,46,32);spaced(ctx,name,sx+cw+gap,y,sp,'left');}
   function refLine(ctx,s,x,y,size,col,align,sp){var ab=TRS[trNow()].cite?TRS[trNow()].abbr:'',af=function(){return '600 '+Math.round(size*.65)+'px '+HEAD;},abW=function(){if(!ab)return 0;ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
