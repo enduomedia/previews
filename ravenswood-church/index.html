@@ -2297,7 +2297,10 @@ button.evbtn{background:transparent;}
 .rpv .rbcbox-dlg{width:min(620px,100%);height:auto;max-height:94vh;}
 .rpv .rbcbox-bd{padding:18px;background:var(--rp-cream,#F6F1E7);}
 .rpv .rbcbox-bd:before{content:none;}
-.rpv-stage{max-width:520px;margin:0 auto;}
+.rpv-stage{max-width:520px;margin:0 auto;}.rpv-stage.story{max-width:300px;}.rpv-stage.story canvas{aspect-ratio:9/16;}
+.rpv-sz{display:flex;justify-content:center;gap:8px;margin:14px 0 0;}.rpv-sz button{appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:104px;padding:8px 14px;border:2px solid var(--line);background:#fff;color:var(--gunmetal);font-family:'RBCHead',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;}
+.rpv-sz small{font-family:inherit;font-weight:600;font-size:11px;letter-spacing:.1em;opacity:.65;}.rpv-sz button[aria-pressed=true]{border-color:var(--gunmetal);background:var(--gunmetal);color:#fff;}
+#rpv.gl .rpv-sz button{font-family:'GLSub',sans-serif;font-weight:400;color:#682C2E;border-color:rgba(104,44,46,.25);}#rpv.gl .rpv-sz button[aria-pressed=true]{background:#682C2E;border-color:#682C2E;color:#F4EDE5;}
 .rpv-sw{display:flex;gap:10px;justify-content:center;margin:14px 0;align-items:center;font-size:14px;color:#4a4d53;}
 .rpv-sw button{appearance:none;width:44px;height:44px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;}
 .rpv-sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gunmetal);}
@@ -2369,16 +2372,21 @@ button.evbtn{background:transparent;}
 #readingplan.gl .rp-btn.on{background:var(--gl-r);border-color:var(--gl-r);color:#fff;}
 /* KJV / BSB switcher (2027 plan only). The choice is remembered on this device. */
 .rp-ovhd{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}.rp-ovhd h2{margin:0;}
-.rp-trchip{appearance:none;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:34px;padding:0 12px 0 14px;border:0;border-radius:999px;background:rgba(104,44,46,.09);color:var(--gl-m);font-family:'GLSub',sans-serif;font-size:15px;letter-spacing:.04em;line-height:1;cursor:pointer;}
-.rp-trchip:hover{background:rgba(104,44,46,.16);}.rp-trchip:focus-visible{outline:3px solid var(--gl-o);outline-offset:2px;}
+/* translation chip and menu: Ravenswood colors on the 2026 plan, Good Life colors on 2027 */
+.rp-trchip,.rp-trmenu{--trc:#2B2E33;--tra:#D32047;--trbg:rgba(43,46,51,.08);--trf:'RBCHead',sans-serif;}
+#readingplan.gl .rp-trchip,.rp-trmenu.gl{--trc:#682C2E;--tra:#D15747;--trbg:rgba(104,44,46,.09);--trf:'GLSub',sans-serif;}
+.rp-trchip{appearance:none;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:34px;padding:0 12px 0 14px;border:0;border-radius:999px;background:var(--trbg);color:var(--trc);font-family:var(--trf);font-weight:700;font-size:15px;letter-spacing:.05em;line-height:1;cursor:pointer;}
+#readingplan.gl .rp-trchip{font-weight:400;}
+.rp-trchip:hover{filter:brightness(.94);}.rp-trchip:focus-visible{outline:3px solid var(--tra);outline-offset:2px;}
 .rp-trchip svg{width:12px;height:12px;}.rp-pass summary .rp-trchip{height:30px;font-size:14px;padding:0 10px 0 12px;}
-.rp-trmenu{position:fixed;z-index:9999;min-width:250px;background:#fff;border-radius:14px;box-shadow:0 10px 32px rgba(40,20,20,.22),0 0 0 1px rgba(104,44,46,.12);padding:6px;}
-.rp-trmenu[hidden]{display:none;}.rp-trmenu .hd{font-family:'GLSub',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gl-r);padding:8px 12px 4px;}
-.rp-trmenu button{appearance:none;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:9px;text-align:left;cursor:pointer;color:var(--gl-m);font-family:inherit;}
-.rp-trmenu button:hover,.rp-trmenu button:focus-visible{background:rgba(104,44,46,.07);outline:none;}
-.rp-trmenu b{font-family:'GLSub',sans-serif;font-weight:400;font-size:16px;min-width:40px;}.rp-trmenu span{font-size:15px;flex:1;}
-.rp-trmenu button[aria-checked="true"]{background:rgba(209,87,71,.12);}
-.rp-trmenu button[aria-checked="true"]:after{flex:0 0 auto;content:"";width:12px;height:7px;border:solid var(--gl-r);border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-2px);}
+.rp-trmenu{position:fixed;z-index:9999;min-width:250px;background:#fff;border-radius:14px;box-shadow:0 10px 32px rgba(20,20,30,.22),0 0 0 1px rgba(0,0,0,.08);padding:6px;color:var(--trc);}
+.rp-trmenu[hidden]{display:none;}.rp-trmenu .hd{font-family:var(--trf);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--tra);padding:8px 12px 4px;}
+.rp-trmenu.gl .hd,.rp-trmenu.gl b{font-weight:400;}
+.rp-trmenu button{appearance:none;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:9px;text-align:left;cursor:pointer;color:var(--trc);font-family:inherit;}
+.rp-trmenu button:hover,.rp-trmenu button:focus-visible{background:var(--trbg);outline:none;}
+.rp-trmenu b{font-family:var(--trf);font-weight:700;font-size:16px;min-width:40px;letter-spacing:.04em;}.rp-trmenu span{font-size:15px;flex:1;}
+.rp-trmenu button[aria-checked="true"]{background:var(--trbg);}
+.rp-trmenu button[aria-checked="true"]:after{content:"";flex:0 0 auto;width:12px;height:7px;border:solid var(--tra);border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-2px);}
 #readingplan.gl .rp-over,#readingplan.gl .rp-pass,#readingplan.gl .rp-card,#readingplan.gl .rp-cu,#readingplan.gl .rp-mo{box-shadow:0 2px 0 rgba(104,44,46,.14);}
 #readingplan.gl .rp-over .grp{font-family:'GLSub',sans-serif;font-weight:400;color:var(--gl-r);letter-spacing:.1em;}
 #readingplan.gl .rp-over a{font-family:'GLSub',sans-serif;font-weight:400;text-transform:none;font-size:21px;color:var(--gl-m);border-bottom-color:rgba(104,44,46,.14);}
@@ -5391,6 +5399,7 @@ arm();var o=new MutationObserver(function(){arm()});o.observe(document.body,{att
     <div class="rbcbox-hd"><h2 id="rpv-t">Share a Verse</h2><button type="button" class="rbcbox-x" data-rpvclose aria-label="Close verse graphic">&times;</button></div>
     <div class="rbcbox-bd">
       <div class="rpv-stage"><canvas id="rpv-c" width="1080" height="1080" role="img" aria-label="Verse graphic"></canvas></div>
+      <div class="rpv-sz" role="group" aria-label="Image size"><button type="button" data-sz="sq" aria-pressed="true">Square<small>Feed</small></button><button type="button" data-sz="story" aria-pressed="false">Story<small>9:16</small></button></div>
       <div class="rpv-sw" role="group" aria-label="Graphic style"></div>
       <div class="rp-acts"><button type="button" class="red" data-rpv="dl">Download Image</button><button type="button" data-rpv="share" hidden>Share</button></div>
     </div>
@@ -5619,11 +5628,11 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
      To add an API translation later (ESV, NIV), add an entry with api:true and load one chapter at a time, with its copyright line, and no local copy. */
   var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
-  function trNow(){return PLAN&&PLAN.year>2026?TR:'kjv';}
+  function trNow(){return TR;}
   function trSync(){document.querySelectorAll('.rp-trchip .ab').forEach(function(x){x.textContent=TRS[TR].abbr;});document.querySelectorAll('.rp-trchip').forEach(function(x){x.setAttribute('aria-label','Bible translation: '+TRS[TR].name+'. Change translation');});}
   /* small translation chip (like a Bible app); tapping it opens a short menu. 2027 plan only. */
   var CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function trChip(){if(!(PLAN&&PLAN.year>2026))return '';return '<button type="button" class="rp-trchip" aria-haspopup="true" aria-expanded="false" aria-label="Bible translation: '+TRS[TR].name+'. Change translation"><span class="ab">'+TRS[TR].abbr+'</span>'+CHEV+'</button>';}
+  function trChip(){return '<button type="button" class="rp-trchip" aria-haspopup="true" aria-expanded="false" aria-label="Bible translation: '+TRS[TR].name+'. Change translation"><span class="ab">'+TRS[TR].abbr+'</span>'+CHEV+'</button>';}
   var trM=null,trFrom=null,trY=0;
   function trClose(){if(trM&&!trM.hidden){trM.hidden=true;if(trFrom){trFrom.setAttribute('aria-expanded','false');try{trFrom.focus({preventScroll:true});}catch(e){}}}}
   function trOpen(btn){if(!trM){trM=document.createElement('div');trM.className='rp-trmenu';trM.setAttribute('role','menu');trM.hidden=true;document.body.appendChild(trM);
@@ -5631,7 +5640,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       document.addEventListener('click',function(e){if(trM&&!trM.hidden&&!e.target.closest('.rp-trmenu,.rp-trchip'))trClose();},true);
       document.addEventListener('keydown',function(e){if(trM&&!trM.hidden&&(e.key==='Escape'||e.key==='Esc'))trClose();});
       window.addEventListener('scroll',function(){if(Math.abs(window.scrollY-trY)>60)trClose();},{passive:true});window.addEventListener('resize',function(){trClose();});}
-    var h='<div class="hd">Translation</div>';for(var t in TRS)h+='<button type="button" role="menuitemradio" data-tr="'+t+'" aria-checked="'+(t===TR)+'"><b>'+TRS[t].abbr+'</b><span>'+TRS[t].name+'</span></button>';trM.innerHTML=h;
+    trM.classList.toggle('gl',isGL());var h='<div class="hd">Translation</div>';for(var t in TRS)h+='<button type="button" role="menuitemradio" data-tr="'+t+'" aria-checked="'+(t===TR)+'"><b>'+TRS[t].abbr+'</b><span>'+TRS[t].name+'</span></button>';trM.innerHTML=h;
     trFrom=btn;trY=window.scrollY;btn.setAttribute('aria-expanded','true');trM.hidden=false;var r=btn.getBoundingClientRect(),w=trM.offsetWidth,hh=trM.offsetHeight,x=Math.min(Math.max(8,r.right-w),innerWidth-w-8),y=r.bottom+6;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-6);
     trM.style.left=x+'px';trM.style.top=y+'px';var c=trM.querySelector('[aria-checked="true"]');if(c)c.focus({preventScroll:true});}
   function setTr(t){if(!TRS[t]||t===TR)return;TR=t;try{localStorage.setItem('rbc_bible_tr',t);}catch(x){}trSync();var y=window.scrollY;show(lastSub);requestAnimationFrame(function(){window.scrollTo(0,y);});}
@@ -5690,8 +5699,8 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   window.rpShow=show;
   function dayView(m,d,isToday){if(two())return dayView2(m,d,isToday);var day=dayOf(m,d),R=day.readings;
     var link=function(r,i){return '<a href="#rp-p'+i+'" data-jump="'+i+'">'+esc(refText(r))+'</a>';};
-    var pass=function(r,i){return '<details class="rp-pass" id="rp-p'+i+'" open><summary><h3>'+esc(refText(r))+'</h3><span class="chev" aria-hidden="true"></span></summary><div class="rp-text'+(POEM[r.book]?' poem':'')+'" data-i="'+i+'"><p class="rp-load">Loading...</p></div></details>';};
-    var h='<div class="rp-over"><h2>'+(isToday?'Today\'s Readings':'Readings for Day '+d)+'</h2><div><div class="grp">New Testament</div>'+link(R[0],0)+link(R[1],1)+'</div><div><div class="grp">Old Testament</div>'+link(R[2],2)+link(R[3],3)+'</div></div>'+
+    var pass=function(r,i){return '<details class="rp-pass" id="rp-p'+i+'" open><summary><h3>'+esc(refText(r))+'</h3>'+trChip()+'<span class="chev" aria-hidden="true"></span></summary><div class="rp-text'+(POEM[r.book]?' poem':'')+'" data-i="'+i+'"><p class="rp-load">Loading...</p></div></details>';};
+    var h='<div class="rp-over"><div class="rp-ovhd"><h2>'+(isToday?'Today\'s Readings':'Readings for Day '+d)+'</h2>'+trChip()+'</div><div><div class="grp">New Testament</div>'+link(R[0],0)+link(R[1],1)+'</div><div><div class="grp">Old Testament</div>'+link(R[2],2)+link(R[3],3)+'</div></div>'+
       checkbox(m,d,'Mark Day '+d+' as read')+'<p class="rp-hint">Tap any verse to turn it into a graphic you can save or share.</p>'+
       '<div class="rp-sec nt"><h2>New Testament</h2>'+pass(R[0],0)+pass(R[1],1)+'</div><div class="rp-sec ot"><h2>Old Testament</h2>'+pass(R[2],2)+pass(R[3],3)+'</div>'+
       checkbox(m,d,'I read Day '+d)+
@@ -5791,8 +5800,10 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function footer(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD BAPTIST CHURCH',sp=5;ctx.font='600 24px '+HEAD;ctx.fillStyle=col;
     var tw=spacedW(ctx,name,sp),cw=cr?36:0,gap=cr?16:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
     if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-24,36,25);spaced(ctx,name,sx+cw+gap,y,sp,'left');}
-  function refLine(ctx,s,x,y,size,col,align,sp){ctx.font='700 '+size+'px '+HEAD;ctx.fillStyle=col;var w=spacedW(ctx,s,sp);
-    while(w>860&&size>26){size-=2;ctx.font='700 '+size+'px '+HEAD;w=spacedW(ctx,s,sp);}spaced(ctx,s,x,y,sp,align);return w;}
+  function refLine(ctx,s,x,y,size,col,align,sp){var ab=TRS[trNow()].abbr,af=function(){return '600 '+Math.round(size*.5)+'px '+HEAD;},abW=function(){ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
+    ctx.font='700 '+size+'px '+HEAD;var w=spacedW(ctx,s,sp);while(w+abW()>860&&size>26){size-=2;ctx.font='700 '+size+'px '+HEAD;w=spacedW(ctx,s,sp);}
+    var aw=abW(),sx=align==='center'?x-(w+aw)/2:align==='right'?x-(w+aw):x;ctx.font='700 '+size+'px '+HEAD;ctx.fillStyle=col;spaced(ctx,s,sx,y,sp,'left');
+    ctx.save();ctx.globalAlpha=.8;ctx.font=af();spaced(ctx,ab,sx+w+Math.round(size*.36),y,2,'left');ctx.restore();return w+aw;}
   function bodyF(wt,it){return function(s){return (it?'italic ':'')+wt+' '+s+'px '+BODY;};}
   var DRAW={nt:[
     /* 1 cream, centered, thin red rule */
@@ -5845,7 +5856,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       var m=/^(.*) (\d+:[\d-]+)$/.exec(v.ref)||[0,v.ref,''],bk=m[1],cv=m[2],s=46;ctx.font='700 '+s+'px '+HEAD;while(spacedW(ctx,bk,3)>B-110&&s>22){s-=2;ctx.font='700 '+s+'px '+HEAD;}
       var s2=96;ctx.font='700 '+s2+'px '+HEAD;while(ctx.measureText(cv).width>B-110&&s2>40){s2-=4;ctx.font='700 '+s2+'px '+HEAD;}
       var cy=W/2-(s+s2+24)/2;ctx.fillStyle='#fff';ctx.font='700 '+s+'px '+HEAD;spaced(ctx,bk,60,cy+s,3,'left');ctx.fillStyle=C.teal;ctx.font='700 '+s2+'px '+HEAD;ctx.fillText(cv,58,cy+s+24+s2*.86);
-      ctx.fillStyle=C.red;ctx.fillRect(60,cy-36,56,5);
+      ctx.fillStyle=C.red;ctx.fillRect(60,cy-36,56,5);ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='600 26px '+HEAD;spaced(ctx,TRS[trNow()].abbr,60,cy+s+24+s2*.86+50,3,'left');
       ctx.fillStyle=C.gun;var F=fit(ctx,v.text,bodyF(500),W-X-80,700,64,26,1.34);para(ctx,F,X,140+Math.max(0,(700-F.h)/2));
       footer(ctx,cr,W-80,986,'right','rgba(43,46,51,.6)',C.red);}]};
   /* The Good Life (2027 plan): twelve styles in the series look, all with the series grain on top.
@@ -5930,20 +5941,33 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       ctx.fillStyle=GL.c;var F=fit(ctx,v.text,glF,900,400,98,26,1.27),blk=F.h+84,y=136+Math.max(0,(490-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+76,54,GL.y,'center');}];
   /* grain from the series texture, laid over every finished Good Life graphic */
-  function glGrain(ctx,g){if(!g)return;ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.55;for(var x=0;x<1080;x+=g.width)for(var y=0;y<1080;y+=g.height)ctx.drawImage(g,x,y);ctx.restore();}
+  function glGrain(ctx,g,H){if(!g)return;H=H||1080;ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.55;for(var x=0;x<1080;x+=g.width)for(var y=0;y<H;y+=g.height)ctx.drawImage(g,x,y);ctx.restore();}
   /* default style for each day: every day one of the two cards uses the rainbow road key art */
   var GLDEF={nt:[9,0,10,8,11],ot:[5,11,7,9,4]};
   function stFor(g){return isGL()?GLDEF[g==='ot'?'ot':'nt'][curSt%5]:curSt;}
   function shown(t){return String(t).replace(/[,;:]\s*$/,'.');}
-  function draw(cv,kv,g,st){g=g==='ot'?'ot':'nt';var N=isGL()?GLDRAW.length:5;st=((+st||0)%N+N)%N;cv._st=st;cv._g=g;
+  /* Story size (1080 x 1920): the square design sits in the middle and its background carries on above and below.
+     Pattern backgrounds (the Good Life checker) are tiled; everything else continues its top and bottom edge. */
+  function draw(cv,kv,g,st){if(cv.height===1080)return drawSq(cv,kv,g,st);
+    var sq=document.createElement('canvas');sq.width=sq.height=1080;sq._ng=1;
+    return drawSq(sq,kv,g,st).then(function(){var ctx=cv.getContext('2d'),H=cv.height,T=(H-1080)/2,s=sq._st,gl=isGL();cv._st=s;cv._g=sq._g;ctx.clearRect(0,0,1080,H);
+      var gl0=isGL(),tr0=gl0&&(s===4||s===8)?80:0;ctx.drawImage(sq,0,tr0,1080,1,0,0,1080,T+1);ctx.drawImage(sq,0,1079,1080,1,0,T+1079,1080,H-T-1079);
+      var bands=function(f){ctx.save();ctx.beginPath();ctx.rect(0,0,1080,T);ctx.rect(0,T+1080,1080,H-T-1080);ctx.clip();f();ctx.restore();};
+      if(!gl)return ctx.drawImage(sq,0,T),cv;
+      return Promise.all([glImg('goodlife-card-checker.jpg'),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-grain.jpg')]).then(function(a){
+        if((s===0||s===2||s===10)&&a[0])bands(function(){for(var y=T-1080;y<H;y+=1080)ctx.drawImage(a[0],0,y,1080,1080);
+          if(s===10)ctx.drawImage(sq,0,1079,1080,1,0,T+1079,1080,H-T-1079);
+          if(s===0){if(a[1])ctx.drawImage(a[1],0,0,284,1000,0,0,170,H);else GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*34,0,34,H);});}});
+        ctx.drawImage(sq,0,T);if(a[2])glGrain(ctx,a[2],H);return cv;});});}
+  function drawSq(cv,kv,g,st){g=g==='ot'?'ot':'nt';var N=isGL()?GLDRAW.length:5;st=((+st||0)%N+N)%N;cv._st=st;cv._g=g;
     if(isGL())return Promise.all([fonts(),glFonts(),crown(),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-card-checker.jpg'),glImg('goodlife-logo.png'),glImg('goodlife-grain.jpg'),glImg('goodlife-road.webp'),glImg('goodlife-card-road.jpg')]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
-      GLTR=TRS[trNow()].abbr;GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});glGrain(ctx,a[6]);return cv;});
+      GLTR=TRS[trNow()].abbr;GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});if(!cv._ng)glGrain(ctx,a[6]);return cv;});
     return Promise.all([fonts(),crown()]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
       DRAW[g][st](ctx,{text:shown(kv.t),ref:vref(kv).toUpperCase()},a[1]);return cv;});}
-  function fname(kv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')+(isGL()?'-'+trNow():'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
+  function fname(kv,cv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')+'-'+trNow()+(cv&&cv.height>1080?'-story':'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
   function blob(cv){return new Promise(function(ok){if(cv.toBlob)cv.toBlob(function(b){ok(b);},'image/png');else ok(null);});}
   var isTouch=false;try{isTouch=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}catch(e){}
-  function dl(cv,kv){blob(cv).then(function(b){var a=document.createElement('a'),u=b?URL.createObjectURL(b):cv.toDataURL('image/png');a.href=u;a.download=fname(kv);document.body.appendChild(a);a.click();a.remove();if(b)setTimeout(function(){URL.revokeObjectURL(u);},4000);});}
+  function dl(cv,kv){blob(cv).then(function(b){var a=document.createElement('a'),u=b?URL.createObjectURL(b):cv.toDataURL('image/png');a.href=u;a.download=fname(kv,cv);document.body.appendChild(a);a.click();a.remove();if(b)setTimeout(function(){URL.revokeObjectURL(u);},4000);});}
   /* phones and tablets: show the finished image so people can press and hold to save it to their photos, plus a Save to Photos button through the share sheet */
   var sv=null,svLast=null,svCv=null,svKv=null;
   function svClose(){if(!sv||sv.hidden)return;sv.hidden=true;document.documentElement.classList.remove('rbc-lock-sv');if(svLast&&svLast.focus){try{svLast.focus({preventScroll:true});}catch(e){}}}
@@ -5957,20 +5981,23 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     sv.querySelector('.rpsv-share').hidden=!canFile;sv.querySelector('.rpsv-tip').hidden=false;
     sv.hidden=false;document.documentElement.classList.add('rbc-lock-sv');sv.querySelector('.rpsv-x').focus();}
   var canFile=false;try{canFile=!!(navigator.canShare&&window.File&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'v.png',{type:'image/png'})]}));}catch(e){canFile=false;}
-  function share(cv,kv){blob(cv).then(function(b){if(!b)return;var f=new File([b],fname(kv),{type:'image/png'});
+  function share(cv,kv){blob(cv).then(function(b){if(!b)return;var f=new File([b],fname(kv,cv),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:vref(kv),text:vref(kv)}).catch(function(){});else save(cv,kv);});}
+  var moSz='sq';try{if(localStorage.getItem('rbc_rpv_sz')==='story')moSz='story';}catch(e){}
   var mo=document.getElementById('rpv'),moC=document.getElementById('rpv-c'),moDlg=mo&&mo.querySelector('.rbcbox-dlg'),moX=mo&&mo.querySelector('.rbcbox-x'),moV=null,moLast=null,moG='nt',moSt=0;
   if(mo&&isTouch){var mdl=mo.querySelector('[data-rpv="dl"]');if(mdl)mdl.textContent='Save Image';}
   function openV(kv,g,st,trigger){if(!mo)return;moV=kv;moG=g==='ot'?'ot':'nt';moSt=+st||0;moLast=trigger||document.activeElement;
-    mo.querySelector('#rpv-t').textContent=vref(kv);mo.querySelector('[data-rpv="share"]').hidden=!canFile;setSw();draw(moC,kv,moG,moSt);
+    mo.querySelector('#rpv-t').textContent=vref(kv);setSz();mo.querySelector('[data-rpv="share"]').hidden=!canFile;setSw();draw(moC,kv,moG,moSt);
     mo.hidden=false;document.documentElement.classList.add('rbc-lock');requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add('open');});});moX.focus();}
   function closeV(){if(!mo||mo.hidden)return;mo.classList.remove('open');document.documentElement.classList.remove('rbc-lock');setTimeout(function(){mo.hidden=true;},260);
     if(moLast&&moLast.focus&&moLast.tabIndex>=0){try{moLast.focus({preventScroll:true});}catch(e){}}moLast=null;}
   /* style picker in the share box: the five styles for this verse's testament */
+  function setSz(){var st=moSz==='story';moC.height=st?1920:1080;moC.parentNode.classList.toggle('story',st);mo.querySelectorAll('[data-sz]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sz')===moSz);});}
   function setSw(){var w=mo.querySelector('.rpv-sw'),h='<span>Style</span>';
     (isGL()?GLSTY:STY[moG]).forEach(function(x,i){h+='<button type="button" data-st="'+i+'" style="background:'+x.sw+'" aria-label="Style '+(i+1)+', '+x.n+'" aria-pressed="'+(i===moSt)+'"></button>';});w.innerHTML=h;}
   window.rpVerseGraphic=function(kv,g,st){return draw(moC,kv,g||'nt',st||0);};
   if(mo){mo.addEventListener('click',function(e){if(e.target.closest('[data-rpvclose]')){e.preventDefault();closeV();return;}
+      var z=e.target.closest('[data-sz]');if(z){moSz=z.getAttribute('data-sz');try{localStorage.setItem('rbc_rpv_sz',moSz);}catch(x){}setSz();draw(moC,moV,moG,moSt);return;}
       var s=e.target.closest('[data-st]');if(s){moSt=+s.getAttribute('data-st');setSw();draw(moC,moV,moG,moSt);var f=mo.querySelector('[data-st="'+moSt+'"]');if(f)f.focus();return;}
       var a=e.target.closest('[data-rpv]');if(a){if(a.getAttribute('data-rpv')==='dl')save(moC,moV);else share(moC,moV);}});
     document.addEventListener('keydown',function(e){if(mo.hidden)return;if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();closeV();return;}
