@@ -6165,7 +6165,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       for(var v=1;v<=V.length;v++)h+=V[v-1]?'<span class="v" id="bb-v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om" id="bb-v'+v+'"><sup>'+v+'</sup>Some manuscripts include this verse. </span>';
       document.getElementById('bb-text').innerHTML=h+'</p>';
       if(r.v){var z=Math.min(r.v2||r.v,V.length);for(var x=r.v;x<=z;x++){var e=document.getElementById('bb-v'+x);if(e)e.classList.add('hl');}
-        var f=document.getElementById('bb-v'+r.v);if(f)setTimeout(function(){var y=f.getBoundingClientRect().top+window.scrollY-140;window.scrollTo({top:y,behavior:'smooth'});},60);
+        var f=document.getElementById('bb-v'+r.v),to=function(sm){if(!f.isConnected)return;var y=f.getBoundingClientRect().top+window.scrollY-140;if(Math.abs(window.scrollY-y)>40)window.scrollTo({top:y,behavior:sm?'smooth':'auto'});};if(f){setTimeout(function(){to(1);},80);setTimeout(function(){to(0);},900);}
         if(r.v>V.length)say(chName(b,c)+' has '+V.length+' verses.');}
     }).catch(function(){var t=document.getElementById('bb-text');if(t)t.innerHTML='<p class="rp-err">We couldn\'t load this chapter right now. Please check your connection and try again.</p>';});}
   /* ---- clicks ---- */
