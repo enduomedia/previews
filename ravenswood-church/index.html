@@ -5710,6 +5710,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var PLAN=null,KV=null,PLANS={},BOOKS={},SLUG={},loading=null,cur=null,curSt=0,lastSub='';
   /* Translations. KJV and BSB are public domain and load from local files. The 2026 plan always stays KJV.
      To add an API translation later (ESV, NIV), add an entry with api:true and load one chapter at a time, with its copyright line, and no local copy. */
+  /* cite:true puts the initials after the reference on verse images; only translations whose license requires it (ESV, NIV) get it */
   var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   function trNow(){return TR;}
@@ -5881,10 +5882,10 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function para(ctx,F,x,y,align){ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';F.lines.forEach(function(l,i){ctx.fillText(l,x,y+F.size*.8+i*F.lh);});ctx.textAlign='left';}
   function tint(cr,col){var o=document.createElement('canvas');o.width=cr.width;o.height=cr.height;var oc=o.getContext('2d');oc.drawImage(cr,0,0);oc.globalCompositeOperation='source-in';oc.fillStyle=col;oc.fillRect(0,0,o.width,o.height);return o;}
   /* footer: small crown + church name on one line */
-  function footer(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD BAPTIST CHURCH',sp=5;ctx.font='600 24px '+HEAD;ctx.fillStyle=col;
-    var tw=spacedW(ctx,name,sp),cw=cr?36:0,gap=cr?16:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
-    if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-24,36,25);spaced(ctx,name,sx+cw+gap,y,sp,'left');}
-  function refLine(ctx,s,x,y,size,col,align,sp){var ab=TRS[trNow()].abbr,af=function(){return '600 '+Math.round(size*.5)+'px '+HEAD;},abW=function(){ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
+  function footer(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD BAPTIST CHURCH',sp=5;ctx.font='600 31px '+HEAD;ctx.fillStyle=col;
+    var tw=spacedW(ctx,name,sp),cw=cr?46:0,gap=cr?16:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
+    if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-31,46,32);spaced(ctx,name,sx+cw+gap,y,sp,'left');}
+  function refLine(ctx,s,x,y,size,col,align,sp){var ab=TRS[trNow()].cite?TRS[trNow()].abbr:'',af=function(){return '600 '+Math.round(size*.65)+'px '+HEAD;},abW=function(){if(!ab)return 0;ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
     ctx.font='700 '+size+'px '+HEAD;var w=spacedW(ctx,s,sp);while(w+abW()>860&&size>26){size-=2;ctx.font='700 '+size+'px '+HEAD;w=spacedW(ctx,s,sp);}
     var aw=abW(),sx=align==='center'?x-(w+aw)/2:align==='right'?x-(w+aw):x;ctx.font='700 '+size+'px '+HEAD;ctx.fillStyle=col;spaced(ctx,s,sx,y,sp,'left');
     ctx.save();ctx.globalAlpha=.8;ctx.font=af();spaced(ctx,ab,sx+w+Math.round(size*.36),y,2,'left');ctx.restore();return w+aw;}
@@ -5940,7 +5941,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       var m=/^(.*) (\d+:[\d-]+)$/.exec(v.ref)||[0,v.ref,''],bk=m[1],cv=m[2],s=46;ctx.font='700 '+s+'px '+HEAD;while(spacedW(ctx,bk,3)>B-110&&s>22){s-=2;ctx.font='700 '+s+'px '+HEAD;}
       var s2=96;ctx.font='700 '+s2+'px '+HEAD;while(ctx.measureText(cv).width>B-110&&s2>40){s2-=4;ctx.font='700 '+s2+'px '+HEAD;}
       var cy=W/2-(s+s2+24)/2;ctx.fillStyle='#fff';ctx.font='700 '+s+'px '+HEAD;spaced(ctx,bk,60,cy+s,3,'left');ctx.fillStyle=C.teal;ctx.font='700 '+s2+'px '+HEAD;ctx.fillText(cv,58,cy+s+24+s2*.86);
-      ctx.fillStyle=C.red;ctx.fillRect(60,cy-36,56,5);ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='600 26px '+HEAD;spaced(ctx,TRS[trNow()].abbr,60,cy+s+24+s2*.86+50,3,'left');
+      ctx.fillStyle=C.red;ctx.fillRect(60,cy-36,56,5);ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='600 26px '+HEAD;spaced(ctx,TRS[trNow()].cite?TRS[trNow()].abbr:'',60,cy+s+24+s2*.86+50,3,'left');
       ctx.fillStyle=C.gun;var F=fit(ctx,v.text,bodyF(500),W-X-80,700,64,26,1.34);para(ctx,F,X,140+Math.max(0,(700-F.h)/2));
       footer(ctx,cr,W-80,986,'right','rgba(43,46,51,.6)',C.red);}]};
   /* The Good Life (2027 plan): twelve styles in the series look, all with the series grain on top.
@@ -5953,7 +5954,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function glF(s){return s+'px '+GLSUB;}
   var GLTR='KJV';
   /* reference plus small translation initials (KJV or BSB) right after it */
-  function glRef(ctx,s,x,y,size,col,align,maxW){var tf=function(){return Math.round(size*.46)+'px '+GLSUB;},gap=function(){return Math.round(size*.28);},tw=function(){ctx.font=tf();return ctx.measureText(GLTR).width+gap();},W=function(){ctx.font=size+'px '+GLHEAD;return ctx.measureText(s).width+tw();};
+  function glRef(ctx,s,x,y,size,col,align,maxW){var tf=function(){return Math.round(size*.6)+'px '+GLSUB;},gap=function(){return Math.round(size*.28);},tw=function(){if(!GLTR)return 0;ctx.font=tf();return ctx.measureText(GLTR).width+gap();},W=function(){ctx.font=size+'px '+GLHEAD;return ctx.measureText(s).width+tw();};
     while(W()>(maxW||860)&&size>28)size-=2;var rw=(ctx.font=size+'px '+GLHEAD,ctx.measureText(s).width),total=rw+tw(),sx=align==='center'?x-total/2:align==='right'?x-total:x;
     ctx.font=size+'px '+GLHEAD;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(s,sx,y);ctx.font=tf();ctx.save();ctx.globalAlpha=.8;ctx.fillText(GLTR,sx+rw+gap(),y);ctx.restore();ctx.textAlign='left';}
   function glBands(ctx,x,y,w,h){var bh=h/5;GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(x,y+i*bh,w,Math.ceil(bh));});}
@@ -5966,6 +5967,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     /* 1 cream checker with the rainbow stripes down the left side */
     function(ctx,v,cr,im){var W=1080,X=240;if(im.checker)ctx.drawImage(im.checker,0,0,W,W);else{ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);}if(im.stripes)ctx.drawImage(im.stripes,0,0,284,1000,0,0,170,W);else{GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*34,0,34,W);});}
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,760,600,100,28,1.32),blk=F.h+110,y=150+Math.max(0,(700-blk)/2);
+      if(F.lines.length>4){ctx.fillStyle='rgba(244,237,229,.86)';ctx.fillRect(X-40,y-40,840,F.h+170);ctx.fillStyle=GL.m;}
       para(ctx,F,X,y);glRef(ctx,v.ref,X,y+F.h+90,58,GL.r,'left',760);footer(ctx,cr,X,986,'left',GL.m,GL.m);},
     /* 2 maroon with a rainbow band above the footer */
     function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.m;ctx.fillRect(0,0,W,W);glBands(ctx,0,880,W,60);
@@ -5983,7 +5985,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+88,58,GL.r,'left',560);footer(ctx,cr,P,986,'left',GL.m,GL.m);},
     /* 5 The Good Life logo on top */
     function(ctx,v,cr,im){var W=1080;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);glBands(ctx,0,0,W,40);
-      var lw=0;if(im.logo){lw=250;ctx.drawImage(im.logo,W/2-lw/2,90,lw,lw*im.logo.height/im.logo.width);}var top=im.logo?90+lw*im.logo.height/im.logo.width+40:140;
+      var lw=0;if(im.logo){lw=190;ctx.drawImage(im.logo,W/2-lw/2,90,lw,lw*im.logo.height/im.logo.width);}var top=im.logo?90+lw*im.logo.height/im.logo.width+40:140;
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,840,900-top-150,90,26,1.32),blk=F.h+96,y=top+Math.max(0,(900-top-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+82,52,GL.r,'center');footer(ctx,cr,W/2,1010,'center',GL.m,GL.m);},
     /* 7 mustard */
@@ -5997,12 +5999,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+88,56,GL.m,'center',760);footer(ctx,cr,W/2,930,'center',GL.m,GL.m);},
     /* 9 the reference in the series lettering, cream letters with a maroon edge and a rainbow shadow */
     function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);
-      var rr=v.ref.replace(/ /g,'  '),s=120,aw=function(){ctx.font=Math.round(s*.34)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>820&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
+      var rr=v.ref.replace(/ /g,'  '),s=120,aw=function(){if(!GLTR)return 0;ctx.font=Math.round(s*.42)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>820&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
       var A=aw();ctx.font=s+'px '+GLHEAD;var lw=ctx.measureText(rr).width,cx=W/2-A/2;
       ctx.font=s+'px '+GLSUB;var F=fit(ctx,v.text,glF,860,840-s-150,92,26,1.32),ry=80+Math.max(0,(840-(s*1.1+70+F.h))/2)+s;ctx.font=s+'px '+GLHEAD;ctx.textAlign='center';ctx.lineJoin='round';
       [GL.s,GL.p,GL.r,GL.o].forEach(function(c,i){var k=(4-i)*Math.round(s/20);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=s/6;ctx.strokeText(rr,cx+k,ry+k);ctx.fillText(rr,cx+k,ry+k);});
       ctx.strokeStyle=GL.m;ctx.lineWidth=s/6;ctx.strokeText(rr,cx,ry);ctx.fillStyle=GL.c;ctx.fillText(rr,cx,ry);ctx.textAlign='left';
-      ctx.font=Math.round(s*.34)+'px '+GLSUB;ctx.fillStyle=GL.m;ctx.fillText(GLTR,cx+lw/2+Math.round(s*.22)+Math.round(s/10),ry);
+      ctx.font=Math.round(s*.42)+'px '+GLSUB;ctx.fillStyle=GL.m;ctx.fillText(GLTR,cx+lw/2+Math.round(s*.22)+Math.round(s/10),ry);
       ctx.fillStyle=GL.m;ctx.font=glF(F.size);var y=ry+70;
       para(ctx,F,W/2,y,'center');footer(ctx,cr,W/2,986,'center',GL.m,GL.m);},
     /* 10 terracotta with a rainbow band across the top */
@@ -6030,7 +6032,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+92,60,GL.m,'center');footer(ctx,cr,W/2,986,'center',GL.m,GL.m);},
     /* 14 pink with rainbow rings in the top left corner */
     function(ctx,v,cr){var W=1080,P=110;glPaint(ctx,glPink);
-      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,820,540,100,28,1.3),blk=F.h+100,y=330+Math.max(0,(560-blk)/2);
+      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,820,470,100,28,1.3),blk=F.h+100,y=380+Math.max(0,(520-blk)/2);
       para(ctx,F,P+40,y);glRef(ctx,v.ref,P+40,y+F.h+90,58,GL.m,'left',800);footer(ctx,cr,P+40,1000,'left',GL.m,GL.m);},
     /* 15 maroon checker */
     function(ctx,v,cr){var W=1080;glPaint(ctx,glMCheck);ctx.fillStyle=GL.m;ctx.fillRect(110,150,W-220,W-300);glBands(ctx,110,150,W-220,24);
@@ -6039,15 +6041,15 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     /* 16 terracotta with diagonal rainbow stripes */
     function(ctx,v,cr){var W=1080,P=100;glPaint(ctx,glDiag);
       ctx.fillStyle=GL.c;var F=fit(ctx,v.text,glF,860,520,104,28,1.3),blk=F.h+100,y=110+Math.max(0,(600-blk)/2);
-      para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+90,60,GL.y,'left',700);footer(ctx,cr,W-P,1010,'right',GL.c,GL.c);},
+      para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+90,60,GL.y,'left',700);footer(ctx,cr,P,1000,'left',GL.c,GL.c);},
     /* 17 the reference in the series lettering on maroon */
     function(ctx,v,cr){var W=1080;glPaint(ctx,function(c,w,h){c.fillStyle=GL.m;c.fillRect(0,0,w,h);});
-      var rr=v.ref.replace(/ /g,'  '),s=124,aw=function(){ctx.font=Math.round(s*.34)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>840&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
+      var rr=v.ref.replace(/ /g,'  '),s=124,aw=function(){if(!GLTR)return 0;ctx.font=Math.round(s*.42)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>840&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
       var A=aw();ctx.font=s+'px '+GLHEAD;var lw=ctx.measureText(rr).width,cx=W/2-A/2;
       var F=fit(ctx,v.text,glF,860,840-s-150,92,26,1.32),ry=90+Math.max(0,(820-(s*1.1+70+F.h))/2)+s;ctx.font=s+'px '+GLHEAD;ctx.textAlign='center';ctx.lineJoin='round';
       [GL.s,GL.p,GL.r,GL.o].forEach(function(c,i){var k=(4-i)*Math.round(s/20);ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=s/6;ctx.strokeText(rr,cx+k,ry+k);ctx.fillText(rr,cx+k,ry+k);});
       ctx.strokeStyle=GL.y;ctx.lineWidth=s/6;ctx.strokeText(rr,cx,ry);ctx.fillStyle=GL.c;ctx.fillText(rr,cx,ry);ctx.textAlign='left';
-      ctx.font=Math.round(s*.34)+'px '+GLSUB;ctx.fillStyle=GL.c;ctx.fillText(GLTR,cx+lw/2+Math.round(s*.22)+Math.round(s/10),ry);
+      ctx.font=Math.round(s*.42)+'px '+GLSUB;ctx.fillStyle=GL.c;ctx.fillText(GLTR,cx+lw/2+Math.round(s*.22)+Math.round(s/10),ry);
       ctx.fillStyle=GL.c;ctx.font=glF(F.size);para(ctx,F,W/2,ry+70,'center');footer(ctx,cr,W/2,1000,'center',GL.c,GL.c);},
     /* 18 mustard over maroon with a rainbow band between */
     function(ctx,v,cr){var W=1080,P=100,cut=700;glPaint(ctx,function(c,w,h){var T=(h-1080)/2;c.fillStyle=GL.y;c.fillRect(0,0,w,T+cut);c.fillStyle=GL.m;c.fillRect(0,T+cut,w,h);glBands(c,0,T+cut-60,w,60);});
@@ -6055,18 +6057,18 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       glRef(ctx,v.ref,P,cut+150,68,GL.c,'left',880);footer(ctx,cr,P,cut+260,'left',GL.y,GL.y);},
     /* 19 sage with rainbow arches rising from the bottom */
     function(ctx,v,cr){var W=1080;glPaint(ctx,glArch);
-      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,860,470,100,26,1.3),blk=F.h+96,y=130+Math.max(0,(540-blk)/2);
+      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,860,420,100,26,1.3),blk=F.h+96,y=130+Math.max(0,(500-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+88,58,GL.m,'center');footer(ctx,cr,W/2,80,'center',GL.m,GL.m);},
     /* 20 orange with wavy stripes along the bottom */
     function(ctx,v,cr){var W=1080,P=100;glPaint(ctx,glWave);
-      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,860,500,104,28,1.3),blk=F.h+96,y=110+Math.max(0,(560-blk)/2);
-      para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+90,60,GL.m,'left',860);footer(ctx,cr,P,700,'left',GL.m,GL.m);}];
+      ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,860,430,104,28,1.3),blk=F.h+170,y=90+Math.max(0,(600-blk)/2);
+      para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+90,60,GL.m,'left',860);footer(ctx,cr,P,y+F.h+160,'left',GL.m,GL.m);}];
   /* backgrounds for the newer styles, drawn at any height so Story images get a full background, not a stretched edge */
-  function glSun(ctx,W,H){ctx.fillStyle=GL.o;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H+120);ctx.fillStyle='#DD8A3A';for(var i=0;i<36;i+=2){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,H*2,i*Math.PI/18-Math.PI,(i+1)*Math.PI/18-Math.PI);ctx.closePath();ctx.fill();}ctx.restore();}
-  function glPink(ctx,W,H){ctx.fillStyle=GL.p;ctx.fillRect(0,0,W,H);[[380,GL.m],[330,GL.r],[280,GL.o],[230,GL.y],[180,GL.s],[130,GL.p]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,a[0],0,Math.PI/2);ctx.closePath();ctx.fill();});}
+  function glSun(ctx,W,H){ctx.fillStyle=GL.o;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H+120);ctx.fillStyle='#E3954A';for(var i=0;i<36;i+=2){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,H*2,i*Math.PI/18-Math.PI,(i+1)*Math.PI/18-Math.PI);ctx.closePath();ctx.fill();}ctx.restore();}
+  function glPink(ctx,W,H){ctx.fillStyle=GL.p;ctx.fillRect(0,0,W,H);[[320,GL.m],[278,GL.r],[236,GL.o],[194,GL.y],[152,GL.s],[110,GL.p]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,a[0],0,Math.PI/2);ctx.closePath();ctx.fill();});}
   function glMCheck(ctx,W,H){ctx.fillStyle=GL.m;ctx.fillRect(0,0,W,H);ctx.fillStyle='#7A3537';for(var y=0,r=0;y<H;y+=90,r++)for(var x=(r%2)*90;x<W;x+=180)ctx.fillRect(x,y,90,90);}
   function glDiag(ctx,W,H){ctx.fillStyle=GL.r;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W*.62,H);ctx.rotate(-Math.PI/4);[GL.y,GL.o,GL.p,GL.s,GL.m].forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(-H*2,i*46-60,H*4,46);});ctx.restore();}
-  function glArch(ctx,W,H){ctx.fillStyle=GL.s;ctx.fillRect(0,0,W,H);var cx=W/2,cy=H+40;[[430,GL.m],[370,GL.r],[310,GL.o],[250,GL.y],[190,GL.c],[130,GL.s]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.arc(cx,cy,a[0],Math.PI,0);ctx.closePath();ctx.fill();});}
+  function glArch(ctx,W,H){ctx.fillStyle=GL.s;ctx.fillRect(0,0,W,H);var cx=W/2,cy=H+60;[[360,GL.m],[310,GL.r],[260,GL.o],[210,GL.y],[160,GL.c],[110,GL.s]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.arc(cx,cy,a[0],Math.PI,0);ctx.closePath();ctx.fill();});}
   function glWave(ctx,W,H){ctx.fillStyle=GL.o;ctx.fillRect(0,0,W,H);[[H-300,GL.y],[H-240,GL.p],[H-180,GL.r],[H-120,GL.m]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,a[0]);for(var x=0;x<=W;x+=20)ctx.lineTo(x,a[0]+Math.sin(x/W*Math.PI*3)*26);ctx.lineTo(W,H);ctx.closePath();ctx.fill();});}
   /* paints a background over the whole canvas (Square or Story), ignoring the Story offset the verse is drawn at */
   function glPaint(ctx,fn){ctx.save();ctx.setTransform(1,0,0,1,0,0);fn(ctx,ctx.canvas.width,ctx.canvas.height);ctx.restore();}
@@ -6074,7 +6076,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   /* grain from the series texture, laid over every finished Good Life graphic */
   function glGrain(ctx,g,H){if(!g)return;H=H||1080;ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.55;for(var x=0;x<1080;x+=g.width)for(var y=0;y<H;y+=g.height)ctx.drawImage(g,x,y);ctx.restore();}
   /* default style for each day: every day one of the two cards uses the rainbow road key art */
-  var GLDEF={nt:[12,14,16,11,18],ot:[15,13,19,17,10]};
+  var GLDEF={nt:[12,3,16,11,18],ot:[15,13,0,17,10]};
   function stFor(g){return isGL()?GLDEF[g==='ot'?'ot':'nt'][curSt%5]:curSt;}
   function shown(t){return String(t).replace(/[,;:]\s*$/,'.');}
   /* Story size (1080 x 1920): the square design sits in the middle and its background carries on above and below.
@@ -6093,7 +6095,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
         ctx.drawImage(sq,0,T);if(a[2])glGrain(ctx,a[2],H);return cv;});});}
   function drawSq(cv,kv,g,st,T){g=g==='ot'?'ot':'nt';var N=isGL()?GLDRAW.length:5;st=((+st||0)%N+N)%N;cv._st=st;cv._g=g;
     if(isGL())return Promise.all([fonts(),glFonts(),crown(),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-card-checker.jpg'),glImg('goodlife-logo.png'),glImg('goodlife-grain.jpg'),glImg('goodlife-road.webp'),glImg('goodlife-card-road.jpg')]).then(function(a){var ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.textBaseline='alphabetic';ctx.textAlign='left';if(T)ctx.translate(0,T);
-      GLTR=TRS[trNow()].abbr;GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});ctx.setTransform(1,0,0,1,0,0);if(!cv._ng)glGrain(ctx,a[6],cv.height);return cv;});
+      GLTR=TRS[trNow()].cite?TRS[trNow()].abbr:'';GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});ctx.setTransform(1,0,0,1,0,0);if(!cv._ng)glGrain(ctx,a[6],cv.height);return cv;});
     return Promise.all([fonts(),crown()]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
       DRAW[g][st](ctx,{text:shown(kv.t),ref:vref(kv).toUpperCase()},a[1]);return cv;});}
   function fname(kv,cv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')+'-'+trNow()+(cv&&cv.height>1080?'-story':'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
@@ -6149,6 +6151,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var page=document.getElementById('bible');if(!page)return;
   var body=document.getElementById('bb-body'),titleEl=document.getElementById('bb-title'),msg=document.getElementById('bb-msg'),form=document.getElementById('bb-go'),q=document.getElementById('bb-q');
   /* translations: add an API translation later (ESV, NIV) as an entry with its own loader; keep the order KJV, ESV, NIV, BSB */
+  /* cite:true puts the initials after the reference on verse images; only translations whose license requires it (ESV, NIV) get it */
   var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   var NAMES='Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'.split('|');
@@ -6258,11 +6261,11 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function tint(cr,col){var o=document.createElement('canvas');o.width=cr.width;o.height=cr.height;var oc=o.getContext('2d');oc.drawImage(cr,0,0);oc.globalCompositeOperation='source-in';oc.fillStyle=col;oc.fillRect(0,0,o.width,o.height);return o;}
   function bodyF(wt,it){return function(s){return (it?'italic ':'')+wt+' '+s+'px '+BODYF;};}
   /* crown + ravenswood.church */
-  function brand(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD.CHURCH',sp=5;ctx.font='600 26px '+HEAD;ctx.fillStyle=col;
-    var tw=spacedW(ctx,name,sp),cw=cr?40:0,gap=cr?16:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
-    if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-26,40,28);spaced(ctx,name,sx+cw+gap,y,sp);}
+  function brand(ctx,cr,x,y,align,col,crCol){var name='RAVENSWOOD.CHURCH',sp=6;ctx.font='600 34px '+HEAD;ctx.fillStyle=col;
+    var tw=spacedW(ctx,name,sp),cw=cr?52:0,gap=cr?18:0,total=cw+gap+tw,sx=align==='center'?x-total/2:align==='right'?x-total:x;
+    if(cr)ctx.drawImage(tint(cr,crCol||col),sx,y-34,52,36);spaced(ctx,name,sx+cw+gap,y,sp);}
   /* reference with small translation initials after it */
-  function refLine(ctx,s,x,y,size,col,align,maxW){var ab=TRS[TR].abbr,sp=3,af=function(){return '600 '+Math.round(size*.5)+'px '+HEAD;},abW=function(){ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
+  function refLine(ctx,s,x,y,size,col,align,maxW){var ab=TRS[TR].cite?TRS[TR].abbr:'',sp=3,af=function(){return '600 '+Math.round(size*.65)+'px '+HEAD;},abW=function(){if(!ab)return 0;ctx.font=af();return spacedW(ctx,ab,2)+Math.round(size*.36);};
     ctx.font='700 '+size+'px '+HEAD;var w=spacedW(ctx,s,sp);while(w+abW()>(maxW||880)&&size>26){size-=2;ctx.font='700 '+size+'px '+HEAD;w=spacedW(ctx,s,sp);}
     var aw=abW(),sx=align==='center'?x-(w+aw)/2:align==='right'?x-(w+aw):x;ctx.font='700 '+size+'px '+HEAD;ctx.fillStyle=col;spaced(ctx,s,sx,y,sp);
     ctx.save();ctx.globalAlpha=.75;ctx.font=af();spaced(ctx,ab,sx+w+Math.round(size*.36),y,2);ctx.restore();return w+aw;}
@@ -6283,14 +6286,14 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,(A.bot-A.top)*.55,96,30,1.3),y=A.top+30;
       ctx.fillStyle=C.red;ctx.fillRect(100,y,70,7);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,100,y+50);refLine(ctx,v.ref,100,y+50+F.h+80,48,C.teal,'left');
       brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.85)','#fff');}},
-    /* 2 the sanctuary from the back, washed in crimson */
-    {n:'Sanctuary',sw:'linear-gradient(#5a1022,#2B2E33)',img:'b_worship.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
-      if(im){cover(ctx,im,W,H,.5,.4);ctx.save();ctx.globalCompositeOperation='color';ctx.fillStyle='#7a1430';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.fillStyle='#b0b0b0';ctx.fillRect(0,0,W,H);ctx.restore();}
-      vgrad(ctx,W,H,[[0,'rgba(30,32,36,.25)'],[.5,'rgba(30,32,36,.55)'],[1,'rgba(30,32,36,.85)']]);
-      ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,A.bot-A.top-140,96,30,1.3),blk=F.h+110,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
-      para(ctx,F,W/2,y,'center');refLine(ctx,v.ref,W/2,y+F.h+90,48,'#fff','center');brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.85)','#fff');}},
+    /* 2 the sanctuary from the back in black and white, deep shade where the words sit */
+    {n:'Sanctuary',sw:'linear-gradient(#666,#1E2024)',img:'b_worship.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+      if(im){cover(ctx,im,W,H,.5,.35);ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(0,0,W,H);ctx.restore();}
+      vgrad(ctx,W,H,[[0,'rgba(30,32,36,.35)'],[.3,'rgba(30,32,36,.78)'],[.6,'rgba(30,32,36,.9)'],[1,'rgba(30,32,36,.96)']]);
+      var top=A.top+(A.bot-A.top)*.18;ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,A.bot-top-140,96,30,1.3),blk=F.h+130,y=top+Math.max(0,(A.bot-top-blk)/2);
+      ctx.fillStyle=C.red;ctx.fillRect(W/2-40,y-40,80,7);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,W/2,y,'center');refLine(ctx,v.ref,W/2,y+F.h+90,48,C.teal,'center');brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.9)','#fff');}},
     /* 3 the verse set as a big condensed headline, last line in teal */
-    {n:'Headline',sw:C.gun+';background-image:linear-gradient(transparent 55%,'+C.teal+' 55% 70%,transparent 70%)',f:function(ctx,v,cr,W,H){var A=area(H),P=90;ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
+    {n:'Headline',max:20,sw:C.gun+';background-image:linear-gradient(transparent 55%,'+C.teal+' 55% 70%,transparent 70%)',f:function(ctx,v,cr,W,H){var A=area(H),P=90;ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
       var t=upper(v.text),F=fit(ctx,t,headF,900,A.bot-A.top-130,150,40,1.0),blk=F.h+110,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
       ctx.font=headF(F.size);ctx.textBaseline='alphabetic';F.lines.forEach(function(l,i){ctx.fillStyle=i===F.lines.length-1&&F.lines.length>1?C.teal:'#fff';ctx.fillText(l,P,y+F.size*.82+i*F.lh);});
       ctx.fillStyle=C.red;ctx.fillRect(P,y+F.h+30,90,8);refLine(ctx,v.ref,P,y+F.h+100,44,'rgba(255,255,255,.8)','left');brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.6)',C.red);}},
@@ -6300,22 +6303,24 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       ctx.fillStyle=C.gun;slantRect(ctx,40,py,W-80,ph,90);ctx.fillStyle='#fff';ctx.font=bodyF(500)(F.size);para(ctx,F,W/2,py+60,'center');
       refLine(ctx,v.ref,W/2,py+60+F.h+80,44,C.teal,'center',700);brand(ctx,cr,W/2,A.foot,'center','#fff','#fff');}},
     /* 5 verse lines on crimson label strips */
-    {n:'Labels',sw:C.gun+';background-image:linear-gradient('+C.red+' 0 0);background-size:70% 22%;background-repeat:no-repeat;background-position:20% 45%',f:function(ctx,v,cr,W,H){var A=area(H),P=90;ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+    {n:'Labels',max:20,sw:C.gun+';background-image:linear-gradient('+C.red+' 0 0);background-size:70% 22%;background-repeat:no-repeat;background-position:20% 45%',f:function(ctx,v,cr,W,H){var A=area(H),P=90;ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       var F=fit(ctx,v.text,bodyF(700),820,A.bot-A.top-160,84,26,1.42),blk=F.h+110,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);ctx.font=bodyF(700)(F.size);
       F.lines.forEach(function(l,i){var w=ctx.measureText(l).width,top=y+i*F.lh;ctx.fillStyle=C.red;ctx.fillRect(P-18,top+F.lh*.06,w+36,F.lh*.86);ctx.fillStyle='#fff';ctx.fillText(l,P,top+F.lh*.06+F.lh*.86/2+F.size*.34);});
       refLine(ctx,v.ref,P,y+F.h+88,46,C.teal,'left');brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.7)',C.red);}},
-    /* 6 teal block behind a charcoal card */
-    {n:'Teal Block',sw:C.gun+';background-image:linear-gradient('+C.teal+' 0 0);background-size:60% 55%;background-repeat:no-repeat;background-position:100% 0',f:function(ctx,v,cr,W,H){var A=area(H);ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
-      ctx.fillStyle=C.cream;var F=fit(ctx,v.text,bodyF(500),700,A.bot-A.top-260,84,28,1.32),ch=F.h+210,cy=A.top+Math.max(0,(A.bot-A.top-ch)/2);
-      ctx.fillStyle=C.teal;ctx.fillRect(330,cy-70,W-330,ch*.62);ctx.fillStyle=C.ink;ctx.fillRect(90,cy,W-180,ch);ctx.fillStyle=C.red;ctx.fillRect(150,cy+60,70,7);
-      ctx.fillStyle=C.cream;ctx.font=bodyF(500)(F.size);para(ctx,F,150,cy+100);refLine(ctx,v.ref,150,cy+100+F.h+70,42,C.teal,'left',780);brand(ctx,cr,W/2,A.foot,'center','rgba(246,241,231,.7)','#fff');}},
-    /* 7 diagonal split, crimson and charcoal */
-    {n:'Diagonal',sw:'linear-gradient(135deg,'+C.red+' 45%,'+C.gun+' 45%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100;ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
-      ctx.fillStyle=C.red;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.22);ctx.lineTo(0,H*.5);ctx.closePath();ctx.fill();
-      ctx.fillStyle='rgba(35,197,201,.9)';ctx.beginPath();ctx.moveTo(0,H*.5);ctx.lineTo(W,H*.22);ctx.lineTo(W,H*.22+14);ctx.lineTo(0,H*.5+14);ctx.closePath();ctx.fill();
-      refLine(ctx,v.ref,P,A.top+60,64,'#fff','left',860);
-      ctx.fillStyle='#fff';var top=H*.5+90,F=fit(ctx,v.text,bodyF(500),860,A.bot-top,86,26,1.32);ctx.font=bodyF(500)(F.size);para(ctx,F,P,top+Math.max(0,(A.bot-top-F.h)/2)-20);
-      brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.7)',C.red);}},
+    /* 6 an arched window, like the sanctuary windows, with the verse inside */
+    {n:'Arched Window',sw:C.ink+';background-image:radial-gradient(ellipse 40% 30% at 50% 35%,#2f5357 98%,transparent 100%)',f:function(ctx,v,cr,W,H){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
+      var x0=110,x1=W-110,r=(x1-x0)/2,top=A.top,bot=A.bot+20;ctx.beginPath();ctx.moveTo(x0,bot);ctx.lineTo(x0,top+r);ctx.arc(W/2,top+r,r,Math.PI,0);ctx.lineTo(x1,bot);ctx.closePath();
+      var g=ctx.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#24525A');g.addColorStop(1,C.gun);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=C.teal;ctx.lineWidth=5;ctx.stroke();
+      ctx.fillStyle=C.red;ctx.fillRect(W/2-35,top+r*.45,70,7);
+      ctx.fillStyle='#fff';var it=top+r*.45+60,F=fit(ctx,v.text,bodyF(500),x1-x0-120,bot-it-150,88,28,1.32),y=it+Math.max(0,(bot-it-130-F.h)/2);
+      ctx.font=bodyF(500)(F.size);para(ctx,F,W/2,y,'center');refLine(ctx,v.ref,W/2,y+F.h+84,44,C.teal,'center',x1-x0-120);brand(ctx,cr,W/2,A.foot+(H>1500?60:50),'center','rgba(255,255,255,.75)','#fff');}},
+    /* 7 diagonal split, crimson over charcoal; the red takes less room when the verse is long */
+    {n:'Diagonal',sw:'linear-gradient(135deg,'+C.red+' 45%,'+C.gun+' 45%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100,lng=v.text.length>160,d1=H*(lng?.3:.46),d2=H*(lng?.12:.2);ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle=C.red;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,d2);ctx.lineTo(0,d1);ctx.closePath();ctx.fill();
+      ctx.fillStyle=C.teal;ctx.beginPath();ctx.moveTo(0,d1);ctx.lineTo(W,d2);ctx.lineTo(W,d2+14);ctx.lineTo(0,d1+14);ctx.closePath();ctx.fill();
+      refLine(ctx,v.ref,P,Math.max(A.top,90)+(lng?20:60),lng?52:64,'#fff','left',860);
+      ctx.fillStyle='#fff';var top=d1+80,F=fit(ctx,v.text,bodyF(500),860,A.bot-top,90,30,1.32);ctx.font=bodyF(500)(F.size);para(ctx,F,P,top+Math.max(0,(A.bot-top-F.h)/2)-20);
+      brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.8)',C.red);}},
     /* 8 the first words big in teal, the rest of the verse under them */
     {n:'First Words',sw:C.ink+';background-image:linear-gradient('+C.teal+' 0 0);background-size:60% 18%;background-repeat:no-repeat;background-position:30% 30%',f:function(ctx,v,cr,W,H){var A=area(H),P=90;ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       var words=v.text.split(' '),n=Math.min(words.length>12?4:3,Math.max(1,words.length-2)),head=upper(words.slice(0,n).join(' ')),rest=words.slice(n).join(' ');
@@ -6324,40 +6329,39 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       refLine(ctx,v.ref,P,y+HF.h+40+RF.h+80,44,C.red,'left');brand(ctx,cr,P,A.foot,'left','rgba(246,241,231,.6)',C.red);}},
     /* 9 crimson with a giant charcoal quote mark */
     {n:'Crimson Quote',sw:C.red+';background-image:radial-gradient(circle at 30% 30%,'+C.gun+' 0 18%,transparent 19%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100;ctx.fillStyle=C.red;ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(500,1),860,A.bot-A.top-300,90,30,1.34),blk=F.h+300,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
-      ctx.fillStyle=C.gun;ctx.font='700 560px Georgia, serif';ctx.fillText('“',P-40,y+390);ctx.fillStyle='#fff';ctx.font=bodyF(500,1)(F.size);para(ctx,F,P,y+200);
-      ctx.fillStyle=C.gun;ctx.fillRect(P,y+200+F.h+40,90,6);refLine(ctx,v.ref,P,y+200+F.h+108,46,'#fff','left');brand(ctx,cr,P,A.foot,'left','#fff','#fff');}},
+      ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(500,1),860,A.bot-A.top-330,90,30,1.34),blk=F.h+330,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
+      ctx.fillStyle=C.gun;ctx.font='700 560px Georgia, serif';ctx.fillText('\u201C',P-40,y+390);ctx.fillStyle='#fff';ctx.font=bodyF(500,1)(F.size);para(ctx,F,P,y+230);
+      ctx.fillStyle=C.gun;ctx.fillRect(P,y+230+F.h+40,90,6);refLine(ctx,v.ref,P,y+230+F.h+108,46,'#fff','left');brand(ctx,cr,P,A.foot,'left','#fff','#fff');}},
     /* 10 faint crown pattern */
     {n:'Crown Pattern',sw:C.gun+';background-image:radial-gradient(rgba(255,255,255,.25) 20%,transparent 22%);background-size:10px 10px',f:function(ctx,v,cr,W,H){var A=area(H);ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
       if(cr){var t=tint(cr,'rgba(255,255,255,1)');ctx.save();ctx.globalAlpha=.05;for(var yy=-20,r=0;yy<H;yy+=120,r++)for(var xx=(r%2)*90-60;xx<W;xx+=180)ctx.drawImage(t,xx,yy,90,63);ctx.restore();}
       var g=ctx.createRadialGradient(W/2,H/2,100,W/2,H/2,H*.7);g.addColorStop(0,'rgba(43,46,51,.96)');g.addColorStop(1,'rgba(43,46,51,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),820,A.bot-A.top-200,92,30,1.3),blk=F.h+190,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
-      if(cr)ctx.drawImage(tint(cr,C.red),W/2-50,y,100,70);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,W/2,y+110,'center');refLine(ctx,v.ref,W/2,y+110+F.h+80,46,C.teal,'center');
-      ctx.font='600 26px '+HEAD;ctx.fillStyle='rgba(255,255,255,.7)';var nm='RAVENSWOOD.CHURCH';spaced(ctx,nm,W/2-spacedW(ctx,nm,5)/2,A.foot,5);}},
+      ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),820,A.bot-A.top-300,92,30,1.3),blk=F.h+250,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
+      if(cr)ctx.drawImage(tint(cr,C.red),W/2-50,y,100,70);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,W/2,y+150,'center');refLine(ctx,v.ref,W/2,y+150+F.h+80,46,C.teal,'center');
+      brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.85)','#fff');}},
     /* 11 big reference: book name and numbers stacked */
     {n:'Big Reference',sw:'linear-gradient(90deg,'+C.red+' 0 30%,'+C.gun+' 30%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100;ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);ctx.fillStyle=C.red;ctx.fillRect(0,0,26,H);
       var m=/^(.*) (\d+:[\d-]+)$/.exec(v.ref)||[0,v.ref,''],bk=m[1],cv=m[2],s=200;ctx.font=headF(s);while(ctx.measureText(cv).width>860&&s>60){s-=6;ctx.font=headF(s);}
       var b2=64;ctx.font=headF(b2);while(spacedW(ctx,bk,4)>860&&b2>28){b2-=2;ctx.font=headF(b2);}
-      var F=fit(ctx,v.text,bodyF(500),860,A.bot-A.top-(s+b2+120),72,26,1.38),blk=b2+s+60+F.h,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
+      var F=fit(ctx,v.text,bodyF(500),860,A.bot-A.top-(s+b2+120),88,26,1.38),blk=b2+s+60+F.h,y=A.top+Math.max(0,(A.bot-A.top-blk)/2);
       ctx.font=headF(b2);ctx.fillStyle='#fff';spaced(ctx,bk,P,y+b2*.85,4);ctx.font=headF(s);ctx.fillStyle=C.teal;ctx.fillText(cv,P-6,y+b2+s*.9);
-      var aw=ctx.measureText(cv).width;ctx.font='600 32px '+HEAD;ctx.fillStyle='rgba(255,255,255,.7)';spaced(ctx,TRS[TR].abbr,P+aw+16,y+b2+s*.9,2);
+      var aw=ctx.measureText(cv).width;ctx.font='600 32px '+HEAD;ctx.fillStyle='rgba(255,255,255,.7)';spaced(ctx,TRS[TR].cite?TRS[TR].abbr:'',P+aw+16,y+b2+s*.9,2);
       ctx.fillStyle=C.cream;ctx.font=bodyF(500)(F.size);para(ctx,F,P,y+b2+s+60);brand(ctx,cr,P,A.foot,'left','rgba(246,241,231,.66)','#fff');}},
     /* 12 deep teal night, centered italic */
     {n:'Teal Night',sw:'linear-gradient(#0F4A4E,#1E2024)',f:function(ctx,v,cr,W,H){var A=area(H),g=ctx.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#13575B');g.addColorStop(.55,'#173A3E');g.addColorStop(1,C.ink);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
       ctx.strokeStyle='rgba(143,230,232,.25)';ctx.lineWidth=2;for(var i=0;i<4;i++){ctx.beginPath();ctx.arc(W*.85,A.top-40,160+i*70,0,Math.PI*2);ctx.stroke();}
       ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(400,1),840,A.bot-A.top-140,96,30,1.34),blk=F.h+100,y=A.top+60+Math.max(0,(A.bot-A.top-60-blk)/2);
       para(ctx,F,W/2,y,'center');refLine(ctx,v.ref,W/2,y+F.h+86,46,'#8FE6E8','center');brand(ctx,cr,W/2,A.foot,'center','rgba(255,255,255,.78)','#fff');}},
-    /* 13 charcoal classic with a red band at the bottom */
-    {n:'Red Band',sw:'linear-gradient('+C.gun+' 0 68%,'+C.red+' 68% 100%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100,band=Math.round(H*(H>1500?.66:.7));ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,band);ctx.fillStyle=C.red;ctx.fillRect(0,band,W,H-band);
-      ctx.fillStyle=C.teal;ctx.fillRect(0,band-12,W,12);
-      ctx.fillStyle=C.cream;var F=fit(ctx,v.text,bodyF(500),860,band-A.top-70,94,28,1.32);para(ctx,F,P,A.top+Math.max(0,(band-A.top-50-F.h)/2));
-      refLine(ctx,v.ref,P,band+120,58,'#fff','left');brand(ctx,cr,P,Math.min(band+230,A.foot),'left','rgba(255,255,255,.9)','#fff');}},
+    /* 13 a big crimson circle rising out of the top corner, verse below it */
+    {n:'Crimson Circle',sw:C.gun+';background-image:radial-gradient(circle at 85% 10%,'+C.red+' 0 40%,transparent 41%)',f:function(ctx,v,cr,W,H){var A=area(H),P=100,rad=H>1500?360:300,cy=A.top-60;ctx.fillStyle=C.gun;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle=C.red;ctx.beginPath();ctx.arc(W-150,cy,rad,0,Math.PI*2);ctx.fill();ctx.strokeStyle=C.teal;ctx.lineWidth=4;ctx.beginPath();ctx.arc(W-190,cy+40,rad,0,Math.PI*2);ctx.stroke();
+      var top=cy+rad+70;ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(700),860,A.bot-top-110,96,30,1.28),y=top+Math.max(0,(A.bot-top-F.h-110)/2);
+      ctx.font=bodyF(700)(F.size);para(ctx,F,P,y);refLine(ctx,v.ref,P,y+F.h+86,48,C.teal,'left');brand(ctx,cr,P,A.foot,'left','rgba(255,255,255,.8)',C.red);}},
     /* 14 blurred congregation photo in black and white */
     {n:'Gathered',sw:'linear-gradient(#777,#222)',img:'worship_bw.jpg',f:function(ctx,v,cr,W,H,im){var A=area(H);ctx.fillStyle=C.ink;ctx.fillRect(0,0,W,H);
       if(im)cover(ctx,im,W,H,.5,.5);vgrad(ctx,W,H,[[0,'rgba(30,32,36,.5)'],[.5,'rgba(30,32,36,.78)'],[1,'rgba(30,32,36,.94)']]);
-      ctx.fillStyle=C.teal;ctx.fillRect(0,A.top-30,W,8);
       ctx.fillStyle='#fff';var F=fit(ctx,v.text,bodyF(600),860,A.bot-A.top-140,96,30,1.3),blk=F.h+100,y=A.top+30+Math.max(0,(A.bot-A.top-30-blk)/2);
-      para(ctx,F,100,y);refLine(ctx,v.ref,100,y+F.h+86,48,C.teal,'left');brand(ctx,cr,100,A.foot,'left','rgba(255,255,255,.85)','#fff');}}];
+      ctx.fillStyle=C.teal;ctx.fillRect(100,y-44,80,8);ctx.fillStyle='#fff';ctx.font=bodyF(600)(F.size);para(ctx,F,100,y);refLine(ctx,v.ref,100,y+F.h+86,48,C.teal,'left');brand(ctx,cr,100,A.foot,'left','rgba(255,255,255,.85)','#fff');}}];
   function shown(t){return String(t).replace(/[,;:]\s*$/,'.');}
   function bookRef(b,c,v,v2){return ((b.slug==='psalms'?'Psalm':b.name)+' '+c+':'+v+(v2>v?'-'+v2:''));}
   function drawV(cv,o){var sy=STY[o.st];return Promise.all([fonts(),crown(),sy.img?photo(sy.img):null]).then(function(a){var ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.textBaseline='alphabetic';ctx.textAlign='left';
@@ -6371,7 +6375,8 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function selText(){return book(O.b.slug).then(function(B){var ch=B[O.c-1]||[],t=[];for(var x=O.v;x<=O.v2;x++){if(ch[x-1])t.push(ch[x-1]);}O.max=ch.length;O.text=t.join(' ');return O;});}
   function render(){moC.width=1080;moC.height=SZ==='story'?1920:1350;moC.parentNode.classList.toggle('story',SZ==='story');O.st=ST;
     mo.querySelectorAll('[data-bsz]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-bsz')===SZ);});
-    var sw='<span>Style</span>';STY.forEach(function(x,i){sw+='<button type="button" data-bst="'+i+'" style="background:'+x.sw+'" aria-label="Style '+(i+1)+', '+x.n+'" aria-pressed="'+(i===ST)+'"></button>';});mo.querySelector('.bbv-sw').innerHTML=sw;
+    var words=O.text.split(' ').length,ok=function(i){return !STY[i].max||words<=STY[i].max;};if(!ok(ST)){for(var q=0;q<STY.length;q++)if(ok(q)){ST=q;break;}}O.st=ST;
+    var sw='<span>Style</span>';STY.forEach(function(x,i){if(!ok(i))return;sw+='<button type="button" data-bst="'+i+'" style="background:'+x.sw+'" aria-label="Style '+(i+1)+', '+x.n+'" aria-pressed="'+(i===ST)+'"></button>';});mo.querySelector('.bbv-sw').innerHTML=sw;
     mo.querySelector('#bbv-t').textContent=bookRef(O.b,O.c,O.v,O.v2)+' '+TRS[TR].abbr;
     mo.querySelector('[data-bbv="less"]').hidden=O.v2<=O.v;mo.querySelector('[data-bbv="more"]').hidden=!(O.v2<(O.max||0)&&O.v2-O.v<3&&O.text.length<420);
     return drawV(moC,O);}
