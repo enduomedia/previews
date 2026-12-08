@@ -2492,7 +2492,8 @@ button.evbtn{background:transparent;}
 #rpv.gl .rbcbox-x{background:#D15747;}
 #rpv.gl .rbcbox-bd{background:#F4EDE5;}
 #rpv.gl .rpv-sw button[aria-pressed=true]{box-shadow:0 0 0 3px #682C2E;}
-#rpv.gl .rpv-sw{display:grid;grid-template-columns:repeat(6,40px);gap:10px;justify-content:center;}
+#rpv.gl .rpv-sw{display:grid;grid-template-columns:repeat(5,40px);gap:10px;justify-content:center;}
+#rpv.gl .rpv-more button{color:#682C2E;font-family:'GLSub',sans-serif;font-weight:400;}#rpv.gl .rpv-more button:hover{color:#D15747;}
 #rpv.gl .rpv-sw>span{grid-column:1/-1;text-align:center;}
 #rpv.gl .rpv-sw button{width:40px;height:40px;}
 #rpv.gl .rp-acts button{background:#682C2E;font-family:'GLSub',sans-serif;font-weight:400;letter-spacing:.03em;font-size:16px;}
@@ -6120,8 +6121,17 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var moSz='sq';try{if(localStorage.getItem('rbc_rpv_sz')==='story')moSz='story';}catch(e){}
   var mo=document.getElementById('rpv'),moC=document.getElementById('rpv-c'),moDlg=mo&&mo.querySelector('.rbcbox-dlg'),moX=mo&&mo.querySelector('.rbcbox-x'),moV=null,moLast=null,moG='nt',moSt=0;
   if(mo&&isTouch){var mdl=mo.querySelector('[data-rpv="dl"]');if(mdl)mdl.textContent='Save Image';}
+  /* add or remove the next verse in the share box (up to 4 verses), same as the Bible page */
+  function rpMore(){if(!mo||!moV)return;var w=mo.querySelector('.rpv-more');
+    if(!w){w=document.createElement('div');w.className='bbv-more rpv-more';w.innerHTML='<button type="button" data-rpvm="less">&minus; Remove a verse</button><button type="button" data-rpvm="more">+ Add the next verse</button>';var st=mo.querySelector('.rpv-stage');st.parentNode.insertBefore(w,st.nextSibling);}
+    var L=w.querySelector('[data-rpvm="less"]'),M=w.querySelector('[data-rpvm="more"]'),z=moV.v2||moV.v,vis=function(el,on){el.hidden=!on;el.style.display=on?'':'none';};
+    vis(L,z>moV.v);vis(M,false);var slug=SLUG[moV.book];if(!slug)return;
+    book(slug).then(function(B){var ch=B[moV.c-1]||[];vis(M,z<ch.length&&!!ch[z]&&z-moV.v<3&&String(moV.t||'').length<420);});}
+  function rpStep(d){var z=(moV.v2||moV.v)+d,slug=SLUG[moV.book];if(z<moV.v||!slug)return;
+    book(slug).then(function(B){var ch=B[moV.c-1]||[],t=[];for(var x=moV.v;x<=z;x++){if(ch[x-1])t.push(ch[x-1]);}
+      moV={book:moV.book,c:moV.c,v:moV.v,v2:z>moV.v?z:0,t:t.join(' ')};mo.querySelector('#rpv-t').textContent=vref(moV);draw(moC,moV,moG,moSt);rpMore();});}
   function openV(kv,g,st,trigger){if(!mo)return;moV=kv;moG=g==='ot'?'ot':'nt';moSt=+st||0;moLast=trigger||document.activeElement;
-    mo.querySelector('#rpv-t').textContent=vref(kv);setSz();mo.querySelector('[data-rpv="share"]').hidden=!canFile;setSw();draw(moC,kv,moG,moSt);
+    mo.querySelector('#rpv-t').textContent=vref(kv);setSz();rpMore();mo.querySelector('[data-rpv="share"]').hidden=!canFile;setSw();draw(moC,kv,moG,moSt);
     mo.hidden=false;document.documentElement.classList.add('rbc-lock');requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add('open');});});moX.focus();}
   function closeV(){if(!mo||mo.hidden)return;mo.classList.remove('open');document.documentElement.classList.remove('rbc-lock');setTimeout(function(){mo.hidden=true;},260);
     if(moLast&&moLast.focus&&moLast.tabIndex>=0){try{moLast.focus({preventScroll:true});}catch(e){}}moLast=null;}
@@ -6131,6 +6141,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     (isGL()?GLSTY:STY[moG]).forEach(function(x,i){h+='<button type="button" data-st="'+i+'" style="background:'+x.sw+'" aria-label="Style '+(i+1)+', '+x.n+'" aria-pressed="'+(i===moSt)+'"></button>';});w.innerHTML=h;}
   window.rpVerseGraphic=function(kv,g,st){return draw(moC,kv,g||'nt',st||0);};
   if(mo){mo.addEventListener('click',function(e){if(e.target.closest('[data-rpvclose]')){e.preventDefault();closeV();return;}
+      var mv=e.target.closest('[data-rpvm]');if(mv){rpStep(mv.getAttribute('data-rpvm')==='more'?1:-1);return;}
       var z=e.target.closest('[data-sz]');if(z){moSz=z.getAttribute('data-sz');try{localStorage.setItem('rbc_rpv_sz',moSz);}catch(x){}setSz();draw(moC,moV,moG,moSt);return;}
       var s=e.target.closest('[data-st]');if(s){moSt=+s.getAttribute('data-st');setSw();draw(moC,moV,moG,moSt);var f=mo.querySelector('[data-st="'+moSt+'"]');if(f)f.focus();return;}
       var a=e.target.closest('[data-rpv]');if(a){if(a.getAttribute('data-rpv')==='dl')save(moC,moV);else share(moC,moV);}});
