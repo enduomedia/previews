@@ -31,6 +31,21 @@
    "alt": "Ladies Christmas Cookie Fellowship graphic"
   },
   {
+   "t": "God's Story, Our Hope Book",
+   "start": "2026-12-13",
+   "d": "2026-12-27",
+   "until": "2026-12-13T23:59:59-06:00",
+   "lab": "Sundays, Dec 13 to Dec 27",
+   "long": "Every Sunday, December 13 through December 27",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "One free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "desc": "One free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
+   "loc": "",
+   "img": "img/cal/06305becf192.jpg",
+   "alt": "God's Story, Our Hope Book graphic"
+  },
+  {
    "t": "Baptism Sunday",
    "start": "2026-12-13",
    "d": "2026-12-13",
@@ -46,21 +61,6 @@
    "alt": "Baptism Sunday graphic",
    "link": "https://ravenswood.church/baptism-and-membership/",
    "btn": "Baptism Info"
-  },
-  {
-   "t": "God's Story, Our Hope Book",
-   "start": "2026-12-13",
-   "d": "2026-12-27",
-   "until": "2026-12-13T23:59:59-06:00",
-   "lab": "Sundays, Dec 13 to Dec 27",
-   "long": "Every Sunday, December 13 through December 27",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "One free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
-   "desc": "One free copy per family. Additional copies are $10. This will make for a great Christmas gift for friends and family.",
-   "loc": "",
-   "img": "img/cal/06305becf192.jpg",
-   "alt": "God's Story, Our Hope Book graphic"
   },
   {
    "t": "Christmas Carol Sing",
@@ -283,21 +283,6 @@
    "alt": null
   },
   {
-   "t": "Youth Fundraiser (Hot Chocolate)",
-   "start": "2027-02-07",
-   "d": "2027-02-07",
-   "until": "2027-02-07T23:59:59-06:00",
-   "lab": "Sun, Feb 7",
-   "long": "Sunday, February 7",
-   "cat": "youth",
-   "who": "Ravenswood Youth",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Missions Sunday with Dr. Tim Sisk",
    "start": "2027-02-07",
    "d": "2027-02-07",
@@ -306,6 +291,21 @@
    "long": "Sunday, February 7",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Youth Fundraiser (Hot Chocolate)",
+   "start": "2027-02-07",
+   "d": "2027-02-07",
+   "until": "2027-02-07T23:59:59-06:00",
+   "lab": "Sun, Feb 7",
+   "long": "Sunday, February 7",
+   "cat": "youth",
+   "who": "Ravenswood Youth",
    "about": "",
    "desc": "",
    "loc": "",
@@ -480,6 +480,21 @@
    "alt": null
   },
   {
+   "t": "Kids Church/Easter Egg Hunt",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Sunrise Service",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -503,21 +518,6 @@
    "long": "Sunday, March 28",
    "cat": "singles",
    "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Kids Church/Easter Egg Hunt",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
    "about": "",
    "desc": "",
    "loc": "",
