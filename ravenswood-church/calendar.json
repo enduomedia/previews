@@ -16,21 +16,19 @@
    "alt": "Taste 4 Grace Donation Drive graphic"
   },
   {
-   "t": "Pastor's Christmas Story",
+   "t": "Petting Zoo (during kids church)",
    "start": "2026-12-20",
    "d": "2026-12-20",
    "until": "2026-12-20T23:59:59-06:00",
    "lab": "Sun, Dec 20",
    "long": "Sunday, December 20",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
+   "about": "Goats, Sheep, Donkeys",
+   "desc": "Goats, Sheep, Donkeys",
    "loc": "",
    "img": null,
-   "alt": null,
-   "link": "https://ravenswood.church/christmas/",
-   "btn": "Christmas Plans"
+   "alt": null
   },
   {
    "t": "God's Story, Our Hope Book",
@@ -48,19 +46,21 @@
    "alt": "God's Story, Our Hope Book graphic"
   },
   {
-   "t": "Petting Zoo (during kids church)",
+   "t": "Pastor's Christmas Story",
    "start": "2026-12-20",
    "d": "2026-12-20",
    "until": "2026-12-20T23:59:59-06:00",
    "lab": "Sun, Dec 20",
    "long": "Sunday, December 20",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
-   "about": "Goats, Sheep, Donkeys",
-   "desc": "Goats, Sheep, Donkeys",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
    "loc": "",
    "img": null,
-   "alt": null
+   "alt": null,
+   "link": "https://ravenswood.church/christmas/",
+   "btn": "Christmas Plans"
   },
   {
    "t": "Christmas Eve Service",
@@ -446,21 +446,6 @@
    "alt": null
   },
   {
-   "t": "Singles Easter Luncheon",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Sunrise Service",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -469,6 +454,21 @@
    "long": "Sunday, March 28",
    "cat": "church",
    "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Singles Easter Luncheon",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
