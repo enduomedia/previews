@@ -465,6 +465,28 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .filters button[onclick*="'all']"]:before,.filters button[onclick*="'all'"]:before{display:none;}
 .filters button.on{background:var(--navy);border-color:var(--navy);color:#fff;}
 .filters{margin-bottom:26px;}
+
+/* Events color system, brand colors only (red, navy, gray, white) */
+.evcard.c[data-cat="closed"] .evdate{background:var(--red);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="chapel"] .evdate{background:var(--navy);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="academics"] .evdate{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);}
+.evcard.c[data-cat="events"] .evdate{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);}
+.evcard.c[data-cat="enroll"] .evdate{background:#AFAFAF;color:var(--navy);box-shadow:none;}
+.evcard.c[data-cat="school"] .evdate{background:var(--pale);color:var(--navy);box-shadow:none;}
+.evcard[data-cat="closed"] .evchip{background:var(--red);color:#fff;}
+.evcard[data-cat="chapel"] .evchip{background:var(--navy);color:#fff;}
+.evcard[data-cat="academics"] .evchip{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);}
+.evcard[data-cat="events"] .evchip{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red);}
+.evcard[data-cat="enroll"] .evchip{background:#AFAFAF;color:var(--navy);}
+.evcard[data-cat="school"] .evchip{background:var(--pale);color:var(--navy);box-shadow:inset 0 0 0 1px #d5d5d5;}
+.filters button[onclick*="'closed'"]:before{background:var(--red);box-shadow:none;}
+.filters button[onclick*="'chapel'"]:before{background:var(--navy);box-shadow:none;}
+.filters button[onclick*="'academics'"]:before{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);}
+.filters button[onclick*="'events'"]:before{background:#fff;box-shadow:inset 0 0 0 2px var(--red);}
+.filters button[onclick*="'enroll'"]:before{background:#AFAFAF;box-shadow:none;}
+.filters button[onclick*="'school'"]:before{background:var(--pale);box-shadow:inset 0 0 0 1px #AFAFAF;}
+.filters button.on:before{box-shadow:inset 0 0 0 1px #fff;}
+.evmonth:first-child .evmh{margin-top:34px;}
 </style>
 </head>
 <body>
