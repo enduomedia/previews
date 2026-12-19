@@ -439,6 +439,32 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .evmh:after{content:"";display:block;width:46px;height:4px;background:var(--red);margin-top:8px;}
 .filters button.on{background:var(--red);border-color:var(--red);}
 @media(max-width:560px){.evcard.c .evdate{flex-basis:66px;}}
+
+/* Events color system: closures red, everything else its own color */
+:root{--c-closed:#B50E21;--c-chapel:#D9A21B;--c-acad:#1A1E3F;--c-events:#1F7A6D;--c-enroll:#2F63B0;--c-school:#AFAFAF;}
+.evcard.c[data-cat="closed"] .evdate{background:var(--c-closed);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="chapel"] .evdate{background:var(--c-chapel);color:var(--navy);box-shadow:none;}
+.evcard.c[data-cat="academics"] .evdate{background:var(--c-acad);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="events"] .evdate{background:var(--c-events);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="enroll"] .evdate{background:var(--c-enroll);color:#fff;box-shadow:none;}
+.evcard.c[data-cat="school"] .evdate{background:var(--c-school);color:var(--navy);box-shadow:none;}
+.evcard[data-cat="closed"] .evchip{background:#fbe3e6;color:var(--c-closed);}
+.evcard[data-cat="chapel"] .evchip{background:#fbf1d6;color:#7a5600;}
+.evcard[data-cat="academics"] .evchip{background:#e4e5ee;color:var(--c-acad);}
+.evcard[data-cat="events"] .evchip{background:#dcefeb;color:var(--c-events);}
+.evcard[data-cat="enroll"] .evchip{background:#e1eaf7;color:var(--c-enroll);}
+.evcard[data-cat="school"] .evchip{background:#eeeeee;color:#4a4d5a;}
+.filters button{display:inline-flex;align-items:center;gap:8px;}
+.filters button:before{content:"";width:11px;height:11px;background:var(--navy);display:inline-block;}
+.filters button[onclick*="'closed'"]:before{background:var(--c-closed);}
+.filters button[onclick*="'chapel'"]:before{background:var(--c-chapel);}
+.filters button[onclick*="'academics'"]:before{background:var(--c-acad);}
+.filters button[onclick*="'events'"]:before{background:var(--c-events);}
+.filters button[onclick*="'enroll'"]:before{background:var(--c-enroll);}
+.filters button[onclick*="'school'"]:before{background:var(--c-school);}
+.filters button[onclick*="'all']"]:before,.filters button[onclick*="'all'"]:before{display:none;}
+.filters button.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.filters{margin-bottom:26px;}
 </style>
 </head>
 <body>
@@ -1516,8 +1542,6 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 
     
     <div class="filters" role="group" aria-label="Filter events"><button class="on" onclick="evf(this,'all')">All</button><button onclick="evf(this,'school')">Whole School</button><button onclick="evf(this,'closed')">No School</button><button onclick="evf(this,'chapel')">Chapel</button><button onclick="evf(this,'academics')">Academics</button><button onclick="evf(this,'events')">School Events</button><button onclick="evf(this,'enroll')">Enrollment</button></div>
-
-    <div class="feedchip">From the school calendar. Updated every hour. All times are Central.</div>
     <div class="evcards mt"></div>
   </div>
 </section>
