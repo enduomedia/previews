@@ -1,0 +1,54 @@
+{
+  "_how_this_works": "Every hour the calendar job reads the school's PUBLIC Google Calendar and writes ravenswood-christian/calendar.json. Each event uses its own attached graphic (or a Drive image link in its description) and the first other link in the description becomes its Register or More Info button. Events with no graphic show a title tile. An event with a start time drops off 30 minutes after it starts. An all-day event stays through its last day, unless all_day_start_times gives it a start time by title. Categories are matched by words in the title, first match wins; anything unmatched is Whole School.",
+  "calendar_id": "c_9bec218c3f0515bf78908726d6d904cc288702bbc86f882fe4f60febfbac2d28@group.calendar.google.com",
+  "days_ahead": 200,
+  "max_events": 60,
+  "hide_if_title_has": [
+    "tft site visit",
+    "staff",
+    "board",
+    "meeting",
+    "private",
+    "busy",
+    "tentative",
+    "tbd"
+  ],
+  "categories": [
+    {
+      "cat": "closed",
+      "label": "No School",
+      "has": ["school closed", "no school", "offices closed", "vacation"]
+    },
+    {
+      "cat": "chapel",
+      "label": "Chapel",
+      "has": ["chapel"]
+    },
+    {
+      "cat": "enroll",
+      "label": "Enrollment",
+      "has": ["enrollment", "registration", "summer camp"]
+    },
+    {
+      "cat": "academics",
+      "label": "Academics",
+      "has": ["report card", "report cards", "progress reports", "quarter", "testing", "project fair"]
+    },
+    {
+      "cat": "events",
+      "label": "School Events",
+      "has": ["recital", "graduation", "celebration", "spirit week", "appreciation"]
+    }
+  ],
+  "default_category": {
+    "cat": "school",
+    "label": "Whole School"
+  },
+  "drop_after_start_minutes": 30,
+  "all_day_start_times": [
+    { "has": ["recital"], "time": "18:00" },
+    { "has": ["graduation"], "time": "10:00" },
+    { "has": ["end of the year celebration"], "time": "11:30" }
+  ],
+  "auto_links": []
+}
