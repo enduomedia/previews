@@ -511,21 +511,6 @@
    "alt": null
   },
   {
-   "t": "Emergency Days: School in-session, if student days fall below requirement",
-   "start": "2027-05-31",
-   "d": "2027-06-04",
-   "until": "2027-06-04T23:59:59-05:00",
-   "lab": "May 31 to Jun 4",
-   "long": "Monday, May 31 through Friday, June 4",
-   "cat": "school",
-   "who": "Whole School",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Report Cards mailed out (if bill is current)",
    "start": "2027-06-14",
    "d": "2027-06-14",

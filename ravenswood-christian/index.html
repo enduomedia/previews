@@ -396,6 +396,26 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .evbtns .btn{padding:13px 10px;font-size:12.5px;}
 .evbox-in .btn{font-size:12.5px;padding:14px 26px;}
 .evcard .art.t b{font-size:30px;}
+
+/* Events: quieter type, compact cards, month groups */
+.filters button{font-family:'Mont',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;padding:10px 16px;border-width:1px;}
+.evcard h3{font-family:'Mont',sans-serif;text-transform:none;font-weight:700;font-size:17px;line-height:1.3;letter-spacing:0;}
+.evcard .b .tagm{font-family:'Mont',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.1em;}
+.evcard{border:1px solid var(--line);border-top:3px solid var(--red);}
+.evcard[data-cat="closed"]{border-top-color:var(--navy);}
+.evcard .b{padding:16px 20px 20px;}
+.evcard p{font-size:14px;line-height:1.5;}
+.evcard .evnote{color:#3d4150;margin-top:6px;}
+.evcard .evdates{color:#3d4150;margin-top:8px;font-weight:600;}
+.evcard .evwho{font-size:12.5px;color:#7a7e89;margin-top:8px;}
+.evcards.grouped{display:block;}
+.evmonth .evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.evmh{font-family:'Mont',sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:38px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+.evmonth:first-child .evmh{margin-top:6px;}
+.evbox-when{font-family:'Mont',sans-serif;font-size:15px;letter-spacing:.02em;}
+.evbox .rbcbox-hd h2{font-size:22px;}
+@media(max-width:900px){.evmonth .evgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.evmonth .evgrid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -1858,7 +1878,7 @@ function rbcGone(v){return v.indexOf('T')>-1?new Date(v)<=NOW:ymd(v)<TODAY;}
 document.querySelectorAll('[data-until]').forEach(function(e){if(rbcGone(e.getAttribute('data-until')))e.remove();});
 
 /* Filter tabs: a card shows when its data-cat contains the tab's word. */
-function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b===btn));document.querySelectorAll('#events [data-cat]').forEach(e=>{e.style.display=(cat==='all'||e.dataset.cat.indexOf(cat)>-1)?'':'none';});}
+function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b===btn));document.querySelectorAll('#events [data-cat]').forEach(e=>{e.style.display=(cat==='all'||e.dataset.cat.indexOf(cat)>-1)?'':'none';});document.querySelectorAll('#events .evmonth').forEach(function(m){m.style.display=m.querySelector('[data-cat]:not([style*="none"])')?'':'none';});}
 
 /* Live calendar: reads calendar.json (rebuilt every hour from the Google Calendar) and fills the Events list. ?cal=off shows whatever placeholder cards are in the HTML. */
 (function(){
@@ -1868,13 +1888,32 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var tiles=['background:var(--red);color:#fff','background:var(--navy);color:#fff','background:#d5d5d5;color:var(--navy)','background:var(--pale);color:var(--navy)'];
   function tgt(l){return HOME.test(l)?'':' target="_blank" rel="noopener"';}
-  function card(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
+  function cardRich(e,i){var art=e.img?'<div class="art"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.alt||e.t)+'"></div>':'<div class="art t" style="'+tiles[i%tiles.length]+'"><b>'+esc(e.t)+'</b></div>';
     var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'"'+tgt(e.link)+'><span>'+esc(e.btn||'More Info')+'</span></a>':'';
     var rd=e.desc?'<button type="button" class="btn btn-outd evbtn evread" aria-haspopup="dialog"><span>Read More</span></button>':'';
     var more=(e.about&&!e.desc?'<p>'+esc(e.about)+'</p>':'<p>'+esc(e.who)+'</p>')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+(lk&&rd?'<div class="evbtns">'+rd+lk.replace('btn-outd','btn-red')+'</div>':rd+lk);
     if(e.desc){var k=EVS.push(e)-1;
       return '<div class="evcard more" data-ev="'+k+'" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
     return '<div class="evcard" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+art+'<div class="b"><span class="tagm">'+esc(e.lab)+'</span><h3>'+esc(e.t)+'</h3>'+more+'</div></div>';}
+  
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fd(d){var x=d.split('-');return MS[+x[1]-1]+' '+(+x[2]);}
+  function clean(e){var m=String(e.t).match(/^(.*?)\s*(?:\(|:\s)(.*)$/),t=m?m[1]:String(e.t),n=m?m[2].replace(/[()]/g,'').trim():'';
+    if(e.cat==='closed'&&/closed|no school/i.test(n))n='';
+    return {t:t.trim(),n:n?n.charAt(0).toUpperCase()+n.slice(1):''};}
+  function span(e){var a=e.start.slice(0,10);return fd(a)+(e.d&&e.d!==a?' to '+fd(e.d):'');}
+  function timeOf(e){var m=String(e.lab||'').split(' \u00b7 ');return m.length>1?m[1]:'';}
+  function compact(g){var e=g[0],c=clean(e),one=g.length===1,tm=timeOf(e);
+    var lab=one?esc(e.lab):esc(tm?'Selected dates \u00b7 '+tm:'Selected dates');
+    var dates=one?'':'<p class="evdates">'+g.map(function(x){return esc(span(x));}).join(' \u00b7 ')+'</p>';
+    var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'"'+tgt(e.link)+'><span>'+esc(e.btn||'More Info')+'</span></a>':'';
+    return '<div class="evcard" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'"><div class="b"><span class="tagm">'+lab+'</span><h3>'+esc(c.t)+'</h3>'+dates+(c.n?'<p class="evnote">'+esc(c.n)+'</p>':'')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+'<p class="evwho">'+esc(e.who)+'</p>'+lk+'</div></div>';}
+  function render(ev){var groups=[],idx={};
+    ev.forEach(function(e){if(e.img||e.desc){groups.push([e]);return;}var k=clean(e).t.toLowerCase();if(idx[k]===undefined){idx[k]=groups.length;groups.push([e]);}else groups[idx[k]].push(e);});
+    var months=[],mi={};
+    groups.forEach(function(g,i){var e=g[0],key=e.start.slice(0,7);if(mi[key]===undefined){mi[key]=months.length;months.push({key:key,h:[]});}
+      months[mi[key]].h.push((e.img||e.desc)?cardRich(e,i):compact(g));});
+    return months.map(function(m){var x=m.key.split('-');return '<div class="evmonth"><h3 class="evmh">'+MN[+x[1]-1]+' '+x[0]+'</h3><div class="evgrid">'+m.h.join('')+'</div></div>';}).join('');}
   /* Read More pop-up: any card whose event has a description opens it (the whole card or the Read More button). */
   var EVS=[],evb=document.getElementById('evbox'),evLast=null,evT=null;
   function evOpen(e,trig){if(!evb)return;clearTimeout(evT);evLast=trig||document.activeElement;
@@ -1905,7 +1944,7 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
     (j.events||[]).forEach(function(e){if(e.img&&!/^https?:/.test(e.img))e.img=CAL+e.img;});
     /* Drop past events in the browser too, using each event's "until" time from the build. */
     var ev=(j.events||[]).filter(function(e){return e.until?new Date(e.until)>NOW:ymd(e.d)>=TODAY;});if(!ev.length)return;
-    var list=document.querySelector('#events .evcards.mt');if(list){list.innerHTML=ev.map(card).join('');evDeep();}
+    var list=document.querySelector('#events .evcards.mt');if(list){list.classList.add('grouped');list.innerHTML=render(ev);evDeep();}
   }).catch(function(){});
 })();
 </script>
