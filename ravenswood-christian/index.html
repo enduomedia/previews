@@ -416,6 +416,29 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .evbox .rbcbox-hd h2{font-size:22px;}
 @media(max-width:900px){.evmonth .evgrid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.evmonth .evgrid{grid-template-columns:1fr;}}
+
+/* Events: a little more personality */
+.evcard.c{display:flex;flex-direction:row;align-items:stretch;border:0;border-left:0;box-shadow:0 2px 14px rgba(26,30,63,.09);transition:transform .2s ease,box-shadow .2s ease;}
+.evcard.c:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(26,30,63,.14);}
+.evcard.c .evdate{flex:0 0 78px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 4px;}
+.evcard.c[data-cat="closed"] .evdate{background:var(--navy);}
+.evcard.c[data-cat="chapel"] .evdate{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red);}
+.evcard.c[data-cat="academics"] .evdate{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);}
+.evcard.c[data-cat="school"] .evdate{background:var(--pale);color:var(--navy);}
+.evdate .mo{font-weight:800;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;}
+.evdate .dy{font-family:'Predator','Mont',sans-serif;font-size:36px;line-height:1;margin-top:2px;}
+.evdate i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;margin-top:6px;opacity:.85;}
+.evcard.c .b{flex:1;padding:16px 18px 18px;}
+.evcard.c .tagm{color:#7a7e89;}
+.evcard h3{font-family:'Predator','Mont',sans-serif;text-transform:uppercase;font-weight:700;font-size:20px;line-height:1.08;letter-spacing:.01em;color:var(--navy);}
+.evchip{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--pale);padding:4px 9px;}
+.evcard[data-cat="closed"] .evchip{background:var(--navy);color:#fff;}
+.evcard[data-cat="chapel"] .evchip{background:#fbe9ec;color:var(--red);}
+.evcard .evwho{display:none;}
+.evmh{font-family:'Predator','Mont',sans-serif;font-size:30px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;color:var(--navy);border-bottom:0;padding-bottom:0;margin:44px 0 18px;position:relative;}
+.evmh:after{content:"";display:block;width:46px;height:4px;background:var(--red);margin-top:8px;}
+.filters button.on{background:var(--red);border-color:var(--red);}
+@media(max-width:560px){.evcard.c .evdate{flex-basis:66px;}}
 </style>
 </head>
 <body>
@@ -1903,11 +1926,15 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
     return {t:t.trim(),n:n?n.charAt(0).toUpperCase()+n.slice(1):''};}
   function span(e){var a=e.start.slice(0,10);return fd(a)+(e.d&&e.d!==a?' to '+fd(e.d):'');}
   function timeOf(e){var m=String(e.lab||'').split(' \u00b7 ');return m.length>1?m[1]:'';}
-  function compact(g){var e=g[0],c=clean(e),one=g.length===1,tm=timeOf(e);
-    var lab=one?esc(e.lab):esc(tm?'Selected dates \u00b7 '+tm:'Selected dates');
+  function compact(g){var e=g[0],c=clean(e),one=g.length===1,tm=timeOf(e),sd=e.start.slice(0,10).split('-');
+    var more=(e.d&&e.d!==e.start.slice(0,10))?'<i>to '+esc(fd(e.d))+'</i>':'';
+    var badge='<div class="evdate"><span class="mo">'+MS[+sd[1]-1]+'</span><span class="dy">'+(+sd[2])+'</span>'+more+'</div>';
+    var lab=one?esc(e.lab.replace(/^[A-Za-z]{3}, /,'').replace(/ \u00b7 .*/,'')+(tm?' \u00b7 '+tm:'')):esc(g.length+' dates'+(tm?' \u00b7 '+tm:''));
+    if(one&&e.d===e.start.slice(0,10)&&!tm)lab=esc(WD[new Date(e.start.slice(0,10)+'T12:00:00').getDay()]);
     var dates=one?'':'<p class="evdates">'+g.map(function(x){return esc(span(x));}).join(' \u00b7 ')+'</p>';
     var lk=e.link?'<a class="btn btn-outd evbtn" href="'+esc(e.link)+'"'+tgt(e.link)+'><span>'+esc(e.btn||'More Info')+'</span></a>':'';
-    return '<div class="evcard" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'"><div class="b"><span class="tagm">'+lab+'</span><h3>'+esc(c.t)+'</h3>'+dates+(c.n?'<p class="evnote">'+esc(c.n)+'</p>':'')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+'<p class="evwho">'+esc(e.who)+'</p>'+lk+'</div></div>';}
+    return '<div class="evcard c" data-key="'+evKey(e)+'" data-cat="'+esc(e.cat)+'" data-date="'+esc(e.d)+'">'+badge+'<div class="b"><span class="tagm">'+lab+'</span><h3>'+esc(c.t)+'</h3>'+dates+(c.n?'<p class="evnote">'+esc(c.n)+'</p>':'')+(e.loc?'<p class="evloc">'+esc(e.loc)+'</p>':'')+'<span class="evchip">'+esc(e.who)+'</span>'+lk+'</div></div>';}
+  var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function render(ev){var groups=[],idx={};
     ev.forEach(function(e){if(e.img||e.desc){groups.push([e]);return;}var k=clean(e).t.toLowerCase();if(idx[k]===undefined){idx[k]=groups.length;groups.push([e]);}else groups[idx[k]].push(e);});
     var months=[],mi={};
