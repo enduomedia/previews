@@ -189,6 +189,10 @@ p+p{margin-top:16px;}
 /* sermon block */
 .video{position:relative;aspect-ratio:16/9;background:#000;}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.livenow{display:inline-flex;align-items:center;gap:10px;background:var(--crimson);color:#fff;font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 18px 10px 16px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:background .2s ease;}
+.livenow:hover{background:var(--crimson-dk);color:#fff;}
+.livenow .dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3);animation:rbclive 1.2s ease-in-out infinite;}
+@media(prefers-reduced-motion:reduce){.livenow .dot{animation:none;}}
 .livebar{display:flex;align-items:center;gap:12px;margin-top:16px;font-family:'RBCHead',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;}
 .livebar .dot{width:12px;height:12px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 5px rgba(211,32,71,.2);}
 
@@ -2979,6 +2983,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     <div class="bg" role="img" aria-label="A full sanctuary at Ravenswood Baptist Church during Sunday worship" data-bg="p_crowd2"></div><div class="tint"></div><div class="fade"></div>
     <div class="wrap inner">
       <div>
+        <a class="livenow" href="#watchlive" style="display:none" aria-label="We're live now. Watch the service"><span class="dot"></span>Live Now</a>
         <div class="eyebrow">Welcome to Ravenswood</div>
         <h1><span class="ol w">Everything</span><br>Is About Jesus</h1>
         <p class="sub">A gospel-centered, Bible-believing Baptist church on Chicago's north side, sharing the good news of Christ with our city since 1891. <span class="sunday">Join us Sundays at 10:30 AM</span></p>
@@ -3050,7 +3055,7 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     </div>
   </section>
 
-  <section class="darkbg">
+  <section class="darkbg" id="watchlive">
     <div class="wrap grid2">
       <div>
         <div class="video vf" data-yt="videoseries?list=PLDKjUOSk26p0" data-title="Sunday sermons from Ravenswood Baptist Church"><button type="button" class="vfplay" aria-label="Play video: Sunday sermons from Ravenswood Baptist Church"><img src="img/p_crowd2.jpg" alt="" loading="lazy" style="object-position:50% 72%"><span class="vfbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vfcap">Watch a Sunday sermon</span></button></div>
@@ -6508,7 +6513,16 @@ var c=read();if(c){apply(c);}else if(LIVE){show();}
     var cap=v.querySelector('.vfcap');if(cap)cap.textContent=live?'Live now. Watch the service':'Watch the latest sermon';
     v.classList.toggle('islive',!!live);if(bar){bar.classList.toggle('on',!!live);bar.innerHTML=live?'<span class="dot"></span>We\'re live now. Join us!':barTxt;}}
   function check(){fetch('/wp-json/rbc/v1/watch',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j)return;
+    LIVE=j.live&&j.live.id?j.live:null;var ln=document.querySelector('.livenow');if(ln)ln.style.display=LIVE?'inline-flex':'none';
     if(j.live&&j.live.id)setV(j.live.id,j.live.title,true);else if(j.latest&&j.latest.id)setV(j.latest.id,j.latest.title,false);}).catch(function(){});}
+  /* Live Now button at the top: only shows while live. It scrolls down to the video and starts the live stream playing. */
+  var LIVE=null;
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.livenow');if(!a)return;e.preventDefault();if(!LIVE)return;
+    touched=true;cur=LIVE.id;v.setAttribute('data-yt',LIVE.id);
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+LIVE.id+'?autoplay=1&rel=0&playsinline=1';f.title=LIVE.title||'Live now';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.setAttribute('allowfullscreen','');
+    v.innerHTML='';v.appendChild(f);v.classList.remove('vf');v.classList.add('islive');
+    v.scrollIntoView({behavior:'smooth',block:'center'});});
   check();setInterval(check,120000);
 })();
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.video.vf .vfplay');if(!b)return;var v=b.parentNode,y=v.getAttribute('data-yt');
