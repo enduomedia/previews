@@ -545,6 +545,14 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .bt-foot{background:var(--pale,#F4F4F4);padding:14px 28px;font-size:14px;text-align:center;border-top:1px solid #ddd}
 .bt-foot a{color:var(--red);font-weight:700}
 @media(max-width:640px){.bt-head{padding:18px}.bt-t{font-size:21px}.bt-facts li{white-space:normal}.bt-frame{min-height:820px}.booktour{box-shadow:5px 5px 0 var(--navy)}}
+
+.bt-where{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:16px 28px;background:var(--pale,#F4F4F4);border-bottom:1px solid #ddd;font-size:15px;line-height:1.4}
+.bt-where svg{flex:none}.bt-where b{color:var(--navy)}
+.bt-tz{margin-left:auto;font-size:13px;color:#666}
+.bt-win{overflow:hidden}
+.bt-frame{min-height:0!important;height:900px}
+@media(min-width:900px){.bt-win{height:700px}.bt-frame{margin-top:-112px;height:830px}}
+@media(max-width:899px){.bt-win{height:900px}.bt-tz{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -1320,10 +1328,10 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
       <div class="booktour">
         <div class="bt-head">
           <div><div class="bt-k">Book online</div><div class="bt-t">Choose a Tuesday that works for your family</div></div>
-          <ul class="bt-facts"><li>Tuesdays, 11:00 AM</li><li>About an hour</li><li>Confirmation and reminder by email</li></ul>
+          <ul class="bt-facts"><li>Tuesdays at 11:00 AM Central</li><li>60 minute tour</li><li>Confirmation and reminder by email</li></ul>
         </div>
-        <iframe class="bt-frame" title="Book a school tour" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3JNqNY2o3C8P_TMK2c6mpMrFaRkTpnTpmImecqoa8Z751TUqaI44CAosY5CILL0wtw7T5KJwur?gv=true" loading="lazy" style="border:0" width="100%" height="760" frameborder="0"></iframe>
-        <div class="bt-foot">Having trouble with the scheduler? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3JNqNY2o3C8P_TMK2c6mpMrFaRkTpnTpmImecqoa8Z751TUqaI44CAosY5CILL0wtw7T5KJwur?gv=true" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</div>
+        <div class="bt-where"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.8 0 13.4 8 20 8 20s8-6.6 8-12.2C16 3.5 12.4 0 8 0zm0 10.5a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4z" fill="#B50E21"/></svg><div><b>Ravenswood Christian School</b><br>4437 N Seeley Ave, Chicago, IL 60625</div><div class="bt-tz">Times below show in your own time zone.</div></div>
+        <div class="bt-win"><iframe class="bt-frame" title="Book a school tour" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3JNqNY2o3C8P_TMK2c6mpMrFaRkTpnTpmImecqoa8Z751TUqaI44CAosY5CILL0wtw7T5KJwur?gv=true" loading="lazy" style="border:0" width="100%" height="900" frameborder="0"></iframe></div>
       </div>
     </div>
   </section>
