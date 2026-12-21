@@ -553,7 +553,7 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .bt-frame{min-height:0!important;height:900px}
 .booktour{max-width:780px}
 .bt-win{height:auto}.bt-frame{margin-top:0;height:780px;min-height:780px!important}
-@media(min-width:860px){.bt-win{height:480px}.bt-frame{margin-top:-205px;height:760px;min-height:760px!important}}
+@media(min-width:860px){.bt-win{height:480px}.bt-frame{margin-top:-205px;height:1060px;min-height:1060px!important}.bt-win{transition:height .25s ease}.booktour.bt-open .bt-win{height:650px}}
 @media(max-width:859px){.bt-frame{height:860px;min-height:860px!important}.bt-tz{margin-left:0;width:100%}}
 </style>
 </head>
@@ -2062,5 +2062,6 @@ function evf(btn,cat){document.querySelectorAll('.filters button').forEach(b=>b.
   draw();
 })();
 </script>
+<script>(function(){var f=document.querySelector(".bt-frame"),c=document.querySelector(".booktour");if(!f||!c)return;window.addEventListener("blur",function(){setTimeout(function(){if(document.activeElement===f)c.classList.add("bt-open")},0)})})();</script>
 </body>
 </html>
