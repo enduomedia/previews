@@ -5,6 +5,7 @@
   "max_events": 60,
   "hide_if_title_has": [
     "tft site visit",
+    "chapel",
     "emergency days",
     "staff",
     "board",
