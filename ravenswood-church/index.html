@@ -189,6 +189,13 @@ p+p{margin-top:16px;}
 /* sermon block */
 .video{position:relative;aspect-ratio:16/9;background:#000;}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.scr-nav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px 0 8px;}
+.scr-nav .btn{padding:14px 22px;font-size:16px;}
+.scr-of{font-family:'RBCHead',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;}
+.scr-tag{font-family:'RBCHead',sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;opacity:.6;margin:6px 0 0;text-align:right;}
+.scr-cr{font-size:13px;line-height:1.5;opacity:.75;margin:28px auto 0;max-width:760px;text-align:center;}
+.scr-cr a{color:inherit;text-decoration:underline;}
+.scr-fb{background:#FFF4D6;color:#5a4300;border-left:4px solid #E0A800;padding:12px 16px;font-size:15px;margin:0 0 18px;}
 .livenow{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--crimson);font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 18px 10px 16px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:background .2s ease;}
 .livenow:hover{background:var(--gunmetal);color:#fff;}
 .livenow .dot{width:10px;height:10px;border-radius:50%;background:#E0262F;box-shadow:0 0 0 4px rgba(224,38,47,.25);animation:rbclive 1.2s ease-in-out infinite;}
@@ -5717,7 +5724,35 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   /* Translations. KJV and BSB are public domain and load from local files. The 2026 plan always stays KJV.
      To add an API translation later (ESV, NIV), add an entry with api:true and load one chapter at a time, with its copyright line, and no local copy. */
   /* cite:true puts the initials after the reference on verse images; only translations whose license requires it (ESV, NIV) get it */
-  var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
+  var SCR=window.RBCSCR||(window.RBCSCR=(function(){
+    /* ESV and NIV come one chapter at a time from the church's own server (/wp-json/rbc/v1/scripture), which holds the keys.
+       Nothing is saved in the browser; chapters live only in memory while the page is open. */
+    var VC={'genesis':1533,'exodus':1213,'leviticus':859,'numbers':1288,'deuteronomy':959,'joshua':658,'judges':618,'ruth':85,'1-samuel':810,'2-samuel':695,'1-kings':816,'2-kings':719,'1-chronicles':942,'2-chronicles':822,'ezra':280,'nehemiah':406,'esther':167,'job':1070,'psalms':2461,'proverbs':915,'ecclesiastes':222,'song-of-songs':117,'isaiah':1292,'jeremiah':1364,'lamentations':154,'ezekiel':1273,'daniel':357,'hosea':197,'joel':73,'amos':146,'obadiah':21,'jonah':48,'micah':105,'nahum':47,'habakkuk':56,'zephaniah':53,'haggai':38,'zechariah':211,'malachi':55,'matthew':1071,'mark':678,'luke':1151,'john':879,'acts':1007,'romans':433,'1-corinthians':437,'2-corinthians':257,'galatians':149,'ephesians':155,'philippians':104,'colossians':95,'1-thessalonians':89,'2-thessalonians':47,'1-timothy':113,'2-timothy':83,'titus':46,'philemon':25,'hebrews':303,'james':108,'1-peter':105,'2-peter':61,'1-john':105,'2-john':13,'3-john':14,'jude':25,'revelation':404},MEM={},fl=false,PG={},pid=0;
+    var NOTE={esv:'Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="https://www.esv.org/" target="_blank" rel="noopener">esv.org</a>',
+      niv:'Scripture quotations are from The Holy Bible, New International Version&reg; NIV&reg; Copyright &copy; 1973, 1978, 1984, 2011 by Biblica, Inc.&reg; Used by permission of Biblica, Inc.&reg; All rights reserved worldwide.'};
+    function remote(t){return t==='esv'||t==='niv';}
+    function chap(t,slug,c){var k=t+'/'+slug+'/'+c;if(!MEM[k])MEM[k]=fetch('/wp-json/rbc/v1/scripture?tr='+t+'&b='+encodeURIComponent(slug)+'&c='+c,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j||!j.v||!j.v.length)throw 0;return j;});
+      MEM[k].catch(function(){delete MEM[k];});return MEM[k];}
+    function book(t,slug,chs){return Promise.all(chs.map(function(c){return chap(t,slug,c);})).then(function(a){var B=[];B.remote=t;B.fums=[];chs.forEach(function(c,i){B[c-1]=a[i].v;if(a[i].fums)B.fums.push(a[i].fums);});return B;});}
+    /* API.Bible asks every site that shows its text to report each view (FUMS). */
+    function seen(B){if(!B||B.remote!=='niv'||!B.fums||!B.fums.length)return;if(!fl){fl=true;window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments);};var s=document.createElement('script');s.src='https://pkg.api.bible/fumsV3.min.js';s.async=true;document.head.appendChild(s);}
+      try{window.fums('trackView',B.fums);}catch(e){}}
+    /* ESV: no more than 500 verses and no more than half of a book on screen at once. NIV: no more than 500 verses. */
+    function limit(t,slug){if(t==='esv')return Math.max(1,Math.min(500,Math.floor((VC[slug]||1000)/2)));if(t==='niv')return 500;return 1e9;}
+    function paginate(t,slug,chs){var L=limit(t,slug),pages=[],cur=[],n=0;
+      function flush(){if(cur.length){pages.push(cur);cur=[];n=0;}}
+      chs.forEach(function(ch){var k=ch.verses.length;if(n+k<=L){cur.push(ch);n+=k;return;}flush();if(k<=L){cur.push(ch);n=k;return;}
+        var parts=Math.ceil(k/L),size=Math.ceil(k/parts);for(var i=0;i<k;i+=size)pages.push([{label:ch.label,verses:ch.verses.slice(i,i+size)}]);});
+      flush();return pages.map(function(p){return p.map(function(ch){return (ch.label||'')+'<p>'+ch.verses.join('')+'</p>';}).join('');});}
+    function wrap(pages,start){if(pages.length<2)return pages[0]||'';var id='p'+(++pid);PG[id]=pages;start=start||0;
+      return '<div class="scr-pg" data-pg="'+id+'" data-i="'+start+'">'+pages[start]+'</div>'+nav(id,start);}
+    function nav(id,i){var n=PG[id].length;return '<div class="scr-nav" data-pgn="'+id+'">'+(i>0?'<button type="button" class="btn btn-outd" data-scrp="-1"><span>&lsaquo; Back</span></button>':'')+'<span class="scr-of">Part '+(i+1)+' of '+n+'</span>'+(i<n-1?'<button type="button" class="btn btn-red" data-scrp="1"><span>Continue Reading &rsaquo;</span></button>':'')+'</div>';}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-scrp]');if(!b)return;var nv=b.closest('[data-pgn]'),id=nv.getAttribute('data-pgn'),box=nv.previousElementSibling;
+      if(!box||!PG[id])return;var i=Math.max(0,Math.min(PG[id].length-1,+box.getAttribute('data-i')+(+b.getAttribute('data-scrp'))));box.setAttribute('data-i',i);box.innerHTML=PG[id][i];nv.outerHTML=nav(id,i);
+      var top=box.getBoundingClientRect().top+window.scrollY-120;window.scrollTo({top:top,behavior:'smooth'});});
+    function notice(t){return remote(t)?'<p class="scr-cr">'+NOTE[t]+'</p>':'';}
+    return {remote:remote,book:book,seen:seen,paginate:paginate,wrap:wrap,notice:notice,limit:limit};})());
+  var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},esv:{abbr:'ESV',name:'English Standard Version',cite:1},niv:{abbr:'NIV',name:'New International Version',cite:1},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   function trNow(){return TR;}
   function trSync(){document.querySelectorAll('.rp-trchip .ab').forEach(function(x){x.textContent=TRS[TR].abbr;});document.querySelectorAll('.rp-trchip').forEach(function(x){x.setAttribute('aria-label','Bible translation: '+TRS[TR].name+'. Change translation');});}
@@ -5765,8 +5800,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       .then(function(a){PLANS[2026]={plan:a[0],kv:a[1]};if(a[2])PLANS[2027]={plan:a[2],kv:a[3]};
         [a[0],a[2]].forEach(function(P){if(P)P.days.forEach(function(d){d.readings.forEach(function(r){SLUG[r.book]=r.slug;});});});use(today().getFullYear());});
     loading.catch(function(){loading=null;});return loading;}
-  function book(slug){var t=trNow(),k=t+'/'+slug;if(!BOOKS[k])BOOKS[k]=fetch(TRS[t].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});
+  function book(slug,chs){var t=trNow();if(SCR.remote(t))return SCR.book(t,slug,chs&&chs.length?chs:[1]).catch(function(){fbTo(t);return book(slug);});var k=t+'/'+slug;if(!BOOKS[k])BOOKS[k]=fetch(TRS[t].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});
     BOOKS[k].catch(function(){delete BOOKS[k];});return BOOKS[k];}
+  function rch(r){var a=[];for(var c=r.chapterStart;c<=r.chapterEnd;c++)a.push(c);return a;}
+  /* if the ESV or NIV service can't be reached, this visit switches to the KJV (the saved choice stays the same) */
+  var fbDone=false;function fbTo(t){if(TR!==t||!SCR.remote(t))return;var nm=TRS[t].name;TR='kjv';trSync();if(fbDone)return;fbDone=true;
+    setTimeout(function(){show(lastSub);setTimeout(function(){body.insertAdjacentHTML('afterbegin','<p class="scr-fb">The '+esc(nm)+' isn\'t loading right now, so this page is showing the King James Version. Please try again later.</p>');},30);},0);}
   body.addEventListener('click',function(e){var b=e.target.closest('.rp-trchip');if(!b)return;e.preventDefault();e.stopPropagation();if(trM&&!trM.hidden&&trFrom===b){trClose();return;}trOpen(b);},true);
   function chips(sel){var t=today(),h='';
     for(var i=-3;i<=3;i++){var d=new Date(t.getTime());d.setDate(d.getDate()+i);var m=d.getMonth()+1,dd=d.getDate(),k=m+'-'+dd,cls='rp-day';
@@ -5796,12 +5835,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       '<div class="rp-sec nt"><h2>New Testament</h2>'+pass(R[0],0)+pass(R[1],1)+'</div><div class="rp-sec ot"><h2>Old Testament</h2>'+pass(R[2],2)+pass(R[3],3)+'</div>'+
       checkbox(m,d,'I read Day '+d)+
       '<div class="rp-share"><h2>Verses to Share</h2><p>One verse from each testament for this day. Save it or send it to a friend.</p><div class="rp-cards">'+card('nt','New Testament')+card('ot','Old Testament')+'</div></div>'+foot();
-    body.innerHTML=h;
+    body.innerHTML=h;if(SCR.remote(trNow()))body.insertAdjacentHTML('beforeend',SCR.notice(trNow()));
     R.forEach(function(r,i){var el=body.querySelector('.rp-text[data-i="'+i+'"]');
-      book(r.slug).then(function(B){el.innerHTML=passageHTML(r,B);}).catch(function(){el.innerHTML='<p class="rp-err">We couldn\'t load this passage right now. Open your Bible to '+esc(refText(r))+' and read along.</p>';});});
+      book(r.slug,rch(r)).then(function(B){el.innerHTML=passageHTML(r,B);SCR.seen(B);}).catch(function(){el.innerHTML='<p class="rp-err">We couldn\'t load this passage right now. Open your Bible to '+esc(refText(r))+' and read along.</p>';});});
     curSt=((m-1)*25+d-1)%5;
     [['nt',[0,1],0],['ot',[2,3],2]].forEach(function(g){var c=body.querySelector('.rp-card[data-g="'+g[0]+'"]'),ke=KV&&KV[m+'-'+d];if(ke&&ke[g[0]]===null){c.hidden=true;var sp=body.querySelector('.rp-share>p');if(sp)sp.textContent='A verse for this day. Save it or send it to a friend.';return;}var kv=pick(m,d,R,g[0],g[1],g[2]);
-      book(SLUG[kv.book]).then(function(B){var ch=B[kv.c-1]||[],t=[];for(var x=kv.v;x<=(kv.v2||kv.v);x++){if(!ch[x-1])throw 0;t.push(ch[x-1]);}kv.t=t.join(' ');c.querySelector('.ref').textContent=vref(kv);c._v=kv;draw(c.querySelector('canvas'),kv,g[0],curSt);}).catch(function(){c.hidden=true;});});}
+      book(SLUG[kv.book],[kv.c]).then(function(B){var ch=B[kv.c-1]||[],t=[];for(var x=kv.v;x<=(kv.v2||kv.v);x++){if(!ch[x-1])throw 0;t.push(ch[x-1]);}kv.t=t.join(' ');c.querySelector('.ref').textContent=vref(kv);c._v=kv;draw(c.querySelector('canvas'),kv,g[0],curSt);}).catch(function(){c.hidden=true;});});}
   function dayView2(m,d,isToday){var day=dayOf(m,d),R=day.readings,S=[[],[]];R.forEach(function(r,i){S[r.slot?1:0].push(i);});
     var link=function(i){return '<a href="#rp-p'+i+'" data-jump="'+i+'">'+esc(refText(R[i]))+'</a>';};
     var pass=function(i){var r=R[i];return '<details class="rp-pass" id="rp-p'+i+'" open><summary><h3>'+esc(refText(r))+'</h3>'+trChip()+'<span class="chev" aria-hidden="true"></span></summary><div class="rp-text'+(POEM[r.book]?' poem':'')+'" data-i="'+i+'" data-g="'+(r.slot?'ot':'nt')+'"><p class="rp-load">Loading...</p></div></details>';};
@@ -5810,14 +5849,14 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       '<div class="rp-sec nt"><h2>First Reading</h2>'+S[0].map(pass).join('')+'</div><div class="rp-sec ot"><h2>Second Reading</h2>'+S[1].map(pass).join('')+'</div>'+
       checkbox(m,d,'I read Day '+d)+
       '<div class="rp-share"><h2>Verses to Share</h2><p>One verse from each reading for this day. Save it or send it to a friend.</p><div class="rp-cards">'+card('nt','First Reading')+card('ot','Second Reading')+'</div></div>'+foot();
-    body.innerHTML=h;
+    body.innerHTML=h;if(SCR.remote(trNow()))body.insertAdjacentHTML('beforeend',SCR.notice(trNow()));
     R.forEach(function(r,i){var el=body.querySelector('.rp-text[data-i="'+i+'"]');
-      book(r.slug).then(function(B){el.innerHTML=passageHTML(r,B);}).catch(function(){el.innerHTML='<p class="rp-err">We couldn\'t load this passage right now. Open your Bible to '+esc(refText(r))+' and read along.</p>';});});
+      book(r.slug,rch(r)).then(function(B){el.innerHTML=passageHTML(r,B);SCR.seen(B);}).catch(function(){el.innerHTML='<p class="rp-err">We couldn\'t load this passage right now. Open your Bible to '+esc(refText(r))+' and read along.</p>';});});
     curSt=((m-1)*25+d-1)%5;
     [['nt','a',0],['ot','b',1]].forEach(function(g){var c=body.querySelector('.rp-card[data-g="'+g[0]+'"]'),ke=KV&&KV[m+'-'+d];
       if(ke&&ke[g[1]]===null){c.hidden=true;var sp=body.querySelector('.rp-share>p');if(sp)sp.textContent='A verse for this day. Save it or send it to a friend.';if(ke.a===null&&ke.b===null){var sh=body.querySelector('.rp-share');if(sh)sh.hidden=true;}return;}
       var kv=pick2(m,d,R,g[1],S[g[2]]);
-      book(SLUG[kv.book]).then(function(B){var ch=B[kv.c-1]||[],t=[];for(var x=kv.v;x<=(kv.v2||kv.v);x++){if(!ch[x-1])throw 0;t.push(ch[x-1]);}kv.t=t.join(' ');c.querySelector('.ref').textContent=vref(kv);c._v=kv;draw(c.querySelector('canvas'),kv,g[0],stFor(g[0]));}).catch(function(){c.hidden=true;});});}
+      book(SLUG[kv.book],[kv.c]).then(function(B){var ch=B[kv.c-1]||[],t=[];for(var x=kv.v;x<=(kv.v2||kv.v);x++){if(!ch[x-1])throw 0;t.push(ch[x-1]);}kv.t=t.join(' ');c.querySelector('.ref').textContent=vref(kv);c._v=kv;draw(c.querySelector('canvas'),kv,g[0],stFor(g[0]));}).catch(function(){c.hidden=true;});});}
   function pick2(m,d,R,g,idx){var e=KV&&KV[m+'-'+d],p=e&&/^(.+?) (\d+):(\d+)(?:-(\d+))?$/.exec(e[g]||'');
     if(p){var b=ALIAS[p[1]]||p[1],c=+p[2],v=+p[3],v2=+(p[4]||p[3]),ok=v2>=v;
       for(var x=v;x<=v2&&ok;x++)ok=idx.some(function(j){return inPass(R[j],b,c,x);});
@@ -5826,12 +5865,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   function card(g,label){return '<div class="rp-card" data-g="'+g+'"><div class="lbl">'+label+' &middot; <span class="ref"></span></div><canvas width="1080" height="1080" role="img" aria-label="'+label+' verse graphic" title="Tap to see it bigger and try other styles"></canvas><div class="rp-acts"><button type="button" class="red" data-act="dl">'+DL+'<span>'+(isTouch?'Save Image':'Download Image')+'</span></button><button type="button" data-act="share" hidden>'+SH+'<span>Share</span></button></div></div>';}
   function foot(){var pdf=PLAN&&PLAN.year>2026?PLAN.pdf:'files/ravenswood-2026-bible-reading-plan.pdf';
     return '<div class="rp-foot"><a class="btn btn-dark" href="#readingplan/year" onclick="go(\'readingplan/year\');return false"><span>See the Full Year</span></a>'+(pdf?'<a class="btn btn-outd" href="'+pdf+'" data-rbcpdf><span>Printable Plan</span></a>':'')+'</div>'+(PLAN&&PLAN.attribution?'<p class="rp-attr">'+esc(PLAN.attribution)+'</p>':'');}
-  function passageHTML(r,B){var h='',multi=r.chapterEnd>r.chapterStart;
-    for(var c=r.chapterStart;c<=r.chapterEnd;c++){var V=B[c-1]||[],a=(c===r.chapterStart&&r.verseStart)?r.verseStart:1,z=(c===r.chapterEnd&&r.verseEnd)?r.verseEnd:V.length;
-      if(multi)h+='<h4>'+esc(bookName(r.book,1,1)+' '+c)+'</h4>';h+='<p>';
-      for(var v=a;v<=z&&v<=V.length;v++)h+=V[v-1]?'<span class="v" data-b="'+esc(r.book)+'" data-c="'+c+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om"><sup>'+v+'</sup>Some manuscripts include this verse. </span>';
-      h+='</p>';}
-    return h;}
+  function passageHTML(r,B){var multi=r.chapterEnd>r.chapterStart,chs=[];
+    for(var c=r.chapterStart;c<=r.chapterEnd;c++){var V=B[c-1]||[],a=(c===r.chapterStart&&r.verseStart)?r.verseStart:1,z=(c===r.chapterEnd&&r.verseEnd)?r.verseEnd:V.length,vs=[];
+      for(var v=a;v<=z&&v<=V.length;v++)vs.push(V[v-1]?'<span class="v" data-b="'+esc(r.book)+'" data-c="'+c+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om"><sup>'+v+'</sup>Some manuscripts include this verse. </span>');
+      chs.push({label:multi?'<h4>'+esc(bookName(r.book,1,1)+' '+c)+'</h4>':'',verses:vs});}
+    if(!B.remote)return chs.map(function(x){return x.label+'<p>'+x.verses.join('')+'</p>';}).join('');
+    return SCR.wrap(SCR.paginate(B.remote,r.slug,chs))+'<p class="scr-tag">'+TRS[B.remote].abbr+'</p>';}
   function inPass(r,b,c,v){if(r.book!==b)return false;var s=r.chapterStart*1000+(r.verseStart||1),e=r.chapterEnd*1000+(r.verseEnd||999),x=c*1000+v;return x>=s&&x<=e;}
   /* hand-picked verse for this day and testament; every verse of the reference must sit inside that day's readings */
   var ALIAS={'Psalm':'Psalms','Song of Songs':"Solomon's Song"};
@@ -6131,9 +6170,9 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     if(!w){w=document.createElement('div');w.className='bbv-more rpv-more';w.innerHTML='<button type="button" data-rpvm="less">&minus; Remove a verse</button><button type="button" data-rpvm="more">+ Add the next verse</button>';var st=mo.querySelector('.rpv-stage');st.parentNode.insertBefore(w,st.nextSibling);}
     var L=w.querySelector('[data-rpvm="less"]'),M=w.querySelector('[data-rpvm="more"]'),z=moV.v2||moV.v,vis=function(el,on){el.hidden=!on;el.style.display=on?'':'none';};
     vis(L,z>moV.v);vis(M,false);var slug=SLUG[moV.book];if(!slug)return;
-    book(slug).then(function(B){var ch=B[moV.c-1]||[];vis(M,z<ch.length&&!!ch[z]&&z-moV.v<3&&String(moV.t||'').length<420);});}
+    book(slug,[moV.c]).then(function(B){var ch=B[moV.c-1]||[];vis(M,z<ch.length&&!!ch[z]&&z-moV.v<3&&String(moV.t||'').length<420);});}
   function rpStep(d){var z=(moV.v2||moV.v)+d,slug=SLUG[moV.book];if(z<moV.v||!slug)return;
-    book(slug).then(function(B){var ch=B[moV.c-1]||[],t=[];for(var x=moV.v;x<=z;x++){if(ch[x-1])t.push(ch[x-1]);}
+    book(slug,[moV.c]).then(function(B){var ch=B[moV.c-1]||[],t=[];for(var x=moV.v;x<=z;x++){if(ch[x-1])t.push(ch[x-1]);}
       moV={book:moV.book,c:moV.c,v:moV.v,v2:z>moV.v?z:0,t:t.join(' ')};mo.querySelector('#rpv-t').textContent=vref(moV);draw(moC,moV,moG,moSt);rpMore();});}
   function openV(kv,g,st,trigger){if(!mo)return;moV=kv;moG=g==='ot'?'ot':'nt';moSt=+st||0;moLast=trigger||document.activeElement;
     mo.querySelector('#rpv-t').textContent=vref(kv);setSz();rpMore();mo.querySelector('[data-rpv="share"]').hidden=!canFile;setSw();draw(moC,kv,moG,moSt);
@@ -6168,7 +6207,35 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var body=document.getElementById('bb-body'),titleEl=document.getElementById('bb-title'),msg=document.getElementById('bb-msg'),form=document.getElementById('bb-go'),q=document.getElementById('bb-q');
   /* translations: add an API translation later (ESV, NIV) as an entry with its own loader; keep the order KJV, ESV, NIV, BSB */
   /* cite:true puts the initials after the reference on verse images; only translations whose license requires it (ESV, NIV) get it */
-  var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
+  var SCR=window.RBCSCR||(window.RBCSCR=(function(){
+    /* ESV and NIV come one chapter at a time from the church's own server (/wp-json/rbc/v1/scripture), which holds the keys.
+       Nothing is saved in the browser; chapters live only in memory while the page is open. */
+    var VC={'genesis':1533,'exodus':1213,'leviticus':859,'numbers':1288,'deuteronomy':959,'joshua':658,'judges':618,'ruth':85,'1-samuel':810,'2-samuel':695,'1-kings':816,'2-kings':719,'1-chronicles':942,'2-chronicles':822,'ezra':280,'nehemiah':406,'esther':167,'job':1070,'psalms':2461,'proverbs':915,'ecclesiastes':222,'song-of-songs':117,'isaiah':1292,'jeremiah':1364,'lamentations':154,'ezekiel':1273,'daniel':357,'hosea':197,'joel':73,'amos':146,'obadiah':21,'jonah':48,'micah':105,'nahum':47,'habakkuk':56,'zephaniah':53,'haggai':38,'zechariah':211,'malachi':55,'matthew':1071,'mark':678,'luke':1151,'john':879,'acts':1007,'romans':433,'1-corinthians':437,'2-corinthians':257,'galatians':149,'ephesians':155,'philippians':104,'colossians':95,'1-thessalonians':89,'2-thessalonians':47,'1-timothy':113,'2-timothy':83,'titus':46,'philemon':25,'hebrews':303,'james':108,'1-peter':105,'2-peter':61,'1-john':105,'2-john':13,'3-john':14,'jude':25,'revelation':404},MEM={},fl=false,PG={},pid=0;
+    var NOTE={esv:'Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="https://www.esv.org/" target="_blank" rel="noopener">esv.org</a>',
+      niv:'Scripture quotations are from The Holy Bible, New International Version&reg; NIV&reg; Copyright &copy; 1973, 1978, 1984, 2011 by Biblica, Inc.&reg; Used by permission of Biblica, Inc.&reg; All rights reserved worldwide.'};
+    function remote(t){return t==='esv'||t==='niv';}
+    function chap(t,slug,c){var k=t+'/'+slug+'/'+c;if(!MEM[k])MEM[k]=fetch('/wp-json/rbc/v1/scripture?tr='+t+'&b='+encodeURIComponent(slug)+'&c='+c,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j||!j.v||!j.v.length)throw 0;return j;});
+      MEM[k].catch(function(){delete MEM[k];});return MEM[k];}
+    function book(t,slug,chs){return Promise.all(chs.map(function(c){return chap(t,slug,c);})).then(function(a){var B=[];B.remote=t;B.fums=[];chs.forEach(function(c,i){B[c-1]=a[i].v;if(a[i].fums)B.fums.push(a[i].fums);});return B;});}
+    /* API.Bible asks every site that shows its text to report each view (FUMS). */
+    function seen(B){if(!B||B.remote!=='niv'||!B.fums||!B.fums.length)return;if(!fl){fl=true;window.fumsData=window.fumsData||[];window.fums=window.fums||function(){window.fumsData.push(arguments);};var s=document.createElement('script');s.src='https://pkg.api.bible/fumsV3.min.js';s.async=true;document.head.appendChild(s);}
+      try{window.fums('trackView',B.fums);}catch(e){}}
+    /* ESV: no more than 500 verses and no more than half of a book on screen at once. NIV: no more than 500 verses. */
+    function limit(t,slug){if(t==='esv')return Math.max(1,Math.min(500,Math.floor((VC[slug]||1000)/2)));if(t==='niv')return 500;return 1e9;}
+    function paginate(t,slug,chs){var L=limit(t,slug),pages=[],cur=[],n=0;
+      function flush(){if(cur.length){pages.push(cur);cur=[];n=0;}}
+      chs.forEach(function(ch){var k=ch.verses.length;if(n+k<=L){cur.push(ch);n+=k;return;}flush();if(k<=L){cur.push(ch);n=k;return;}
+        var parts=Math.ceil(k/L),size=Math.ceil(k/parts);for(var i=0;i<k;i+=size)pages.push([{label:ch.label,verses:ch.verses.slice(i,i+size)}]);});
+      flush();return pages.map(function(p){return p.map(function(ch){return (ch.label||'')+'<p>'+ch.verses.join('')+'</p>';}).join('');});}
+    function wrap(pages,start){if(pages.length<2)return pages[0]||'';var id='p'+(++pid);PG[id]=pages;start=start||0;
+      return '<div class="scr-pg" data-pg="'+id+'" data-i="'+start+'">'+pages[start]+'</div>'+nav(id,start);}
+    function nav(id,i){var n=PG[id].length;return '<div class="scr-nav" data-pgn="'+id+'">'+(i>0?'<button type="button" class="btn btn-outd" data-scrp="-1"><span>&lsaquo; Back</span></button>':'')+'<span class="scr-of">Part '+(i+1)+' of '+n+'</span>'+(i<n-1?'<button type="button" class="btn btn-red" data-scrp="1"><span>Continue Reading &rsaquo;</span></button>':'')+'</div>';}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-scrp]');if(!b)return;var nv=b.closest('[data-pgn]'),id=nv.getAttribute('data-pgn'),box=nv.previousElementSibling;
+      if(!box||!PG[id])return;var i=Math.max(0,Math.min(PG[id].length-1,+box.getAttribute('data-i')+(+b.getAttribute('data-scrp'))));box.setAttribute('data-i',i);box.innerHTML=PG[id][i];nv.outerHTML=nav(id,i);
+      var top=box.getBoundingClientRect().top+window.scrollY-120;window.scrollTo({top:top,behavior:'smooth'});});
+    function notice(t){return remote(t)?'<p class="scr-cr">'+NOTE[t]+'</p>':'';}
+    return {remote:remote,book:book,seen:seen,paginate:paginate,wrap:wrap,notice:notice,limit:limit};})());
+  var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},esv:{abbr:'ESV',name:'English Standard Version',cite:1},niv:{abbr:'NIV',name:'New International Version',cite:1},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   var NAMES='Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'.split('|');
   var CH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
@@ -6195,7 +6262,9 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     return {b:b,c:c,v:v,v2:v2};}
   /* ---- text ---- */
   var CACHE={};
-  function book(slug){var k=TR+'/'+slug;if(!CACHE[k])CACHE[k]=fetch(TRS[TR].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});CACHE[k].catch(function(){delete CACHE[k];});return CACHE[k];}
+  function book(slug,chs){if(SCR.remote(TR)){var t=TR;return SCR.book(t,slug,chs&&chs.length?chs:[1]).catch(function(){fbTo(t);return book(slug);});}var k=TR+'/'+slug;if(!CACHE[k])CACHE[k]=fetch(TRS[TR].path+slug+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});CACHE[k].catch(function(){delete CACHE[k];});return CACHE[k];}
+  var fbDone=false;function fbTo(t){if(TR!==t)return;var nm=TRS[t].name;TR='kjv';document.querySelectorAll('#bible .rp-trchip .ab').forEach(function(x){x.textContent='KJV';});if(fbDone)return;fbDone=true;
+    setTimeout(function(){show(lastSub);setTimeout(function(){body.insertAdjacentHTML('afterbegin','<p class="scr-fb">The '+esc(nm)+' isn\'t loading right now, so this page is showing the King James Version. Please try again later.</p>');},30);},0);}
   function lastGet(){try{return localStorage.getItem('rbc_bible_last')||'';}catch(e){return '';}}
   function lastSet(s){try{localStorage.setItem('rbc_bible_last',s);}catch(e){}}
   function link(sub){return '#bible'+(sub?'/'+sub:'');}
@@ -6229,9 +6298,12 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     body.innerHTML='<div class="bb-bar"><div class="bb-crumb"><a href="'+link('books')+'" data-sub="books">Books</a> &nbsp;/&nbsp; '+(b.ch>1?'<a href="'+link(b.slug)+'" data-sub="'+b.slug+'">'+esc(b.name)+'</a> &nbsp;/&nbsp; Chapter '+c:esc(b.name))+'</div>'+chip()+'</div>'+
       '<p class="bb-hint">Tap any verse to make an image you can save or share.</p><div class="bb-chap"><h2>'+esc(chName(b,c))+'</h2><div class="rp-text'+(POEM[b.slug]?' poem':'')+'" id="bb-text"><p class="rp-load">Loading...</p></div></div>'+
       '<div class="bb-pager">'+pg(prev,'prev','Previous chapter')+pg(next,'next','Next chapter')+'</div>';
-    book(b.slug).then(function(B){if(cur!==r||TR!==my)return;var V=B[c-1]||[],h='<p>';
-      for(var v=1;v<=V.length;v++)h+=V[v-1]?'<span class="v" id="bb-v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om" id="bb-v'+v+'"><sup>'+v+'</sup>Some manuscripts include this verse. </span>';
-      document.getElementById('bb-text').innerHTML=h+'</p>';
+    book(b.slug,[c]).then(function(B){if(cur!==r||TR!==my)return;var V=B[c-1]||[],vs=[];
+      for(var v=1;v<=V.length;v++)vs.push(V[v-1]?'<span class="v" id="bb-v'+v+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(V[v-1])+' </span>':'<span class="v om" id="bb-v'+v+'"><sup>'+v+'</sup>Some manuscripts include this verse. </span>');
+      var tx=document.getElementById('bb-text');
+      if(B.remote){var P=SCR.paginate(B.remote,b.slug,[{label:'',verses:vs}]),st=0;if(r.v)P.forEach(function(x,i){if(x.indexOf('id="bb-v'+r.v+'"')>-1)st=i;});
+        tx.innerHTML=SCR.wrap(P,st)+'<p class="scr-tag">'+TRS[B.remote].abbr+'</p>';SCR.seen(B);var bc=document.querySelector('#bible .bb-chap');if(bc&&!bc.querySelector('.scr-cr'))bc.insertAdjacentHTML('beforeend',SCR.notice(B.remote));}
+      else tx.innerHTML='<p>'+vs.join('')+'</p>';
       if(r.v){var z=Math.min(r.v2||r.v,V.length);for(var x=r.v;x<=z;x++){var e=document.getElementById('bb-v'+x);if(e)e.classList.add('hl');}
         var f=document.getElementById('bb-v'+r.v),to=function(sm){if(!f.isConnected)return;var y=f.getBoundingClientRect().top+window.scrollY-140;if(Math.abs(window.scrollY-y)>40)window.scrollTo({top:y,behavior:sm?'smooth':'auto'});};if(f){setTimeout(function(){to(1);},80);setTimeout(function(){to(0);},900);}
         if(r.v>V.length)say(chName(b,c)+' has '+V.length+' verses.');}
@@ -6389,7 +6461,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   var isTouch=false;try{isTouch=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}catch(e){}
   var canFile=false;try{canFile=!!(navigator.canShare&&window.File&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'v.png',{type:'image/png'})]}));}catch(e){}
   if(isTouch){var _d=mo.querySelector('[data-bbv="dl"]');if(_d)_d.textContent='Save Image';}
-  function selText(){return book(O.b.slug).then(function(B){var ch=B[O.c-1]||[],t=[];for(var x=O.v;x<=O.v2;x++){if(ch[x-1])t.push(ch[x-1]);}O.max=ch.length;O.text=t.join(' ');return O;});}
+  function selText(){return book(O.b.slug,[O.c]).then(function(B){var ch=B[O.c-1]||[],t=[];for(var x=O.v;x<=O.v2;x++){if(ch[x-1])t.push(ch[x-1]);}O.max=ch.length;O.text=t.join(' ');return O;});}
   function render(){moC.width=1080;moC.height=SZ==='story'?1920:1350;moC.parentNode.classList.toggle('story',SZ==='story');O.st=ST;
     mo.querySelectorAll('[data-bsz]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-bsz')===SZ);});
     var words=O.text.split(' ').length,ok=function(i){return !STY[i].max||words<=STY[i].max;};if(!ok(ST)){for(var q=0;q<STY.length;q++)if(ok(q)){ST=q;break;}}O.st=ST;
