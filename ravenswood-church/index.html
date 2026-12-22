@@ -5753,6 +5753,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     function notice(t){return remote(t)?'<p class="scr-cr">'+NOTE[t]+'</p>':'';}
     return {remote:remote,book:book,seen:seen,paginate:paginate,wrap:wrap,notice:notice,limit:limit};})());
   var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},esv:{abbr:'ESV',name:'English Standard Version',cite:1},niv:{abbr:'NIV',name:'New International Version',cite:1},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
+  /* ESV and NIV show only to signed-in staff until they're approved for everyone */ if(!(document.body&&document.body.classList.contains('logged-in'))){delete TRS.esv;delete TRS.niv;}
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   function trNow(){return TR;}
   function trSync(){document.querySelectorAll('.rp-trchip .ab').forEach(function(x){x.textContent=TRS[TR].abbr;});document.querySelectorAll('.rp-trchip').forEach(function(x){x.setAttribute('aria-label','Bible translation: '+TRS[TR].name+'. Change translation');});}
@@ -6236,6 +6237,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     function notice(t){return remote(t)?'<p class="scr-cr">'+NOTE[t]+'</p>':'';}
     return {remote:remote,book:book,seen:seen,paginate:paginate,wrap:wrap,notice:notice,limit:limit};})());
   var TRS={kjv:{abbr:'KJV',name:'King James Version',path:'data/bible/'},esv:{abbr:'ESV',name:'English Standard Version',cite:1},niv:{abbr:'NIV',name:'New International Version',cite:1},bsb:{abbr:'BSB',name:'Berean Standard Bible',path:'data/bible-bsb/'}},TR='kjv';
+  /* ESV and NIV show only to signed-in staff until they're approved for everyone */ if(!(document.body&&document.body.classList.contains('logged-in'))){delete TRS.esv;delete TRS.niv;}
   try{var _t=localStorage.getItem('rbc_bible_tr');if(TRS[_t])TR=_t;}catch(e){}
   var NAMES='Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'.split('|');
   var CH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
