@@ -225,6 +225,39 @@ p+p{margin-top:16px;}
 #pray21 .p21-fasts h3{font-size:26px;}
 #pray21 .p21-fasts p{margin-top:8px;font-size:16px;line-height:1.5;}
 #pray21 .p21-wise{margin-top:22px;font-size:15.5px;line-height:1.55;opacity:.8;max-width:860px;}
+#pray21 .p21-mk{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start;}
+#pray21 .p21-st{background:#fff;padding:24px 26px 26px;margin-bottom:16px;}
+#pray21 .p21-sn{font-family:'RBCHead',sans-serif;font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+#pray21 .p21-sn b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--crimson);color:#fff;font-size:21px;}
+#pray21 .p21-sn span{font-weight:500;opacity:.55;font-size:15px;letter-spacing:.04em;}
+#pray21 .p21-mk .p21-fasts{grid-template-columns:1fr 1fr;gap:12px;}
+#pray21 .p21-f{background:var(--platinum);border:2px solid transparent;border-top:5px solid var(--crimson);padding:16px 18px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s ease,background .2s ease;}
+#pray21 .p21-f h3{font-size:23px;}
+#pray21 .p21-f p{margin-top:6px;font-size:15px;line-height:1.45;}
+#pray21 .p21-f:hover{border-color:var(--gunmetal);border-top-color:var(--crimson);}
+#pray21 .p21-f.on{background:var(--gunmetal);color:#fff;border-color:var(--gunmetal);border-top-color:var(--robin);}
+#pray21 .p21-fo{grid-column:1/-1;}
+#pray21 .p21-other{display:block;margin-top:14px;font-weight:600;}
+#pray21 .p21-other[hidden]{display:none;}
+#pray21 .p21-st input[type=text]{display:block;width:100%;margin-top:8px;padding:13px 14px;border:2px solid #d6d7da;font:inherit;font-size:17px;}
+#pray21 .p21-st input[type=text]:focus{outline:none;border-color:var(--robin);}
+#pray21 .p21-names{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+#pray21 .p21-names input[type=text]{margin-top:0;}
+#pray21 .p21-help{font-size:15.5px;line-height:1.5;margin:0 0 12px;opacity:.8;}
+#pray21 .p21-opts{display:flex;flex-wrap:wrap;gap:10px;}
+#pray21 .p21-opts button{font-family:'RBCHead',sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border:2px solid var(--gunmetal);background:#fff;cursor:pointer;color:var(--gunmetal);}
+#pray21 .p21-opts button.on{background:var(--gunmetal);color:#fff;}
+#pray21 .p21-looks{display:flex;gap:12px;}
+#pray21 .p21-looks button{width:52px;height:52px;border:3px solid #fff;box-shadow:0 0 0 2px #d6d7da;cursor:pointer;}
+#pray21 .p21-looks button.on{box-shadow:0 0 0 3px var(--gunmetal);}
+#pray21 .p21-prev{position:sticky;top:110px;text-align:center;}
+#pray21 .p21-phone{background:#111;border-radius:38px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:300px;margin:0 auto;}
+#pray21 .p21-phone canvas{display:block;width:100%;height:auto;border-radius:30px;}
+#pray21 .p21-save{margin-top:20px;}
+#pray21 .p21-how{font-size:13.5px;line-height:1.5;opacity:.75;margin-top:14px;text-align:left;}
+#pray21 .p21-mk .p21-wise{margin-top:16px;font-size:14.5px;}
+@media(max-width:900px){#pray21 .p21-mk{grid-template-columns:1fr;}#pray21 .p21-prev{position:static;}}
+@media(max-width:560px){#pray21 .p21-mk .p21-fasts{grid-template-columns:1fr;}#pray21 .p21-names{grid-template-columns:1fr;}#pray21 .p21-st{padding:20px 18px;}}
 #pray21 .p21-steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;max-width:900px;}
 #pray21 .p21-steps li{counter-increment:s;position:relative;padding-left:52px;font-size:18px;line-height:1.5;}
 #pray21 .p21-steps li:before{content:counter(s);position:absolute;left:0;top:-6px;font-family:'RBCHead',sans-serif;font-weight:800;font-size:40px;color:var(--crimson);line-height:1;}
@@ -5223,18 +5256,41 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     </div>
   </section>
 
-  <section class="softbg">
+  <section class="softbg" id="p21-make">
     <div class="wrap">
       <div class="eyebrow">Pick Your Fast</div>
-      <h2>Give Yourself More Fully to God</h2>
-      <p class="lead mt">The goal of fasting is not simply to go without something, but to give ourselves more fully to God.</p>
-      <div class="p21-fasts mt">
-        <div><h3>Daniel Fast</h3><p>Vegetables, fruit, whole grains, beans, and water. No meat or sweets.</p></div>
-        <div><h3>Meal Fast</h3><p>Skip one meal a day and pray during that time.</p></div>
-        <div><h3>Day Fast</h3><p>Water only, sunrise to sunset, one or more days a week.</p></div>
-        <div><h3>Media Fast</h3><p>An alternative to fasting from food. Give up social media, TV, or games, and pray instead.</p></div>
+      <h2>Make Your Phone Reminder</h2>
+      <p class="lead mt">The goal of fasting is not simply to go without something, but to give ourselves more fully to God. Choose your fast and we'll make a lock screen for your phone, so every time you pick it up you're reminded to pray.</p>
+      <div class="p21-mk mt">
+        <div class="p21-steps2">
+          <div class="p21-st"><div class="p21-sn"><b>1</b> Choose your fast</div>
+            <div class="p21-fasts" role="radiogroup" aria-label="Choose your fast">
+              <button type="button" class="p21-f" data-f="daniel" role="radio"><h3>Daniel Fast</h3><p>Vegetables, fruit, whole grains, beans, and water. No meat or sweets.</p></button>
+              <button type="button" class="p21-f" data-f="meal" role="radio"><h3>Meal Fast</h3><p>Skip one meal a day and pray during that time.</p></button>
+              <button type="button" class="p21-f" data-f="day" role="radio"><h3>Day Fast</h3><p>Water only, sunrise to sunset, one or more days a week.</p></button>
+              <button type="button" class="p21-f" data-f="media" role="radio"><h3>Media Fast</h3><p>An alternative to fasting from food. Give up social media, TV, or games, and pray instead.</p></button>
+              <button type="button" class="p21-f p21-fo" data-f="other" role="radio"><h3>Something Else</h3><p>Tell us what you're giving up.</p></button>
+            </div>
+            <label class="p21-other" hidden>What are you giving up? <input type="text" maxlength="24" placeholder="Coffee, sweets, streaming..." data-mk="other"></label>
+            <p class="p21-wise"><b>Please be wise.</b> If you're pregnant or nursing, diabetic, on medication you take with food, have struggled with an eating disorder, or have a health condition, talk to your doctor before fasting from food. Kids and teens, try a media fast.</p>
+          </div>
+          <div class="p21-st"><div class="p21-sn"><b>2</b> Add who you're praying for <span>(optional)</span></div>
+            <p class="p21-help">On Day 4 we pray for three people who need Christ. Add their first names to keep them in front of you all 21 days.</p>
+            <div class="p21-names"><input type="text" maxlength="16" placeholder="Name" data-mk="n1" aria-label="First name 1"><input type="text" maxlength="16" placeholder="Name" data-mk="n2" aria-label="First name 2"><input type="text" maxlength="16" placeholder="Name" data-mk="n3" aria-label="First name 3"></div>
+          </div>
+          <div class="p21-st"><div class="p21-sn"><b>3</b> Pick a verse</div>
+            <div class="p21-opts" data-mkg="v"><button type="button" data-v="0">Matthew 17:21</button><button type="button" data-v="1">Colossians 4:2</button><button type="button" data-v="2">Matthew 6:33</button></div>
+          </div>
+          <div class="p21-st"><div class="p21-sn"><b>4</b> Pick a look</div>
+            <div class="p21-looks" data-mkg="s"><button type="button" data-s="0" aria-label="Crimson" style="background:#D32047"></button><button type="button" data-s="1" aria-label="Charcoal" style="background:#2B2E33"></button><button type="button" data-s="2" aria-label="Teal" style="background:#23C5C9"></button><button type="button" data-s="3" aria-label="Light" style="background:#F1F1F1"></button></div>
+          </div>
+        </div>
+        <div class="p21-prev">
+          <div class="p21-phone"><canvas width="1170" height="2532" aria-label="Your lock screen preview"></canvas></div>
+          <button type="button" class="btn btn-red p21-save"><span>Save to Photos</span></button>
+          <p class="p21-how"><b>iPhone:</b> save it, then go to Settings, Wallpaper, Add New Wallpaper, and choose it from Photos.<br><b>Android:</b> save it, then press and hold your home screen and choose Wallpaper.</p>
+        </div>
       </div>
-      <p class="p21-wise"><b>Please be wise.</b> If you're pregnant or nursing, diabetic, on medication you take with food, have struggled with an eating disorder, or have a health condition, talk to your doctor before fasting from food. Kids and teens, try a media fast.</p>
     </div>
   </section>
 
@@ -6742,6 +6798,49 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
     var c=e.target.closest('[data-p21d]');if(c){card(+c.getAttribute('data-p21d'));document.getElementById('p21-today').scrollIntoView({behavior:'smooth'});}});
   grid();var t=idxToday();card(t<0?0:(t>20?20:t));
   var m=location.hash.match(/day-(\d+)/);if(m&&+m[1]>=1&&+m[1]<=21)card(+m[1]-1);
+})();
+
+/* 21 Days: make a phone lock screen reminder of your fast (1170 x 2532, saved on the phone, nothing sent anywhere) */
+(function(){var root=document.getElementById('p21-make');if(!root)return;
+  var cv=root.querySelector('canvas'),ctx=cv.getContext('2d'),W=1170,H=2532;
+  var FAST={daniel:['Daniel Fast','Every craving is a reminder to pray.'],meal:['Meal Fast',"I'm trading a meal for time with God."],day:['Day Fast',"Sunrise to sunset, I'm seeking God."],media:['Media Fast','Put the phone down. Pray instead.'],other:['','']};
+  var VS=[['Howbeit this kind goeth not out but by prayer and fasting.','Matthew 17:21'],['Continue in prayer, and watch in the same with thanksgiving.','Colossians 4:2'],['But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.','Matthew 6:33']];
+  var LOOK=[{bg:'#D32047',fg:'#FFFFFF',ac:'#FFFFFF',tk:'rgba(255,255,255,.35)'},{bg:'#2B2E33',fg:'#FFFFFF',ac:'#23C5C9',tk:'#23C5C9'},{bg:'#23C5C9',fg:'#2B2E33',ac:'#2B2E33',tk:'rgba(43,46,51,.35)'},{bg:'#F1F1F1',fg:'#2B2E33',ac:'#D32047',tk:'#23C5C9'}];
+  var S={f:'meal',o:'',n:['','',''],v:0,s:0};try{var sv=JSON.parse(localStorage.getItem('rbc_p21')||'null');if(sv)S=Object.assign(S,sv);}catch(e){}
+  function keep(){try{localStorage.setItem('rbc_p21',JSON.stringify(S));}catch(e){}}
+  var crownP=null;function crown(){if(!crownP)crownP=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='img/crown_white.png';});return crownP;}
+  var fontP=null;function fonts(){if(!fontP){try{fontP=Promise.all(['800 200px RBCHead','700 60px RBCHead','600 40px RBCHead','italic 400 50px RBCBody','500 50px RBCBody'].map(function(f){return document.fonts.load(f);})).catch(function(){});}catch(e){fontP=Promise.resolve();}}return fontP;}
+  function spaced(t,x,y,sp){var w=0,i;for(i=0;i<t.length;i++)w+=ctx.measureText(t[i]).width+(i<t.length-1?sp:0);var cx=x-w/2;ctx.textAlign='left';for(i=0;i<t.length;i++){ctx.fillText(t[i],cx,y);cx+=ctx.measureText(t[i]).width+sp;}ctx.textAlign='center';}
+  function wrap(t,max){var w=t.split(' '),L=[],l='';w.forEach(function(x){var tt=l?l+' '+x:x;if(ctx.measureText(tt).width>max&&l){L.push(l);l=x;}else l=tt;});if(l)L.push(l);return L;}
+  function tinted(img,c){var o=document.createElement('canvas');o.width=img.width;o.height=img.height;var g=o.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,o.width,o.height);return o;}
+  function draw(){return Promise.all([fonts(),crown()]).then(function(a){var L=LOOK[S.s]||LOOK[0],F=FAST[S.f]||FAST.meal,name=F[0],line=F[1];
+    if(S.f==='other'){var g=(S.o||'').trim();name=g?g:'My Fast';line=g?"I'm giving up "+g.toLowerCase()+' to seek God.':'Every time I miss it, I will pray.';}
+    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=L.bg;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';ctx.textAlign='center';
+    /* the clock sits in the top third, so everything starts below it */
+    var y=1010;for(var i=0;i<16;i++){ctx.fillStyle=L.tk;ctx.fillRect(W/2-16*22/2+i*22,y-60,10,44);}
+    if(a[1]){var cw=120,ch=cw*a[1].height/a[1].width;ctx.drawImage(tinted(a[1],L.ac),W/2-cw/2,y+10,cw,ch);y+=ch+90;}else y+=90;
+    ctx.fillStyle=L.fg;ctx.font='600 46px RBCHead';spaced('21 DAYS OF PRAYER & FASTING',W/2,y,10);y+=150;
+    var sz=250;ctx.font='800 '+sz+'px RBCHead';var nm=name.toUpperCase();while(ctx.measureText(nm).width>W-160&&sz>90){sz-=6;ctx.font='800 '+sz+'px RBCHead';}
+    ctx.fillStyle=L.ac;ctx.fillText(nm,W/2,y+155);y+=155+100;
+    ctx.fillStyle=L.fg;ctx.font='500 64px RBCBody';wrap(line,W-120).forEach(function(l){ctx.fillText(l,W/2,y);y+=84;});y+=50;
+    var nn=S.n.map(function(x){return (x||'').trim();}).filter(Boolean);
+    if(nn.length){ctx.font='600 40px RBCHead';ctx.globalAlpha=.75;spaced('PRAYING FOR',W/2,y,9);ctx.globalAlpha=1;y+=90;ctx.font='700 76px RBCHead';ctx.fillText(nn.join('  \u00B7  ').toUpperCase(),W/2,y);y+=130;}
+    var V=VS[S.v]||VS[0];ctx.font='italic 400 56px RBCBody';var vl=wrap('\u201C'+V[0]+'\u201D',W-200);vl.forEach(function(l){ctx.fillText(l,W/2,y);y+=76;});
+    ctx.font='700 44px RBCHead';ctx.fillStyle=L.ac;spaced(V[1].toUpperCase(),W/2,y+24,7);y+=24;
+    ctx.fillStyle=L.fg;ctx.globalAlpha=.7;ctx.font='600 36px RBCHead';spaced('JAN 4 TO 24  \u00B7  RAVENSWOOD.CHURCH',W/2,Math.min(2400,Math.max(2290,y+130)),7);ctx.globalAlpha=1;});}
+  function ui(){root.querySelectorAll('.p21-f').forEach(function(b){var on=b.getAttribute('data-f')===S.f;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+    root.querySelector('.p21-other').hidden=S.f!=='other';root.querySelector('[data-mk="other"]').value=S.o;
+    ['n1','n2','n3'].forEach(function(k,i){root.querySelector('[data-mk="'+k+'"]').value=S.n[i]||'';});
+    root.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===S.v);});
+    root.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===S.s);});}
+  root.addEventListener('click',function(e){var b=e.target.closest('[data-f],[data-v],[data-s]');if(!b)return;
+    if(b.hasAttribute('data-f')){S.f=b.getAttribute('data-f');if(S.f==='other')setTimeout(function(){root.querySelector('[data-mk="other"]').focus();},30);}
+    else if(b.hasAttribute('data-v'))S.v=+b.getAttribute('data-v');else S.s=+b.getAttribute('data-s');keep();ui();draw();});
+  root.addEventListener('input',function(e){var k=e.target.getAttribute('data-mk');if(!k)return;if(k==='other')S.o=e.target.value;else S.n[+k.slice(1)-1]=e.target.value;keep();draw();});
+  root.querySelector('.p21-save').addEventListener('click',function(){draw().then(function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'ravenswood-21-days-lock-screen.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'21 Days of Prayer & Fasting'}).catch(function(){});
+    else{var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}},'image/png');});});
+  ui();draw();
 })();
 </script>
 </body>
