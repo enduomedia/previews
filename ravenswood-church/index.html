@@ -6008,42 +6008,46 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
     {n:'Rainbow Corner',sw:'radial-gradient(circle at 100% 100%,'+GL.s+' 0 22%,'+GL.p+' 22% 30%,'+GL.r+' 30% 38%,'+GL.o+' 38% 46%,'+GL.y+' 46% 54%,'+GL.c+' 54% 100%)'},{n:'Logo',sw:GL.c},
     {n:'Mustard',sw:GL.y},{n:'Sage',sw:GL.s},{n:'Retro Lettering',sw:'linear-gradient(135deg,'+GL.c+' 0 55%,'+GL.o+' 55% 64%,'+GL.r+' 64% 73%,'+GL.m+' 73% 100%)'},{n:'Terracotta',sw:GL.r},
     {n:'Rainbow Road Sign',sw:'linear-gradient(90deg,'+GL.c+' 0 22%,'+GL.y+' 22% 33%,'+GL.o+' 33% 44%,'+GL.r+' 44% 56%,'+GL.p+' 56% 67%,'+GL.s+' 67% 78%,'+GL.c+' 78% 100%)'},{n:'Rainbow Road',sw:'linear-gradient('+GL.c+' 0 45%,transparent 45%),'+'linear-gradient(90deg,'+GL.c+' 0 22%,'+GL.y+' 22% 33%,'+GL.o+' 33% 44%,'+GL.r+' 44% 56%,'+GL.p+' 56% 67%,'+GL.s+' 67% 78%,'+GL.c+' 78% 100%)'},{n:'Rainbow Road on Maroon',sw:'linear-gradient('+GL.m+' 0 45%,transparent 45%),'+'linear-gradient(90deg,'+GL.m+' 0 22%,'+GL.y+' 22% 33%,'+GL.o+' 33% 44%,'+GL.r+' 44% 56%,'+GL.p+' 56% 67%,'+GL.s+' 67% 78%,'+GL.m+' 78% 100%)'},{n:'Sunburst',sw:'repeating-conic-gradient(from 0deg at 50% 110%,#E79C4D 0 5deg,#DD8A3A 5deg 10deg)'},{n:'Pink',sw:'radial-gradient(circle at 0 0,#682C2E 0 18%,#D15747 18% 26%,#E79C4D 26% 34%,#E2CB55 34% 42%,#98B7A5 42% 50%,#D69DA4 50%)'},{n:'Maroon Checker',sw:'repeating-conic-gradient(#7A3537 0 25%,#682C2E 0 50%) 0 0/14px 14px'},{n:'Terracotta Stripes',sw:'linear-gradient(-45deg,#D15747 0 55%,#E2CB55 55% 62%,#E79C4D 62% 69%,#D69DA4 69% 76%,#98B7A5 76% 83%,#682C2E 83% 90%,#D15747 90%)'},{n:'Maroon Lettering',sw:'#682C2E'},{n:'Mustard and Maroon',sw:'linear-gradient(#E2CB55 0 60%,#D15747 60% 66%,#682C2E 66%)'},{n:'Sage Arches',sw:'radial-gradient(circle at 50% 110%,#682C2E 0 30%,#D15747 30% 38%,#E79C4D 38% 46%,#E2CB55 46% 54%,#98B7A5 54%)'},{n:'Orange Waves',sw:'linear-gradient(#E79C4D 0 55%,#E2CB55 55% 66%,#D69DA4 66% 77%,#D15747 77% 88%,#682C2E 88%)'}];
+  /* Story size: the old square styles are drawn full height. GLS holds the offset of the square inside the taller canvas while one is drawn. */
+  var GLS=null;function glTop(){return GLS?-GLS.T:0;}function glBot(){return GLS?GLS.H-GLS.T:1080;}
+  function glFill(ctx,c){ctx.fillStyle=c;ctx.fillRect(0,glTop(),1080,glBot()-glTop());}
+  function glChecker(ctx,im){if(!im.checker)return glFill(ctx,GL.c);for(var y=0;y>glTop();y-=1080)ctx.drawImage(im.checker,0,y-1080,1080,1080);for(var y2=0;y2<glBot();y2+=1080)ctx.drawImage(im.checker,0,y2,1080,1080);}
   var GLDRAW=[
     /* 1 cream checker with the rainbow stripes down the left side */
-    function(ctx,v,cr,im){var W=1080,X=240;if(im.checker)ctx.drawImage(im.checker,0,0,W,W);else{ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);}if(im.stripes)ctx.drawImage(im.stripes,0,0,284,1000,0,0,170,W);else{GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*34,0,34,W);});}
+    function(ctx,v,cr,im){var W=1080,X=240;glChecker(ctx,im);if(im.stripes){for(var sy=glTop();sy<glBot();sy+=W)ctx.drawImage(im.stripes,0,0,284,1000,0,sy,170,W);}else{GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*34,glTop(),34,glBot()-glTop());});}
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,760,600,100,28,1.32),blk=F.h+110,y=150+Math.max(0,(700-blk)/2);
       if(F.lines.length>4){ctx.fillStyle='rgba(244,237,229,.86)';ctx.fillRect(X-40,y-40,840,F.h+170);ctx.fillStyle=GL.m;}
       para(ctx,F,X,y);glRef(ctx,v.ref,X,y+F.h+90,58,GL.r,'left',760);footer(ctx,cr,X,986,'left',GL.m,GL.m);},
     /* 2 maroon with a rainbow band above the footer */
-    function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.m;ctx.fillRect(0,0,W,W);glBands(ctx,0,880,W,60);
+    function(ctx,v,cr){var W=1080,P=100;glFill(ctx,GL.m);glBands(ctx,0,880,W,60);
       ctx.fillStyle=GL.c;var F=fit(ctx,v.text,glF,860,560,102,28,1.32),blk=F.h+110,y=120+Math.max(0,(660-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+92,58,GL.y,'center');footer(ctx,cr,W/2,1030,'center',GL.c,GL.c);},
     /* 3 checker with a cream panel */
-    function(ctx,v,cr,im){var W=1080;if(im.checker)ctx.drawImage(im.checker,0,0,W,W);else{ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);}
+    function(ctx,v,cr,im){var W=1080;glChecker(ctx,im);
       ctx.fillStyle='#F6EFE7';ctx.fillRect(90,90,W-180,W-180);ctx.strokeStyle=GL.m;ctx.lineWidth=6;ctx.strokeRect(90,90,W-180,W-180);glBands(ctx,W/2-60,150,120,30);
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,740,500,94,26,1.34),blk=F.h+100,y=230+Math.max(0,(560-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+86,54,GL.r,'center',740);footer(ctx,cr,W/2,935,'center',GL.m,GL.m);},
     /* 4 cream with rainbow rings in the bottom right corner */
-    function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);
-      [[430,GL.y],[380,GL.o],[330,GL.r],[280,GL.p],[230,GL.s],[180,GL.c]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.moveTo(W,W);ctx.arc(W,W,a[0],Math.PI,1.5*Math.PI);ctx.closePath();ctx.fill();});
+    function(ctx,v,cr){var W=1080,P=100;glFill(ctx,GL.c);
+      [[430,GL.y],[380,GL.o],[330,GL.r],[280,GL.p],[230,GL.s],[180,GL.c]].forEach(function(a){ctx.fillStyle=a[1];ctx.beginPath();ctx.moveTo(W,glBot());ctx.arc(W,glBot(),a[0],Math.PI,1.5*Math.PI);ctx.closePath();ctx.fill();});
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,840,520,102,28,1.3),blk=F.h+100,y=110+Math.max(0,(560-blk)/2);
       para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+88,58,GL.r,'left',560);footer(ctx,cr,P,986,'left',GL.m,GL.m);},
     /* 5 The Good Life logo on top */
-    function(ctx,v,cr,im){var W=1080;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);glBands(ctx,0,0,W,40);
+    function(ctx,v,cr,im){var W=1080;glFill(ctx,GL.c);glBands(ctx,0,glTop(),W,40);
       var lw=0;if(im.logo){lw=190;ctx.drawImage(im.logo,W/2-lw/2,90,lw,lw*im.logo.height/im.logo.width);}var top=im.logo?90+lw*im.logo.height/im.logo.width+40:140;
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,840,900-top-150,90,26,1.32),blk=F.h+96,y=top+Math.max(0,(900-top-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+82,52,GL.r,'center');footer(ctx,cr,W/2,1010,'center',GL.m,GL.m);},
     /* 7 mustard */
-    function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.y;ctx.fillRect(0,0,W,W);glBands(ctx,P,110,150,36);
+    function(ctx,v,cr){var W=1080,P=100;glFill(ctx,GL.y);glBands(ctx,P,110,150,36);
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,860,580,104,28,1.3),blk=F.h+100,y=200+Math.max(0,(640-blk)/2);
       para(ctx,F,P,y);glRef(ctx,v.ref,P,y+F.h+90,60,GL.r,'left');footer(ctx,cr,P,986,'left',GL.m,GL.m);},
     /* 8 sage with a cream rainbow-edged frame */
-    function(ctx,v,cr){var W=1080;ctx.fillStyle=GL.s;ctx.fillRect(0,0,W,W);
-      GLB.forEach(function(c,i){ctx.strokeStyle=c;ctx.lineWidth=8;var o=60+i*8;ctx.strokeRect(o,o,W-2*o,W-2*o);});
+    function(ctx,v,cr){var W=1080;glFill(ctx,GL.s);
+      GLB.forEach(function(c,i){ctx.strokeStyle=c;ctx.lineWidth=8;var o=60+i*8;ctx.strokeRect(o,glTop()+o,W-2*o,glBot()-glTop()-2*o);});
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,760,520,100,26,1.32),blk=F.h+100,y=190+Math.max(0,(600-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+88,56,GL.m,'center',760);footer(ctx,cr,W/2,930,'center',GL.m,GL.m);},
     /* 9 the reference in the series lettering, cream letters with a maroon edge and a rainbow shadow */
-    function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);
+    function(ctx,v,cr){var W=1080,P=100;glFill(ctx,GL.c);
       var rr=v.ref.replace(/ /g,'  '),s=120,aw=function(){if(!GLTR)return 0;ctx.font=Math.round(s*.42)+'px '+GLSUB;return ctx.measureText(GLTR).width+Math.round(s*.22);};ctx.font=s+'px '+GLHEAD;while(ctx.measureText(rr).width+aw()>820&&s>56){s-=4;ctx.font=s+'px '+GLHEAD;}
       var A=aw();ctx.font=s+'px '+GLHEAD;var lw=ctx.measureText(rr).width,cx=W/2-A/2;
       ctx.font=s+'px '+GLSUB;var F=fit(ctx,v.text,glF,860,840-s-150,92,26,1.32),ry=80+Math.max(0,(840-(s*1.1+70+F.h))/2)+s;ctx.font=s+'px '+GLHEAD;ctx.textAlign='center';ctx.lineJoin='round';
@@ -6053,21 +6057,21 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
       ctx.fillStyle=GL.m;ctx.font=glF(F.size);var y=ry+70;
       para(ctx,F,W/2,y,'center');footer(ctx,cr,W/2,986,'center',GL.m,GL.m);},
     /* 10 terracotta with a rainbow band across the top */
-    function(ctx,v,cr){var W=1080,P=100;ctx.fillStyle=GL.r;ctx.fillRect(0,0,W,W);glBands(ctx,0,0,W,70);
+    function(ctx,v,cr){var W=1080,P=100;glFill(ctx,GL.r);glBands(ctx,0,glTop(),W,70);
       ctx.fillStyle=GL.c;var F=fit(ctx,v.text,glF,860,580,104,28,1.3),blk=F.h+100,y=170+Math.max(0,(680-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+90,58,GL.y,'center');footer(ctx,cr,W/2,1000,'center',GL.c,GL.c);},
     /* 11 the key art: the rainbow road with the verse on a cream sign */
-    function(ctx,v,cr,im){var W=1080;if(im.roadbg)ctx.drawImage(im.roadbg,0,0,W,W);else{ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);}
+    function(ctx,v,cr,im){var W=1080;if(im.roadbg){var rh=glBot()-glTop();ctx.drawImage(im.roadbg,(W-rh)/2,glTop(),rh,rh);}else glFill(ctx,GL.c);
       ctx.fillStyle='#F6EFE7';ctx.fillRect(90,170,W-180,630);ctx.strokeStyle=GL.m;ctx.lineWidth=7;ctx.strokeRect(90,170,W-180,630);
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,820,410,90,26,1.28),blk=F.h+86,y=206+Math.max(0,(510-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+76,52,GL.r,'center',800);footer(ctx,cr,W/2,770,'center',GL.m,GL.m);},
     /* 12 the rainbow road rising under the verse */
-    function(ctx,v,cr,im){var W=1080;ctx.fillStyle=GL.c;ctx.fillRect(0,0,W,W);if(im.road)ctx.drawImage(im.road,240,W-420,600,420);
+    function(ctx,v,cr,im){var W=1080;glFill(ctx,GL.c);if(im.road)ctx.drawImage(im.road,240,glBot()-420,600,420);
       footer(ctx,cr,W/2,96,'center',GL.m,GL.m);
       ctx.fillStyle=GL.m;var F=fit(ctx,v.text,glF,900,400,98,26,1.27),blk=F.h+84,y=136+Math.max(0,(490-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+76,54,GL.r,'center');},
     /* 13 the rainbow road on maroon */
-    function(ctx,v,cr,im){var W=1080;ctx.fillStyle=GL.m;ctx.fillRect(0,0,W,W);if(im.road)ctx.drawImage(im.road,240,W-420,600,420);
+    function(ctx,v,cr,im){var W=1080;glFill(ctx,GL.m);if(im.road)ctx.drawImage(im.road,240,glBot()-420,600,420);
       footer(ctx,cr,W/2,96,'center',GL.c,GL.c);
       ctx.fillStyle=GL.c;var F=fit(ctx,v.text,glF,900,400,98,26,1.27),blk=F.h+84,y=136+Math.max(0,(490-blk)/2);
       para(ctx,F,W/2,y,'center');glRef(ctx,v.ref,W/2,y+F.h+76,54,GL.y,'center');},
@@ -6127,7 +6131,7 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
   /* Story size (1080 x 1920): the square design sits in the middle and its background carries on above and below.
      Pattern backgrounds (the Good Life checker) are tiled; everything else continues its top and bottom edge. */
   function draw(cv,kv,g,st){if(cv.height===1080)return drawSq(cv,kv,g,st);
-    if(isGL()){var N=GLDRAW.length,s0=((+st||0)%N+N)%N;if(s0>=12)return drawSq(cv,kv,g,s0,(cv.height-1080)/2);}
+    if(isGL())return drawSq(cv,kv,g,st,(cv.height-1080)/2);
     var sq=document.createElement('canvas');sq.width=sq.height=1080;sq._ng=1;
     return drawSq(sq,kv,g,st).then(function(){var ctx=cv.getContext('2d'),H=cv.height,T=(H-1080)/2,s=sq._st,gl=isGL();cv._st=s;cv._g=sq._g;ctx.clearRect(0,0,1080,H);
       var gl0=isGL(),tr0=gl0&&(s===4||s===8)?80:0;ctx.drawImage(sq,0,tr0,1080,1,0,0,1080,T+1);ctx.drawImage(sq,0,1079,1080,1,0,T+1079,1080,H-T-1079);
@@ -6139,8 +6143,8 @@ if(f&&!rm&&'IntersectionObserver' in window&&/^\d+$/.test(f.textContent)){var to
           if(s===0){if(a[1])ctx.drawImage(a[1],0,0,284,1000,0,0,170,H);else GLB.forEach(function(c,i){ctx.fillStyle=c;ctx.fillRect(i*34,0,34,H);});}});
         ctx.drawImage(sq,0,T);if(a[2])glGrain(ctx,a[2],H);return cv;});});}
   function drawSq(cv,kv,g,st,T){g=g==='ot'?'ot':'nt';var N=isGL()?GLDRAW.length:5;st=((+st||0)%N+N)%N;cv._st=st;cv._g=g;
-    if(isGL())return Promise.all([fonts(),glFonts(),crown(),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-card-checker.jpg'),glImg('goodlife-logo.png'),glImg('goodlife-grain.jpg'),glImg('goodlife-road.webp'),glImg('goodlife-card-road.jpg')]).then(function(a){var ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.textBaseline='alphabetic';ctx.textAlign='left';if(T)ctx.translate(0,T);
-      GLTR=TRS[trNow()].cite?'('+TRS[trNow()].abbr+')':'';GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});ctx.setTransform(1,0,0,1,0,0);if(!cv._ng)glGrain(ctx,a[6],cv.height);return cv;});
+    if(isGL())return Promise.all([fonts(),glFonts(),crown(),glImg('goodlife-card-stripes.jpg'),glImg('goodlife-card-checker.jpg'),glImg('goodlife-logo.png'),glImg('goodlife-grain.jpg'),glImg('goodlife-road.webp'),glImg('goodlife-card-road.jpg')]).then(function(a){var ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.textBaseline='alphabetic';ctx.textAlign='left';if(T)ctx.translate(0,T);GLS=T?{T:T,H:cv.height}:null;
+      GLTR=TRS[trNow()].cite?'('+TRS[trNow()].abbr+')':'';try{GLDRAW[st](ctx,{text:shown(kv.t),ref:vref(kv)},a[2],{stripes:a[3],checker:a[4],logo:a[5],road:a[7],roadbg:a[8]});}finally{GLS=null;}ctx.setTransform(1,0,0,1,0,0);if(!cv._ng)glGrain(ctx,a[6],cv.height);return cv;});
     return Promise.all([fonts(),crown()]).then(function(a){var ctx=cv.getContext('2d');ctx.clearRect(0,0,1080,1080);ctx.textBaseline='alphabetic';ctx.textAlign='left';
       DRAW[g][st](ctx,{text:shown(kv.t),ref:vref(kv).toUpperCase()},a[1]);return cv;});}
   function fname(kv,cv){return 'ravenswood-'+(bookName(kv.book,1,1)+'-'+kv.c+'-'+kv.v+(kv.v2?'-'+kv.v2:'')+'-'+trNow()+(cv&&cv.height>1080?'-story':'')).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';}
