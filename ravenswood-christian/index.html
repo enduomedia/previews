@@ -555,6 +555,20 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
 .bt-win{height:auto}.bt-frame{margin-top:0;height:780px;min-height:780px!important}
 @media(min-width:860px){.bt-win{height:480px}.bt-frame{margin-top:-205px;height:1060px;min-height:1060px!important}.bt-win{transition:height .25s ease}.booktour.bt-open .bt-win{height:650px}}
 @media(max-width:859px){.bt-frame{height:860px;min-height:860px!important}.bt-tz{margin-left:0;width:100%}}
+
+.tvisit{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;margin-top:34px}
+.tstep{display:flex;gap:20px;position:relative;padding-bottom:30px}
+.tstep:last-child{padding-bottom:0}
+.tstep:not(:last-child):before{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;background:#cfd3e0}
+.tnum{flex:0 0 44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Predator',sans-serif;font-size:21px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--red)}
+.tstep h3{margin:2px 0 6px}
+.tstep p{font-size:15px;color:#3a3a44}
+.tphotos{display:grid;gap:20px}
+.tmore{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.tmore .card a{color:var(--red);font-weight:700;text-decoration:none}
+.tmore .navycard a{color:#fff;text-decoration:underline}
+.tmore .navycard h3{color:#fff}
+@media(max-width:859px){.tvisit,.tmore{grid-template-columns:1fr;gap:30px}.tmore{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -1324,7 +1338,7 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
     <div class="wrap">
       <div class="tourintro">
         <h2>Tours are Tuesdays at 11:00am</h2>
-        <p class="mt">A tour takes about an hour. You will meet our staff, visit classrooms while school is in session, and have time to ask anything you want. Families leave with our mission statement, the tuition document, referral program information, and the school calendar.</p>
+        <p class="mt">A tour takes 45 minutes to an hour. You will meet our staff, visit classrooms while school is in session, and have time to ask anything you want.</p>
         <p>Guests must obtain permission from the school office before visiting, so please book ahead rather than dropping in.</p>
       </div>
       <div class="booktour">
@@ -1334,6 +1348,29 @@ html.rbc-lock,html.rbc-lock body{overflow:hidden;}
         </div>
         <div class="bt-where"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.8 0 13.4 8 20 8 20s8-6.6 8-12.2C16 3.5 12.4 0 8 0zm0 10.5a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4z" fill="#B50E21"/></svg><div><b>Ravenswood Christian School</b><br>4437 N Seeley Ave, Chicago, IL 60625</div><div class="bt-tz">Times show in your time zone. You will get a confirmation and reminder by email.</div></div>
         <div class="bt-win"><iframe class="bt-frame" title="Book a school tour" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3JNqNY2o3C8P_TMK2c6mpMrFaRkTpnTpmImecqoa8Z751TUqaI44CAosY5CILL0wtw7T5KJwur?gv=true" loading="lazy" style="border:0" width="100%" height="780" frameborder="0"></iframe></div>
+      </div>
+    </div>
+  </section>
+  <section class="pale">
+    <div class="wrap">
+      <h2>What to expect when you visit</h2>
+      <p class="mt" style="margin-top:14px;max-width:720px">Here is how your visit will go, from the moment you arrive until you head home with your welcome packet.</p>
+      <div class="tvisit">
+        <div>
+          <div class="tstep"><div class="tnum">1</div><div><h3>Park on Seeley Street</h3><p>Park on Seeley Street, right in front of the black school gate on the east side of the school building.</p></div></div>
+          <div class="tstep"><div class="tnum">2</div><div><h3>Get welcomed at the gate</h3><p>Our administrative staff will welcome you and let you in at the Seeley school gate.</p></div></div>
+          <div class="tstep"><div class="tnum">3</div><div><h3>Meet Mrs. Moore and take your tour</h3><p>Our Director of Enrollment, Mrs. Mindy Moore, will greet you and guide your visit. You will learn about the faith filled history of our school, our God glorifying mission, and the transformational teaching that fuels Christ-centered learning from preschool through 12th grade.</p><p>You will be received by our loving community, inspired by our passionate teachers and staff, and engaged by our Christ-centered classrooms and culture.</p></div></div>
+          <div class="tstep"><div class="tnum">4</div><div><h3>Take home your welcome packet</h3><p>Before you go, you will receive a welcome packet with helpful information about:</p><ul class="tick" style="margin-top:10px"><li>Our mission</li><li>Tuition</li><li>Our referral program</li><li>The school calendar</li></ul></div></div>
+        </div>
+        <div class="tphotos">
+          <div class="ph r43">Photo: a family arriving at the Seeley gate</div>
+          <div class="ph r43">Photo: Mrs. Moore leading a tour, taken from behind</div>
+        </div>
+      </div>
+      <div class="needbox" style="margin-top:34px"><b>Photos needed:</b> A few staged photos work well here, such as the Seeley gate and Mrs. Moore walking a hallway or classroom from behind. Landscape photos in good light are best. <span class="need">Photos from Lizzy</span></div>
+      <div class="tmore">
+        <div class="card"><h3>Before you come</h3><p>We are excited to meet your family! If they are already accessible, please bring your child's academic transcripts and any other academic records that will help us better understand their academic needs, and how we can partner together to empower them to accomplish their full potential in Christ.</p></div>
+        <div class="card navycard"><h3>Have a few more questions?</h3><p>Please call or email our Special Assistant for Enrollment, Mrs. Lizzy Rascati.</p><p class="mt" style="margin-top:16px"><a href="tel:7735616576">773-561-6576</a><br><a href="mailto:office@ravenswoodchristian.org">office@ravenswoodchristian.org</a></p></div>
       </div>
     </div>
   </section>
