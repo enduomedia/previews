@@ -196,6 +196,52 @@ p+p{margin-top:16px;}
 .scr-cr{font-size:13px;line-height:1.5;opacity:.75;margin:28px auto 0;max-width:760px;text-align:center;}
 .scr-cr a{color:inherit;text-decoration:underline;}
 .scr-fb{background:#FFF4D6;color:#5a4300;border-left:4px solid #E0A800;padding:12px 16px;font-size:15px;margin:0 0 18px;}
+/* 21 Days of Prayer & Fasting */
+#pray21 .p21-wrap{max-width:860px;}
+#pray21 .p21-card{background:#fff;border-top:6px solid var(--crimson);box-shadow:0 18px 40px rgba(0,0,0,.08);padding:36px 40px 34px;}
+#pray21 .p21-load{opacity:.6;}
+#pray21 .p21-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+#pray21 .p21-day{font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);}
+#pray21 .p21-date{font-family:'RBCHead',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;}
+#pray21 .p21-card h2{font-size:clamp(36px,5vw,56px);margin-top:8px;}
+#pray21 .p21-pts{list-style:none;padding:0;margin:18px 0 0;}
+#pray21 .p21-pts li{position:relative;padding-left:26px;font-size:19px;line-height:1.5;margin:8px 0;}
+#pray21 .p21-pts li:before{content:'';position:absolute;left:0;top:.55em;width:12px;height:12px;background:var(--robin);}
+#pray21 .p21-verse{margin:26px 0 0;padding:20px 24px;background:var(--platinum);border-left:5px solid var(--robin);font-size:19px;line-height:1.6;}
+#pray21 .p21-verse cite{display:block;margin-top:10px;font-style:normal;font-family:'RBCHead',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;}
+#pray21 .p21-verse sup{font-size:11px;font-weight:700;margin-right:3px;opacity:.6;}
+#pray21 .p21-acts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;}
+#pray21 .p21-acts .btn{padding:14px 20px;font-size:15px;}
+#pray21 .p21-nav{display:flex;gap:8px;}
+#pray21 .p21-note{font-family:'RBCHead',sans-serif;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;background:var(--robin);color:var(--gunmetal);display:inline-block;padding:6px 12px;margin-bottom:14px;}
+#pray21 .p21-letter{max-width:860px;}
+#pray21 .p21-sig{margin-top:18px;font-size:17px;}
+#pray21 .p21-sig b{font-family:'RBCHead',sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase;}
+#pray21 .p21-quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px;}
+#pray21 .p21-quotes blockquote{margin:0;font-family:'RBCHead',sans-serif;font-weight:700;font-size:24px;line-height:1.15;text-transform:uppercase;border-left:5px solid var(--crimson);padding-left:18px;}
+#pray21 .p21-quotes cite{display:block;margin-top:8px;font-style:normal;font-size:15px;letter-spacing:.14em;color:var(--crimson);}
+#pray21 .p21-fasts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+#pray21 .p21-fasts>div{background:#fff;padding:22px 22px 24px;border-top:5px solid var(--crimson);}
+#pray21 .p21-fasts h3{font-size:26px;}
+#pray21 .p21-fasts p{margin-top:8px;font-size:16px;line-height:1.5;}
+#pray21 .p21-wise{margin-top:22px;font-size:15.5px;line-height:1.55;opacity:.8;max-width:860px;}
+#pray21 .p21-steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;max-width:900px;}
+#pray21 .p21-steps li{counter-increment:s;position:relative;padding-left:52px;font-size:18px;line-height:1.5;}
+#pray21 .p21-steps li:before{content:counter(s);position:absolute;left:0;top:-6px;font-family:'RBCHead',sans-serif;font-weight:800;font-size:40px;color:var(--crimson);line-height:1;}
+#pray21 .p21-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;}
+#pray21 .p21-cell{background:#fff;border:2px solid transparent;text-align:left;padding:14px 14px 16px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:border-color .2s ease;}
+#pray21 .p21-cell:hover{border-color:var(--gunmetal);}
+#pray21 .p21-cell.sun{border-color:var(--crimson);}
+#pray21 .p21-cell.now{background:var(--gunmetal);color:#fff;}
+#pray21 .p21-cell.past{opacity:.6;}
+#pray21 .p21-cell .n{font-family:'RBCHead',sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--crimson);}
+#pray21 .p21-cell.now .n{color:#fff;}
+#pray21 .p21-cell .w{font-family:'RBCHead',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;}
+#pray21 .p21-cell .t{font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;line-height:1.1;text-transform:uppercase;}
+#pray21 .p21-cell .r{margin-top:auto;font-size:13px;opacity:.7;}
+#pray21 .p21-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+@media(max-width:900px){#pray21 .p21-fasts{grid-template-columns:1fr 1fr;}#pray21 .p21-grid{grid-template-columns:repeat(3,1fr);}#pray21 .p21-quotes{grid-template-columns:1fr;}}
+@media(max-width:640px){#pray21 .p21-card{padding:26px 22px 24px;}#pray21 .p21-steps{grid-template-columns:1fr;}#pray21 .p21-grid{grid-template-columns:1fr 1fr;}#pray21 .p21-fasts{grid-template-columns:1fr;}#pray21 .p21-pts li,#pray21 .p21-verse{font-size:17px;}}
 .livenow{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--crimson);font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 18px 10px 16px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:background .2s ease;}
 .livenow:hover{background:var(--gunmetal);color:#fff;}
 .livenow .dot{width:10px;height:10px;border-radius:50%;background:#E0262F;box-shadow:0 0 0 4px rgba(224,38,47,.25);animation:rbclive 1.2s ease-in-out infinite;}
@@ -5153,6 +5199,75 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
   </section>
 </div>
 
+<!-- ==================== 21 DAYS OF PRAYER & FASTING ==================== -->
+<div class="page" id="pray21" data-title="21 Days of Prayer &amp; Fasting | Ravenswood Baptist Church">
+  <div class="pagehead"><div class="bg" data-bg="p_worship"></div><div class="tint"></div><div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap"><div class="eyebrow">January 4 to 24, 2027</div><h1><span class="ol w">21 Days of</span><br>Prayer &amp; Fasting</h1><p>Let's begin 2027 praying together as a whole church. Every day has its own prayer focus and Scripture to guide you.</p>
+      <div class="btnrow"><a class="btn btn-white" href="#p21-today" onclick="document.getElementById('p21-today').scrollIntoView({behavior:'smooth'});return false"><span>Today's Prayer Focus</span></a><a class="btn btn-outw" href="#p21-cal" onclick="document.getElementById('p21-cal').scrollIntoView({behavior:'smooth'});return false"><span>See All 21 Days</span></a></div></div></div>
+
+  <section class="softbg" id="p21-today">
+    <div class="wrap p21-wrap">
+      <div class="p21-card" aria-live="polite"><div class="p21-load">Loading today's prayer focus...</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap p21-letter">
+      <div class="eyebrow">A Note From Pastor Duston</div>
+      <p class="lead mt">Church family, Charles Spurgeon once said, "Prayer is the grandest power in the entire universe." I want us to begin 2027 praying as a whole church. For 21 days, I am asking you to set aside something from your daily life to give yourself more fully to seeking God. Let's ask Him to deepen our love for Christ, strengthen our church, and do in us and through us what only He can do.</p>
+      <p class="p21-sig">In Christ's love,<br><b>Pastor Duston Moore</b></p>
+      <div class="p21-quotes">
+        <blockquote>"This kind goeth not out but by prayer and fasting."<cite>Matthew 17:21</cite></blockquote>
+        <blockquote>"Continue in prayer, and watch in the same with thanksgiving."<cite>Colossians 4:2</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="softbg">
+    <div class="wrap">
+      <div class="eyebrow">Pick Your Fast</div>
+      <h2>Give Yourself More Fully to God</h2>
+      <p class="lead mt">The goal of fasting is not simply to go without something, but to give ourselves more fully to God.</p>
+      <div class="p21-fasts mt">
+        <div><h3>Daniel Fast</h3><p>Vegetables, fruit, whole grains, beans, and water. No meat or sweets.</p></div>
+        <div><h3>Meal Fast</h3><p>Skip one meal a day and pray during that time.</p></div>
+        <div><h3>Day Fast</h3><p>Water only, sunrise to sunset, one or more days a week.</p></div>
+        <div><h3>Media Fast</h3><p>An alternative to fasting from food. Give up social media, TV, or games, and pray instead.</p></div>
+      </div>
+      <p class="p21-wise"><b>Please be wise.</b> If you're pregnant or nursing, diabetic, on medication you take with food, have struggled with an eating disorder, or have a health condition, talk to your doctor before fasting from food. Kids and teens, try a media fast.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Your 15 Minutes a Day</div>
+      <h2>How to Pray Each Day</h2>
+      <ol class="p21-steps mt">
+        <li><b>Read</b> the day's Scripture slowly and thoughtfully.</li>
+        <li><b>Reflect</b> on what God is teaching you through His Word.</li>
+        <li><b>Pray</b> through the day's prayer points, using specific names.</li>
+        <li><b>Write</b> down what God is teaching you and what you are praying for.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="softbg" id="p21-cal">
+    <div class="wrap">
+      <div class="eyebrow">January 4 to 24</div>
+      <h2>Your 21-Day Prayer Calendar</h2>
+      <p class="lead mt">Tap any day to see its prayer points and Scripture.</p>
+      <div class="p21-grid mt"></div>
+    </div>
+  </section>
+
+  <section class="darkbg">
+    <div class="wrap p21-cta">
+      <div><div class="eyebrow">Pray With Us</div><h2>How Can We Pray for You?</h2><p class="mt">Share a prayer request with our pastors and church family, and follow each day's focus on Facebook and Instagram.</p></div>
+      <div class="btnrow"><a class="btn btn-red" href="#prayer" onclick="go('prayer');return false"><span>Send a Prayer Request</span></a></div>
+    </div>
+  </section>
+</div>
+
 <!-- ==================== CONTACT ==================== -->
 <div class="page" id="contact" data-title="Contact | Ravenswood Baptist Church">
   <div class="pagehead dark"><div class="bg" data-bg="ph_worship_1"></div><div class="tint"></div>
@@ -6604,6 +6719,30 @@ var c=read();if(c){apply(c);}else if(LIVE){show();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.video.vf .vfplay');if(!b)return;var v=b.parentNode,y=v.getAttribute('data-yt');
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y+(y.indexOf('?')>-1?'&':'?')+'autoplay=1&rel=0&playsinline=1';f.title=v.getAttribute('data-title')||'Video';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.setAttribute('allowfullscreen','');
 v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x){}});
+
+/* 21 Days of Prayer & Fasting: today's focus with its Scripture (KJV), plus the 21-day calendar. Before Jan 4 it shows Day 1; after Jan 24 it shows a thank-you with the full list. */
+(function(){var root=document.getElementById('pray21');if(!root)return;
+  var D=[{"d": "2027-01-04", "t": "Our Church Family", "p": ["A deeper love for Christ and one another", "Spiritual growth and faithfulness"], "r": "Matthew 6:33"}, {"d": "2027-01-05", "t": "Personal Revival", "p": ["Conviction and repentance of sin", "A fresh hunger for God's Word"], "r": "Psalm 139:23-24"}, {"d": "2027-01-06", "t": "Pastors & Leaders", "p": ["Spiritual integrity, wisdom, and strength", "Thriving marriages and families"], "r": "Hebrews 13:17"}, {"d": "2027-01-07", "t": "Those Who Need Christ", "p": ["Salvation of three people by name", "A chance to invite one to church"], "r": "Romans 10:1"}, {"d": "2027-01-08", "t": "Marriages", "p": ["Christ-centered marriages", "Healing and reconciliation"], "r": "Ephesians 5:25"}, {"d": "2027-01-09", "t": "Parents, Every Stage", "p": ["Wisdom to disciple their children", "Children who love and follow Jesus"], "r": "Deuteronomy 6:6-7"}, {"d": "2027-01-10", "t": "Our Weekly Services", "p": ["The faithful preaching of God's Word", "Salvation and spiritual growth"], "r": "2 Timothy 4:2"}, {"d": "2027-01-11", "t": "Ravenswood Kids", "p": ["Every child to know Jesus", "Nursery and Kids' Church teachers"], "r": "Mark 10:14"}, {"d": "2027-01-12", "t": "Youth & Awana", "p": ["Courage to follow Jesus at school", "Our youth and Awana leaders"], "r": "1 Timothy 4:12"}, {"d": "2027-01-13", "t": "Ravenswood Christian School", "p": ["Students to know and follow Christ", "Wisdom and strength for our staff"], "r": "Proverbs 22:6"}, {"d": "2027-01-14", "t": "Singles & Young Adults", "p": ["Contentment and purpose in Christ", "Godly friendships and wise decisions"], "r": "Psalm 119:9"}, {"d": "2027-01-15", "t": "Those Who Long for Children", "p": ["Infertility and miscarriage", "Families hoping to adopt or foster"], "r": "Psalm 62:8"}, {"d": "2027-01-16", "t": "Seniors & Widows", "p": ["Comfort for widows and widowers", "Care for those who can't get out"], "r": "Psalm 92:14"}, {"d": "2027-01-17", "t": "Unity in Our Church", "p": ["Hurt relationships made right", "Humility and quick forgiveness"], "r": "John 17:21"}, {"d": "2027-01-18", "t": "Our Neighborhood", "p": ["Your neighbors, by name", "A chance to show them Jesus' love"], "r": "Jeremiah 29:7"}, {"d": "2027-01-19", "t": "Our Nation & Leaders", "p": ["Wisdom for our governing leaders", "Peace and freedom to share the gospel"], "r": "1 Timothy 2:1-2"}, {"d": "2027-01-20", "t": "Our Missionaries", "p": ["Health, safety, and fruit in their work", "More workers sent, even from us"], "r": "Matthew 9:38"}, {"d": "2027-01-21", "t": "Those Facing Illness", "p": ["Healing and grace for the sick", "Strength for tired caregivers"], "r": "James 5:14-15"}, {"d": "2027-01-22", "t": "Work & Giving", "p": ["God's provision for our families", "Faithful and generous stewardship"], "r": "1 Timothy 6:17-19"}, {"d": "2027-01-23", "t": "Boldness", "p": ["Courage to share Jesus this week", "Your 3 names from Day 4"], "r": "Acts 4:29"}, {"d": "2027-01-24", "t": "Thanksgiving & Faith", "p": ["Thank God for His faithfulness", "Trust Him for greater gospel fruit in 2027"], "r": "Ephesians 3:20"}],SRC={path:'data/bible/'},BK={},cur=-1;
+  var NOW=(function(){var m=decodeURIComponent(location.search).match(/asof=(\d{4}-\d{2}-\d{2})/);var d=m?new Date(m[1]+'T12:00:00'):new Date();d.setHours(0,0,0,0);return d;})();
+  function dt(s){return new Date(s+'T00:00:00');}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var WK=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WKL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function idxToday(){for(var i=0;i<D.length;i++)if(+dt(D[i].d)===+NOW)return i;return NOW<dt(D[0].d)?-1:99;}
+  function parse(r){var m=r.match(/^(.+?) (\d+):(\d+)(?:-(\d+))?$/);if(!m)return null;var b=m[1].toLowerCase();if(b==='psalm')b='psalms';return {slug:b.replace(/ /g,'-'),c:+m[2],v1:+m[3],v2:+(m[4]||m[3])};}
+  function book(s){if(!BK[s])BK[s]=fetch(SRC.path+s+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});BK[s].catch(function(){delete BK[s];});return BK[s];}
+  function card(i){cur=i;var x=D[i],d=dt(x.d),ti=idxToday(),p=parse(x.r),box=root.querySelector('.p21-card');
+    var note=ti===-1&&i===0?'<div class="p21-note">Starts '+WKL[d.getDay()]+', January 4</div>':(ti===99&&i===20?'<div class="p21-note">Thank you for praying with us</div>':'');
+    box.innerHTML=note+'<div class="p21-top"><span class="p21-day">Day '+(i+1)+' of 21'+(i===ti?' &middot; Today':'')+'</span><span class="p21-date">'+WKL[d.getDay()]+', '+MO[d.getMonth()]+' '+d.getDate()+'</span></div><h2>'+esc(x.t)+'</h2><ul class="p21-pts">'+x.p.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul><blockquote class="p21-verse"><span class="p21-vt">Loading Scripture...</span><cite>'+esc(x.r)+'</cite></blockquote>'+
+      '<div class="p21-acts"><div class="p21-nav"><button type="button" class="btn btn-outd" data-p21="-1"'+(i===0?' disabled':'')+'><span>&lsaquo; Day '+i+'</span></button><button type="button" class="btn btn-outd" data-p21="1"'+(i===20?' disabled':'')+'><span>Day '+(i+2)+' &rsaquo;</span></button></div>'+(p?'<a class="btn btn-red" href="/bible/#'+p.slug+'-'+p.c+'-'+p.v1+'"><span>Read in Context</span></a>':'')+'</div>';
+    box.querySelectorAll('[data-p21][disabled]').forEach(function(b){b.style.visibility='hidden';});
+    if(p)book(p.slug).then(function(B){if(cur!==i)return;var V=B[p.c-1]||[],h='';for(var v=p.v1;v<=p.v2&&v<=V.length;v++)h+=(p.v2>p.v1?'<sup>'+v+'</sup>':'')+esc(V[v-1])+' ';box.querySelector('.p21-vt').innerHTML=h.trim();}).catch(function(){var t=box.querySelector('.p21-vt');if(t)t.textContent='';});
+    root.querySelectorAll('.p21-cell').forEach(function(c,k){c.setAttribute('aria-pressed',k===i?'true':'false');});}
+  function grid(){var ti=idxToday();root.querySelector('.p21-grid').innerHTML=D.map(function(x,i){var d=dt(x.d);return '<button type="button" class="p21-cell'+(d.getDay()===0?' sun':'')+(i===ti?' now':'')+(ti!==-1&&i<ti?' past':'')+'" data-p21d="'+i+'"><span class="n">'+(i+1)+'</span><span class="w">'+WK[d.getDay()]+' &middot; '+MO[d.getMonth()]+' '+d.getDate()+'</span><span class="t">'+esc(x.t)+'</span><span class="r">'+esc(x.r)+'</span></button>';}).join('');}
+  root.addEventListener('click',function(e){var b=e.target.closest('[data-p21]');if(b){card(Math.max(0,Math.min(20,cur+(+b.getAttribute('data-p21')))));return;}
+    var c=e.target.closest('[data-p21d]');if(c){card(+c.getAttribute('data-p21d'));document.getElementById('p21-today').scrollIntoView({behavior:'smooth'});}});
+  grid();var t=idxToday();card(t<0?0:(t>20?20:t));
+  var m=location.hash.match(/day-(\d+)/);if(m&&+m[1]>=1&&+m[1]<=21)card(+m[1]-1);
+})();
 </script>
 </body>
 </html>
