@@ -261,17 +261,12 @@ p+p{margin-top:16px;}
 #pray21 .p21-full .row{display:flex;gap:12px;align-items:center;}
 #pray21 .p21-x{background:none;border:2px solid #fff;color:#fff;font-family:'RBCHead',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;cursor:pointer;}
 @media(max-width:900px){
-#pray21 .p21-mk{display:flex;flex-direction:column;gap:0;}
-#pray21 .p21-mk .p21-prev{order:-1;align-self:stretch;position:sticky;top:var(--p21top,64px);z-index:20;display:grid;grid-template-columns:92px 1fr;gap:4px 16px;align-items:center;text-align:left;background:var(--soft);margin:0 -20px 14px;padding:10px 20px 12px;box-shadow:0 10px 14px -12px rgba(0,0,0,.35);}
-#pray21 .p21-mk .p21-phone{grid-row:1/3;max-width:92px;width:92px;border-radius:14px;padding:4px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,.25);}
-#pray21 .p21-phone canvas{border-radius:11px;}
-#pray21 .p21-zoom{display:block;position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-family:'RBCHead',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);border-radius:0 0 11px 11px;padding:3px 0;}
-#pray21 .p21-mk .p21-mtip{display:block;text-align:left;font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;align-self:end;}
-#pray21 .p21-prev .p21-save{margin-top:0;align-self:start;justify-self:start;padding:12px 18px;font-size:14px;}
-#pray21 .p21-prev .p21-how{display:none;}
-#pray21 .p21-mfin{display:block;}
-#pray21 .p21-mfin .p21-how{display:block;margin-top:14px;font-size:14px;}
-#pray21 .p21-designs{grid-template-columns:repeat(3,1fr);}
+#pray21 .p21-mk{grid-template-columns:1fr;gap:10px;}
+#pray21 .p21-prev{position:static;}
+#pray21 .p21-phone{max-width:280px;}
+#pray21 .p21-mk .p21-designs{grid-template-columns:repeat(2,1fr);gap:16px;}
+#pray21 .p21-designs canvas{border-radius:14px;}
+#pray21 .p21-designs span{font-size:15px;}
 }
 #pray21 .p21-designs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
 #pray21 .p21-designs button{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;}
@@ -5372,16 +5367,16 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
             <div class="p21-trs"><span>Translation</span><div class="p21-opts p21-tropts"><button type="button" data-t="kjv">KJV</button><button type="button" data-t="esv">ESV</button><button type="button" data-t="niv">NIV</button><button type="button" data-t="bsb">BSB</button></div></div>
             <p class="p21-trnote" hidden></p>
           </div>
-          <div class="p21-st"><div class="p21-sn"><b>4</b> Pick a design</div>
-            <div class="p21-designs" data-mkg="d"><button type="button" data-d="0"><canvas width="117" height="253"></canvas><span>Horizon</span></button><button type="button" data-d="1"><canvas width="117" height="253"></canvas><span>Framed</span></button><button type="button" data-d="2"><canvas width="117" height="253"></canvas><span>Pray</span></button><button type="button" data-d="3"><canvas width="117" height="253"></canvas><span>Prayer List</span></button><button type="button" data-d="4"><canvas width="117" height="253"></canvas><span>Arch</span></button><button type="button" data-d="5"><canvas width="117" height="253"></canvas><span>Big Verse</span></button></div>
-          </div>
-          <div class="p21-st"><div class="p21-sn"><b>5</b> Pick your colors</div>
+          <div class="p21-st"><div class="p21-sn"><b>4</b> Pick your colors</div>
             <div class="p21-looks" data-mkg="s"><button type="button" data-s="0" aria-label="Crimson" title="Crimson" style="background:linear-gradient(135deg,#2A0710,#F07A92)"></button><button type="button" data-s="1" aria-label="Charcoal" title="Charcoal" style="background:linear-gradient(135deg,#121315,#D8D9DB)"></button><button type="button" data-s="2" aria-label="Teal" title="Teal" style="background:linear-gradient(135deg,#052B2D,#8CE6E8)"></button><button type="button" data-s="3" aria-label="Light" title="Light" style="background:linear-gradient(135deg,#2B2E33,#F4F1EC)"></button></div>
           </div>
-        <div class="p21-st p21-mfin"><div class="p21-sn"><b>6</b> Save it to your phone</div><button type="button" class="btn btn-red p21-save2"><span>Save to Photos</span></button><p class="p21-how p21-how2"><b>iPhone:</b> save it, then go to Settings, Wallpaper, Add New Wallpaper, and choose it from Photos.<br><b>Android:</b> save it, then press and hold your home screen and choose Wallpaper.</p></div>
+          <div class="p21-st"><div class="p21-sn"><b>5</b> Pick a design</div>
+            <div class="p21-designs" data-mkg="d"><button type="button" data-d="0"><canvas width="117" height="253"></canvas><span>Horizon</span></button><button type="button" data-d="1"><canvas width="117" height="253"></canvas><span>Framed</span></button><button type="button" data-d="2"><canvas width="117" height="253"></canvas><span>Pray</span></button><button type="button" data-d="3"><canvas width="117" height="253"></canvas><span>Prayer List</span></button><button type="button" data-d="4"><canvas width="117" height="253"></canvas><span>Arch</span></button><button type="button" data-d="5"><canvas width="117" height="253"></canvas><span>Big Verse</span></button></div>
+          </div>
+        
         </div>
         <div class="p21-prev">
-          <div class="p21-phone" role="button" tabindex="0" aria-label="View your lock screen full size"><canvas width="1170" height="2532" aria-label="Your lock screen preview"></canvas><span class="p21-zoom">Tap to view</span></div><div class="p21-mtip">Your lock screen</div>
+          <div class="p21-phone" role="button" tabindex="0" aria-label="View your lock screen full size"><canvas width="1170" height="2532" aria-label="Your lock screen preview"></canvas><span class="p21-zoom">Tap to view</span></div>
           <button type="button" class="btn btn-red p21-save"><span>Save to Photos</span></button>
           <p class="p21-how"><b>iPhone:</b> save it, then go to Settings, Wallpaper, Add New Wallpaper, and choose it from Photos.<br><b>Android:</b> save it, then press and hold your home screen and choose Wallpaper.</p>
         </div>
@@ -7049,7 +7044,7 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
   function save(){draw().then(function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'ravenswood-21-days-lock-screen.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'21 Days of Prayer & Fasting'}).catch(function(){});
     else{var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}},'image/png');});}
-  root.querySelector('.p21-save').addEventListener('click',save);root.querySelector('.p21-save2').addEventListener('click',save);
+  root.querySelector('.p21-save').addEventListener('click',save);
   ui();draw();
 })();
 </script>
