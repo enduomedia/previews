@@ -6921,7 +6921,7 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
   function words(V){var F=FAST[S.f]||FAST.meal,name=F[0],line=F[1];if(S.f==='other'){var g=(S.o||'').trim();name=g?'No '+g:'My Fast';line='Every time I miss it, I will pray.';}
     return {name:name.toUpperCase(),line:line,names:S.n.map(function(x){return (x||'').trim();}).filter(Boolean),vx:V.x,vr:V.r.toUpperCase()+(TP[V.t].cite?' ('+TP[V.t].ab+')':'')};}
   function crown(x,A,c,cx,y,w){if(!A.crown)return;var h=w*A.crown.height/A.crown.width;x.drawImage(tint(A.crown,c),cx-w/2,y,w,h);}
-  function foot(x,c,al,lx){x.fillStyle=c;x.globalAlpha=.6;x.font='600 26px '+FH;spaced(x,'21 DAYS OF PRAYER & FASTING  \u00B7  RAVENSWOOD.CHURCH',al==='left'?lx:W/2,2300,7,al);x.globalAlpha=1;}
+  function foot(x,c,al,lx){x.fillStyle=c;x.globalAlpha=.6;x.font='600 25px '+FH;spaced(x,'21 DAYS OF PRAYER  \u00B7  RAVENSWOOD.CHURCH',W/2,2338,6);x.globalAlpha=1;}
   function veil(x,col,a1,from){var c=hex(col),g=x.createLinearGradient(0,from,0,H);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.32,'rgba('+c+','+a1+')');g.addColorStop(1,'rgba('+c+','+Math.min(.92,a1+.15)+')');x.fillStyle=g;x.fillRect(0,from,W,H-from);}
   function paper(x,P){x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.drawImage(grain(),0,0,W,H);}
   function photoInk(P){return P.lt?P.d0:'#FFFFFF';}
@@ -6934,10 +6934,10 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
       if(w.names.length){y+=110;x.font='600 30px '+FH;x.globalAlpha=.8;spaced(x,'PRAYING FOR',W/2,y,10);x.globalAlpha=1;y+=86;x.font='italic 600 66px '+FS;x.fillText(nameList(w.names),W/2,y);}
       foot(x,ink);},
     /* 1 FRAMED: Bible photo in a frame up top, bold left-aligned words below */
-    function(x,w,P,A){paper(x,P);var m=70;x.save();x.beginPath();x.rect(m,m,W-2*m,1240);x.clip();x.drawImage(duo(A.bible,'b',P),-60,-380,W*1.15,H*1.15);x.restore();
-      x.strokeStyle=P.acc;x.lineWidth=4;x.strokeRect(m+24,m+24,W-2*m-48,1240-48);
-      var lx=110,y=1420;x.textAlign='left';x.fillStyle=P.acc;x.font='600 36px '+FH;spaced(x,w.name+'  \u00B7  21 DAYS',lx,y,10,'left');y+=40;
-      x.fillStyle=P.ink;var F=fit(x,'700 #px '+FH,88,w.vx.toUpperCase(),W-220,6,58);y+=F.s*.95;F.L.forEach(function(l){x.textAlign='left';x.fillText(l,lx,y);y+=F.s*1.04;});
+    function(x,w,P,A){paper(x,P);var m=90,ft=930,fh=560;x.save();x.beginPath();x.rect(m,ft,W-2*m,fh);x.clip();x.drawImage(duo(A.bible,'b',P),-40,ft-900,W*1.1,H*1.1);x.restore();
+      x.strokeStyle=P.acc;x.lineWidth=4;x.strokeRect(m+22,ft+22,W-2*m-44,fh-44);
+      var lx=110,y=ft+fh+110;x.textAlign='left';x.fillStyle=P.acc;x.font='600 36px '+FH;spaced(x,w.name+'  \u00B7  21 DAYS',lx,y,10,'left');y+=40;
+      x.fillStyle=P.ink;var F=fit(x,'700 #px '+FH,78,w.vx.toUpperCase(),W-220,5,52);y+=F.s*.95;F.L.forEach(function(l){x.textAlign='left';x.fillText(l,lx,y);y+=F.s*1.04;});
       y+=24;x.fillStyle=P.acc;x.fillRect(lx,y-12,70,5);x.font='600 34px '+FH;spaced(x,w.vr,lx+96,y,9,'left');y+=80;
       x.fillStyle=P.ink;x.textAlign='left';x.font='500 40px '+FB;x.globalAlpha=.85;x.fillText(w.line,lx,y);x.globalAlpha=1;
       if(w.names.length){y+=100;x.fillStyle=P.acc;x.font='600 30px '+FH;spaced(x,'PRAYING FOR',lx,y,10,'left');y+=78;x.fillStyle=P.ink;x.textAlign='left';x.font='italic 600 62px '+FS;x.fillText(nameList(w.names),lx,y);}
@@ -6962,19 +6962,19 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
       x.fillStyle=P.acc;x.font='600 30px '+FH;spaced(x,w.vr,lx,y+6,8,'left');
       crown(x,A,P.lt?P.acc:P.ink,W/2,880,90);foot(x,P.ink);},
     /* 4 ARCH: wildflowers in an arched window */
-    function(x,w,P,A){paper(x,P);var ax=170,aw=W-340,top=210,bot=1480,r=aw/2;function arch(i){x.beginPath();x.moveTo(ax-i,bot+i);x.lineTo(ax-i,top+r);x.arc(W/2,top+r,r+i,Math.PI,0);x.lineTo(ax+aw+i,bot+i);x.closePath();}
-      x.save();arch(0);x.clip();x.drawImage(duo(A.flowers,'w',P),-100,-100,W*1.15,H*1.15);x.restore();x.strokeStyle=P.acc;x.lineWidth=4;arch(28);x.stroke();
-      var y=1640;x.textAlign='center';x.fillStyle=P.acc;x.font='600 36px '+FH;spaced(x,w.name,W/2,y,12);y+=104;
-      x.fillStyle=P.ink;var F=fit(x,'italic 600 #px '+FS,72,'\u201C'+w.vx+'\u201D',W-220,4,52);F.L.forEach(function(l){x.fillText(l,W/2,y);y+=F.s*1.18;});y+=10;
+    function(x,w,P,A){paper(x,P);var ax=300,aw=W-600,top=930,bot=1620,r=aw/2;function arch(i){x.beginPath();x.moveTo(ax-i,bot+i);x.lineTo(ax-i,top+r);x.arc(W/2,top+r,r+i,Math.PI,0);x.lineTo(ax+aw+i,bot+i);x.closePath();}
+      x.save();arch(0);x.clip();x.drawImage(duo(A.flowers,'w',P),-60,top-700,W*1.1,H*1.1);x.restore();x.strokeStyle=P.acc;x.lineWidth=4;arch(24);x.stroke();
+      var y=1760;x.textAlign='center';x.fillStyle=P.acc;x.font='600 36px '+FH;spaced(x,w.name,W/2,y,12);y+=104;
+      x.fillStyle=P.ink;var F=fit(x,'italic 600 #px '+FS,64,'\u201C'+w.vx+'\u201D',W-220,3,46);F.L.forEach(function(l){x.fillText(l,W/2,y);y+=F.s*1.18;});y+=10;
       x.fillStyle=P.acc;x.font='600 32px '+FH;spaced(x,w.vr,W/2,y,9);
       if(w.names.length){y+=96;x.fillStyle=P.ink;x.font='italic 600 58px '+FS;x.fillText('Praying for '+nameList(w.names),W/2,y);}
       foot(x,P.ink);},
     /* 5 BIG VERSE: sky photo with the verse set large down the left side */
     function(x,w,P,A){x.drawImage(duo(A.clouds,'c',P),0,0);veil(x,P.lt?P.d1:P.d0,.45,900);var ink=photoInk(P),lx=96,y=1020;
-      x.fillStyle=P.lt?P.acc:ink;x.fillRect(lx,y,90,6);y+=170;var F=fit(x,'600 #px '+FS,124,w.vx,W-190,7,80);F.L.forEach(function(l){x.textAlign='left';x.fillText(l,lx,y);y+=F.s*1.06;});
+      crown(x,A,P.lt?P.acc:ink,lx+45,y-40,90);y+=170;x.fillStyle=ink;var F=fit(x,'600 #px '+FS,124,w.vx,W-190,7,80);F.L.forEach(function(l){x.textAlign='left';x.fillText(l,lx,y);y+=F.s*1.06;});
       y+=40;x.fillStyle=P.lt?P.acc:ink;x.font='600 34px '+FH;spaced(x,w.vr+'  \u00B7  '+w.name,lx,y,9,'left');
       if(w.names.length){y+=90;x.fillStyle=ink;x.textAlign='left';x.font='italic 600 60px '+FS;x.fillText('Praying for '+nameList(w.names),lx,y);}
-      crown(x,A,ink,W-150,2240,80);foot(x,ink,'left',lx);}
+      foot(x,ink);}
   ];
   var note=root.querySelector('.p21-trnote');
   function render(c,d,s,V){var x=c.getContext('2d'),k=c.width/W;return Promise.all([fonts(),PH.mount(),PH.forest(),PH.bible(),PH.flowers(),PH.clouds(),PH.crown()]).then(function(a){var A={mount:a[1],forest:a[2],bible:a[3],flowers:a[4],clouds:a[5],crown:a[6]};
