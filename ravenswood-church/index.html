@@ -247,6 +247,12 @@ p+p{margin-top:16px;}
 #pray21 .p21-opts{display:flex;flex-wrap:wrap;gap:10px;}
 #pray21 .p21-opts button{font-family:'RBCHead',sans-serif;font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border:2px solid var(--gunmetal);background:#fff;cursor:pointer;color:var(--gunmetal);}
 #pray21 .p21-opts button.on{background:var(--gunmetal);color:#fff;}
+#pray21 .p21-designs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+#pray21 .p21-designs button{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;}
+#pray21 .p21-designs canvas{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 2px #d6d7da;transition:box-shadow .2s ease;}
+#pray21 .p21-designs button.on canvas{box-shadow:0 0 0 4px var(--gunmetal);}
+#pray21 .p21-designs span{display:block;margin-top:8px;font-family:'RBCHead',sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;}
+@media(max-width:1100px){#pray21 .p21-designs{grid-template-columns:repeat(3,1fr);}}
 #pray21 .p21-looks{display:flex;gap:12px;}
 #pray21 .p21-looks button{width:52px;height:52px;border:3px solid #fff;box-shadow:0 0 0 2px #d6d7da;cursor:pointer;}
 #pray21 .p21-looks button.on{box-shadow:0 0 0 3px var(--gunmetal);}
@@ -256,6 +262,54 @@ p+p{margin-top:16px;}
 #pray21 .p21-save{margin-top:20px;}
 #pray21 .p21-how{font-size:13.5px;line-height:1.5;opacity:.75;margin-top:14px;text-align:left;}
 #pray21 .p21-mk .p21-wise{margin-top:16px;font-size:14.5px;}
+#pray21 section{position:relative;overflow:hidden;}
+#pray21 .p21-todaysec{padding-top:90px;padding-bottom:90px;}
+#pray21 .p21-wm{position:absolute;left:-40px;top:50%;transform:translateY(-50%);font-family:'RBCHead',sans-serif;font-weight:800;font-size:clamp(380px,48vw,720px);line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.09);pointer-events:none;user-select:none;}
+#pray21 .p21-str{position:absolute;right:0;top:70px;width:22%;}
+#pray21 .p21-str span:nth-child(2){background:var(--robin);}#pray21 .p21-str span:nth-child(4){background:#fff;opacity:.25;}
+#pray21 .p21-todaysec .p21-wrap{position:relative;}
+#pray21 .p21-todaysec .p21-card{color:var(--gunmetal);box-shadow:0 30px 70px rgba(0,0,0,.35);}
+#pray21 .p21-todaysec .p21-card p{color:inherit;}
+#pray21 .p21-note2{display:grid;grid-template-columns:5fr 6fr;gap:60px;align-items:center;}
+#pray21 .p21-ph{position:relative;}
+#pray21 .p21-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+#pray21 .p21-ph:before{content:'';position:absolute;left:-22px;top:-22px;width:55%;height:55%;background:var(--crimson);z-index:-1;}
+#pray21 .p21-ph:after{content:'';position:absolute;right:-22px;bottom:-22px;width:40%;height:40%;background:var(--robin);z-index:-1;}
+#pray21 .p21-phtag{position:absolute;left:0;bottom:28px;background:var(--gunmetal);color:#fff;font-family:'RBCHead',sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;}
+#pray21 .p21-notesec .wrap{position:relative;z-index:1;}
+#pray21 .p21-qband{padding-top:70px;padding-bottom:70px;}
+#pray21 .p21-qband .p21-quotes{margin-top:0;gap:50px;}
+#pray21 .p21-qband .p21-quotes blockquote{font-size:clamp(30px,3.4vw,46px);border-left:0;padding:0;position:relative;color:#fff;}
+#pray21 .p21-qband .p21-quotes blockquote:before{content:'\201C';display:block;font-size:120px;line-height:.7;height:52px;color:var(--gunmetal);opacity:.5;}
+#pray21 .p21-qband .p21-quotes cite{color:#fff;opacity:.85;font-size:17px;margin-top:16px;}
+#pray21 .p21-qband .p21-quotes cite:before{content:'';display:inline-block;width:34px;height:4px;background:var(--robin);vertical-align:middle;margin-right:12px;}
+#pray21 .p21-makesec .wrap{position:relative;}
+#pray21 .p21-wm2{position:absolute;right:-30px;top:20px;font-family:'RBCHead',sans-serif;font-weight:800;font-size:clamp(200px,24vw,380px);line-height:.85;color:transparent;-webkit-text-stroke:3px rgba(211,32,71,.12);pointer-events:none;user-select:none;}
+#pray21 .p21-makesec .p21-st{box-shadow:0 10px 30px rgba(43,46,51,.06);border-left:6px solid var(--crimson);}
+#pray21 .p21-makesec .p21-st:nth-child(2){border-left-color:var(--robin);}
+#pray21 .p21-makesec .p21-st:nth-child(3){border-left-color:var(--gunmetal);}
+#pray21 .p21-makesec .p21-st:nth-child(5){border-left-color:var(--robin);}
+#pray21 .p21-howsec .p21-steps{grid-template-columns:repeat(4,1fr);gap:20px;max-width:none;}
+#pray21 .p21-howsec .p21-steps li{padding:30px 26px 32px;background:rgba(255,255,255,.06);border-top:6px solid var(--crimson);font-size:17px;}
+#pray21 .p21-howsec .p21-steps li:nth-child(2){border-top-color:var(--robin);}#pray21 .p21-howsec .p21-steps li:nth-child(3){border-top-color:#fff;}#pray21 .p21-howsec .p21-steps li:nth-child(4){border-top-color:var(--robin);}
+#pray21 .p21-howsec .p21-steps li:before{position:static;display:block;font-size:72px;color:transparent;-webkit-text-stroke:2px var(--robin);margin-bottom:14px;}
+#pray21 .p21-howsec .p21-steps b{display:block;font-family:'RBCHead',sans-serif;font-size:32px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px;}
+#pray21 .p21-howsec .p21-steps span{color:rgba(255,255,255,.85);line-height:1.5;}
+@media(max-width:900px){#pray21 .p21-howsec .p21-steps{grid-template-columns:1fr 1fr;}#pray21 .p21-note2{grid-template-columns:1fr;gap:50px;}#pray21 .p21-ph{max-width:420px;margin:0 22px;}#pray21 .p21-qband .p21-quotes{grid-template-columns:1fr;gap:34px;}}
+@media(max-width:560px){#pray21 .p21-howsec .p21-steps{grid-template-columns:1fr;}#pray21 .p21-str{display:none;}}
+#pray21 .p21-weeks{display:none;}
+#pray21 .p21-grid{margin-top:34px;}
+#pray21 .p21-cell{background:var(--soft);border-top:5px solid var(--crimson);}
+#pray21 .p21-cell:nth-child(n+8){border-top-color:var(--robin);}
+#pray21 .p21-cell:nth-child(n+15){border-top-color:var(--gunmetal);}
+#pray21 .p21-cell.sun{border-left:0;border-right:0;border-bottom:0;background:var(--gunmetal);color:#fff;}
+#pray21 .p21-cell.sun .n{color:var(--robin);}
+#pray21 .p21-cell.now,#pray21 .p21-cell.sun.now{background:var(--crimson);border-top-color:var(--gunmetal);color:#fff;opacity:1;}#pray21 .p21-cell.now .n{color:#fff;}
+#pray21 .p21-cell:hover{border-color:var(--gunmetal);transform:translateY(-3px);}
+#pray21 .p21-cell{transition:transform .2s ease,border-color .2s ease;}
+#pray21 .p21-ctasec{padding-top:110px;padding-bottom:110px;}
+#pray21 .p21-ctabg{position:absolute;inset:0;background:url('img/p21_bible.jpg') center 40%/cover;filter:grayscale(1);opacity:.22;}
+#pray21 .p21-ctasec .wrap{position:relative;}
 @media(max-width:900px){#pray21 .p21-mk{grid-template-columns:1fr;}#pray21 .p21-prev{position:static;}}
 @media(max-width:560px){#pray21 .p21-mk .p21-fasts{grid-template-columns:1fr;}#pray21 .p21-names{grid-template-columns:1fr;}#pray21 .p21-st{padding:20px 18px;}}
 #pray21 .p21-steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;max-width:900px;}
@@ -5238,25 +5292,34 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     <div class="wrap"><div class="eyebrow">January 4 to 24, 2027</div><h1><span class="ol w">21 Days of</span><br>Prayer &amp; Fasting</h1><p>Let's begin 2027 praying together as a whole church. Every day has its own prayer focus and Scripture to guide you.</p>
       <div class="btnrow"><a class="btn btn-white" href="#p21-today" onclick="document.getElementById('p21-today').scrollIntoView({behavior:'smooth'});return false"><span>Today's Prayer Focus</span></a><a class="btn btn-outw" href="#p21-cal" onclick="document.getElementById('p21-cal').scrollIntoView({behavior:'smooth'});return false"><span>See All 21 Days</span></a></div></div></div>
 
-  <section class="softbg" id="p21-today">
+  <section class="darkbg p21-todaysec" id="p21-today">
+    <div class="p21-wm" aria-hidden="true">21</div><div class="stripes p21-str" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="wrap p21-wrap">
       <div class="p21-card" aria-live="polite"><div class="p21-load">Loading today's prayer focus...</div></div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap p21-letter">
+  <section class="p21-notesec">
+    <div class="wrap p21-note2">
+      <div class="p21-ph"><img loading="lazy" src="img/p21_hands.jpg" alt="Hands folded in prayer"><div class="p21-phtag">Seek Him First</div></div>
+      <div class="p21-letter">
       <div class="eyebrow">A Note From Pastor Duston</div>
       <p class="lead mt">Church family, Charles Spurgeon once said, "Prayer is the grandest power in the entire universe." I want us to begin 2027 praying as a whole church. For 21 days, I am asking you to set aside something from your daily life to give yourself more fully to seeking God. Let's ask Him to deepen our love for Christ, strengthen our church, and do in us and through us what only He can do.</p>
       <p class="p21-sig">In Christ's love,<br><b>Pastor Duston Moore</b></p>
-      <div class="p21-quotes">
+      </div>
+    </div>
+  </section>
+
+  <section class="redbg p21-qband">
+    <div class="wrap"><div class="p21-quotes">
         <blockquote>"This kind goeth not out but by prayer and fasting."<cite>Matthew 17:21</cite></blockquote>
         <blockquote>"Continue in prayer, and watch in the same with thanksgiving."<cite>Colossians 4:2</cite></blockquote>
       </div>
     </div>
   </section>
 
-  <section class="softbg" id="p21-make">
+  <section class="softbg p21-makesec" id="p21-make">
+    <div class="p21-wm2" aria-hidden="true">PRAY</div>
     <div class="wrap">
       <div class="eyebrow">Pick Your Fast</div>
       <h2>Make Your Phone Reminder</h2>
@@ -5281,8 +5344,11 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
           <div class="p21-st"><div class="p21-sn"><b>3</b> Pick a verse</div>
             <div class="p21-opts" data-mkg="v"><button type="button" data-v="0">Matthew 17:21</button><button type="button" data-v="1">Colossians 4:2</button><button type="button" data-v="2">Matthew 6:33</button></div>
           </div>
-          <div class="p21-st"><div class="p21-sn"><b>4</b> Pick a look</div>
-            <div class="p21-looks" data-mkg="s"><button type="button" data-s="0" aria-label="Crimson" style="background:#D32047"></button><button type="button" data-s="1" aria-label="Charcoal" style="background:#2B2E33"></button><button type="button" data-s="2" aria-label="Teal" style="background:#23C5C9"></button><button type="button" data-s="3" aria-label="Light" style="background:#F1F1F1"></button></div>
+          <div class="p21-st"><div class="p21-sn"><b>4</b> Pick a design</div>
+            <div class="p21-designs" data-mkg="d"><button type="button" data-d="0"><canvas width="117" height="253"></canvas><span>Praying Hands</span></button><button type="button" data-d="1"><canvas width="117" height="253"></canvas><span>Open Bible</span></button><button type="button" data-d="2"><canvas width="117" height="253"></canvas><span>Big 21</span></button><button type="button" data-d="3"><canvas width="117" height="253"></canvas><span>Stripes</span></button><button type="button" data-d="4"><canvas width="117" height="253"></canvas><span>21-Day Tracker</span></button><button type="button" data-d="5"><canvas width="117" height="253"></canvas><span>Arch</span></button></div>
+          </div>
+          <div class="p21-st"><div class="p21-sn"><b>5</b> Pick your colors</div>
+            <div class="p21-looks" data-mkg="s"><button type="button" data-s="0" aria-label="Crimson" style="background:#D32047"></button><button type="button" data-s="1" aria-label="Charcoal" style="background:#2B2E33"></button><button type="button" data-s="2" aria-label="Teal" style="background:#23C5C9"></button><button type="button" data-s="3" aria-label="Cream" style="background:#F4F1EC"></button></div>
           </div>
         </div>
         <div class="p21-prev">
@@ -5294,29 +5360,30 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
     </div>
   </section>
 
-  <section>
+  <section class="darkbg p21-howsec">
     <div class="wrap">
       <div class="eyebrow">Your 15 Minutes a Day</div>
       <h2>How to Pray Each Day</h2>
       <ol class="p21-steps mt">
-        <li><b>Read</b> the day's Scripture slowly and thoughtfully.</li>
-        <li><b>Reflect</b> on what God is teaching you through His Word.</li>
-        <li><b>Pray</b> through the day's prayer points, using specific names.</li>
-        <li><b>Write</b> down what God is teaching you and what you are praying for.</li>
+        <li><b>Read</b><span>Read the day's Scripture slowly and thoughtfully.</span></li>
+        <li><b>Reflect</b><span>Think about what God is teaching you through His Word.</span></li>
+        <li><b>Pray</b><span>Pray through the day's prayer points, using specific names.</span></li>
+        <li><b>Write</b><span>Write down what God is teaching you and what you are praying for.</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="softbg" id="p21-cal">
+  <section class="p21-calsec" id="p21-cal">
     <div class="wrap">
       <div class="eyebrow">January 4 to 24</div>
       <h2>Your 21-Day Prayer Calendar</h2>
       <p class="lead mt">Tap any day to see its prayer points and Scripture.</p>
-      <div class="p21-grid mt"></div>
+      <div class="p21-weeks mt"><span>Week 1</span><span>Week 2</span><span>Week 3</span></div><div class="p21-grid"></div>
     </div>
   </section>
 
-  <section class="darkbg">
+  <section class="darkbg p21-ctasec">
+    <div class="p21-ctabg" aria-hidden="true"></div>
     <div class="wrap p21-cta">
       <div><div class="eyebrow">Pray With Us</div><h2>How Can We Pray for You?</h2><p class="mt">Share a prayer request with our pastors and church family, and follow each day's focus on Facebook and Instagram.</p></div>
       <div class="btnrow"><a class="btn btn-red" href="#prayer" onclick="go('prayer');return false"><span>Send a Prayer Request</span></a></div>
@@ -6800,42 +6867,83 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
   var m=location.hash.match(/day-(\d+)/);if(m&&+m[1]>=1&&+m[1]<=21)card(+m[1]-1);
 })();
 
-/* 21 Days: make a phone lock screen reminder of your fast (1170 x 2532, saved on the phone, nothing sent anywhere) */
+/* 21 Days: make a phone lock screen reminder of your fast (1170 x 2532). Six designs, four color palettes. Everything is drawn on the phone; nothing is sent anywhere. */
 (function(){var root=document.getElementById('p21-make');if(!root)return;
-  var cv=root.querySelector('canvas'),ctx=cv.getContext('2d'),W=1170,H=2532;
+  var cv=root.querySelector('.p21-phone canvas'),W=1170,H=2532;
   var FAST={daniel:['Daniel Fast','Every craving is a reminder to pray.'],meal:['Meal Fast',"I'm trading a meal for time with God."],day:['Day Fast',"Sunrise to sunset, I'm seeking God."],media:['Media Fast','Put the phone down. Pray instead.'],other:['','']};
   var VS=[['Howbeit this kind goeth not out but by prayer and fasting.','Matthew 17:21'],['Continue in prayer, and watch in the same with thanksgiving.','Colossians 4:2'],['But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.','Matthew 6:33']];
-  var LOOK=[{bg:'#D32047',fg:'#FFFFFF',ac:'#FFFFFF',tk:'rgba(255,255,255,.35)'},{bg:'#2B2E33',fg:'#FFFFFF',ac:'#23C5C9',tk:'#23C5C9'},{bg:'#23C5C9',fg:'#2B2E33',ac:'#2B2E33',tk:'rgba(43,46,51,.35)'},{bg:'#F1F1F1',fg:'#2B2E33',ac:'#D32047',tk:'#23C5C9'}];
-  var S={f:'meal',o:'',n:['','',''],v:0,s:0};try{var sv=JSON.parse(localStorage.getItem('rbc_p21')||'null');if(sv)S=Object.assign(S,sv);}catch(e){}
+  /* bg: background, ink: text, acc: highlight, alt: shapes, duo: photo tint dark to light */
+  var PAL=[{bg:'#D32047',ink:'#FFFFFF',acc:'#FFFFFF',alt:'#B51A3C',sub:'#2B2E33',duo:['#3d0614','#F0546F']},
+           {bg:'#2B2E33',ink:'#FFFFFF',acc:'#23C5C9',alt:'#383C42',sub:'#D32047',duo:['#0e1012','#9aa2ad']},
+           {bg:'#23C5C9',ink:'#2B2E33',acc:'#FFFFFF',alt:'#1FB0B4',sub:'#D32047',duo:['#073b3d','#7fe3e5']},
+           {bg:'#F4F1EC',ink:'#2B2E33',acc:'#D32047',alt:'#E6E0D6',sub:'#23C5C9',duo:['#2B2E33','#f4f1ec']}];
+  var S={f:'meal',o:'',n:['','',''],v:0,s:0,d:0};try{var sv=JSON.parse(localStorage.getItem('rbc_p21')||'null');if(sv)S=Object.assign(S,sv);}catch(e){}
+  if(!(S.d>=0&&S.d<6))S.d=0;if(!(S.s>=0&&S.s<4))S.s=0;
   function keep(){try{localStorage.setItem('rbc_p21',JSON.stringify(S));}catch(e){}}
-  var crownP=null;function crown(){if(!crownP)crownP=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='img/crown_white.png';});return crownP;}
+  function img(src){var p=null;return function(){if(!p)p=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=src;});return p;};}
+  var crown=img('img/crown_white.png'),hands=img('img/p21_hands.jpg'),bible=img('img/p21_bible.jpg');
   var fontP=null;function fonts(){if(!fontP){try{fontP=Promise.all(['800 200px RBCHead','700 60px RBCHead','600 40px RBCHead','italic 400 50px RBCBody','500 50px RBCBody'].map(function(f){return document.fonts.load(f);})).catch(function(){});}catch(e){fontP=Promise.resolve();}}return fontP;}
-  function spaced(t,x,y,sp){var w=0,i;for(i=0;i<t.length;i++)w+=ctx.measureText(t[i]).width+(i<t.length-1?sp:0);var cx=x-w/2;ctx.textAlign='left';for(i=0;i<t.length;i++){ctx.fillText(t[i],cx,y);cx+=ctx.measureText(t[i]).width+sp;}ctx.textAlign='center';}
-  function wrap(t,max){var w=t.split(' '),L=[],l='';w.forEach(function(x){var tt=l?l+' '+x:x;if(ctx.measureText(tt).width>max&&l){L.push(l);l=x;}else l=tt;});if(l)L.push(l);return L;}
-  function tinted(img,c){var o=document.createElement('canvas');o.width=img.width;o.height=img.height;var g=o.getContext('2d');g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,o.width,o.height);return o;}
-  function draw(){return Promise.all([fonts(),crown()]).then(function(a){var L=LOOK[S.s]||LOOK[0],F=FAST[S.f]||FAST.meal,name=F[0],line=F[1];
-    if(S.f==='other'){var g=(S.o||'').trim();name=g?g:'My Fast';line=g?"I'm giving up "+g.toLowerCase()+' to seek God.':'Every time I miss it, I will pray.';}
-    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=L.bg;ctx.fillRect(0,0,W,H);ctx.textBaseline='alphabetic';ctx.textAlign='center';
-    /* the clock sits in the top third, so everything starts below it */
-    var y=1010;for(var i=0;i<16;i++){ctx.fillStyle=L.tk;ctx.fillRect(W/2-16*22/2+i*22,y-60,10,44);}
-    if(a[1]){var cw=120,ch=cw*a[1].height/a[1].width;ctx.drawImage(tinted(a[1],L.ac),W/2-cw/2,y+10,cw,ch);y+=ch+90;}else y+=90;
-    ctx.fillStyle=L.fg;ctx.font='600 46px RBCHead';spaced('21 DAYS OF PRAYER & FASTING',W/2,y,10);y+=150;
-    var sz=250;ctx.font='800 '+sz+'px RBCHead';var nm=name.toUpperCase();while(ctx.measureText(nm).width>W-160&&sz>90){sz-=6;ctx.font='800 '+sz+'px RBCHead';}
-    ctx.fillStyle=L.ac;ctx.fillText(nm,W/2,y+155);y+=155+100;
-    ctx.fillStyle=L.fg;ctx.font='500 64px RBCBody';wrap(line,W-120).forEach(function(l){ctx.fillText(l,W/2,y);y+=84;});y+=50;
-    var nn=S.n.map(function(x){return (x||'').trim();}).filter(Boolean);
-    if(nn.length){ctx.font='600 40px RBCHead';ctx.globalAlpha=.75;spaced('PRAYING FOR',W/2,y,9);ctx.globalAlpha=1;y+=90;ctx.font='700 76px RBCHead';ctx.fillText(nn.join('  \u00B7  ').toUpperCase(),W/2,y);y+=130;}
-    var V=VS[S.v]||VS[0];ctx.font='italic 400 56px RBCBody';var vl=wrap('\u201C'+V[0]+'\u201D',W-200);vl.forEach(function(l){ctx.fillText(l,W/2,y);y+=76;});
-    ctx.font='700 44px RBCHead';ctx.fillStyle=L.ac;spaced(V[1].toUpperCase(),W/2,y+24,7);y+=24;
-    ctx.fillStyle=L.fg;ctx.globalAlpha=.7;ctx.font='600 36px RBCHead';spaced('JAN 4 TO 24  \u00B7  RAVENSWOOD.CHURCH',W/2,Math.min(2400,Math.max(2290,y+130)),7);ctx.globalAlpha=1;});}
+  function tint(im,c){if(!im)return null;var o=document.createElement('canvas');o.width=im.width;o.height=im.height;var g=o.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,o.width,o.height);return o;}
+  var DUO={};function duo(im,key,c){if(!im)return null;var k=key+c.join();if(DUO[k])return DUO[k];var o=document.createElement('canvas');o.width=W;o.height=H;var g=o.getContext('2d');
+    g.drawImage(im,0,0,W,H);g.globalCompositeOperation='multiply';g.fillStyle=c[1];g.fillRect(0,0,W,H);g.globalCompositeOperation='screen';g.fillStyle=c[0];g.fillRect(0,0,W,H);return DUO[k]=o;}
+  function spaced(x,t,cx,y,sp){var w=0,i;for(i=0;i<t.length;i++)w+=x.measureText(t[i]).width+(i<t.length-1?sp:0);var px=cx-w/2;x.textAlign='left';for(i=0;i<t.length;i++){x.fillText(t[i],px,y);px+=x.measureText(t[i]).width+sp;}x.textAlign='center';}
+  function wrap(x,t,max){var w=t.split(' '),L=[],l='';w.forEach(function(s){var tt=l?l+' '+s:s;if(x.measureText(tt).width>max&&l){L.push(l);l=s;}else l=tt;});if(l)L.push(l);return L;}
+  function words(){var F=FAST[S.f]||FAST.meal,name=F[0],line=F[1];if(S.f==='other'){var g=(S.o||'').trim();name=g?g:'My Fast';line=g?"I'm giving up "+g.toLowerCase()+' to seek God.':'Every time I miss it, I will pray.';}
+    return {name:name.toUpperCase(),line:line,names:S.n.map(function(x){return (x||'').trim();}).filter(Boolean),v:VS[S.v]||VS[0]};}
+  /* the shared text block: label, big fast name, reminder line, names, verse. Returns the y where it ended. */
+  function block(x,P,w,y,o){o=o||{};var cx=o.cx||W/2,max=o.max||W-200,ink=o.ink||P.ink,acc=o.acc||P.acc;x.textBaseline='alphabetic';x.textAlign='center';
+    if(!o.noLabel){x.fillStyle=ink;x.font='600 44px RBCHead';spaced(x,o.label||'21 DAYS OF PRAYER & FASTING',cx,y,10);y+=150;}
+    var sz=o.big||250;x.font='800 '+sz+'px RBCHead';while(x.measureText(w.name).width>max&&sz>90){sz-=6;x.font='800 '+sz+'px RBCHead';}
+    x.fillStyle=acc;x.fillText(w.name,cx,y+(o.big||250)*.62);y+=(o.big||250)*.62+96;
+    x.fillStyle=ink;x.font='500 62px RBCBody';wrap(x,w.line,max).forEach(function(l){x.fillText(l,cx,y);y+=82;});y+=46;
+    if(w.names.length){x.font='600 40px RBCHead';x.globalAlpha=.75;spaced(x,'PRAYING FOR',cx,y,9);x.globalAlpha=1;y+=88;x.font='700 74px RBCHead';x.fillText(w.names.join('  \u00B7  ').toUpperCase(),cx,y);y+=128;}
+    if(!o.noVerse){x.font='italic 400 54px RBCBody';wrap(x,'\u201C'+w.v[0]+'\u201D',max-40).forEach(function(l){x.fillText(l,cx,y);y+=74;});
+      x.font='700 42px RBCHead';x.fillStyle=acc;spaced(x,w.v[1].toUpperCase(),cx,y+22,7);y+=22;}
+    return y;}
+  function foot(x,ink,y){x.fillStyle=ink;x.globalAlpha=.72;x.font='600 36px RBCHead';spaced(x,'JAN 4 TO 24  \u00B7  RAVENSWOOD.CHURCH',W/2,y||2300,7);x.globalAlpha=1;}
+  function crownAt(x,A,c,cx,y,w){if(!A.crown)return 0;var h=w*A.crown.height/A.crown.width;x.drawImage(tint(A.crown,c),cx-w/2,y,w,h);return h;}
+  function measure(P,w,o){var c=document.createElement('canvas');c.width=W;c.height=H;return block(c.getContext('2d'),P,w,0,o);}
+  var D=[
+    /* 0 Praying Hands: tinted photo, text sits low over a fade */
+    function(x,P,w,A){x.drawImage(duo(A.hands,'h',P.duo)||tint(A.crown,P.bg),0,0,W,H);var g=x.createLinearGradient(0,1050,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.38,P.duo[0]+'cc');g.addColorStop(1,P.duo[0]);x.fillStyle=g;x.fillRect(0,1050,W,H-1050);
+      var lt={ink:'#FFFFFF',acc:P===PAL[3]?'#FFFFFF':P.acc===P.ink?'#FFFFFF':P.acc};var h=measure(P,w,lt);var y=Math.max(1260,2200-h);block(x,P,w,y,lt);foot(x,'#FFFFFF',2330);},
+    /* 1 Open Bible: photo on top, a slanted color panel below holds the words */
+    function(x,P,w,A){x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.drawImage(duo(A.bible,'b',P.duo)||tint(A.crown,P.bg),0,-1150,W,H);
+      x.fillStyle=P.bg;x.beginPath();x.moveTo(0,1240);x.lineTo(W,1110);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fill();
+      x.fillStyle=P.sub;x.beginPath();x.moveTo(0,1240);x.lineTo(W,1110);x.lineTo(W,1128);x.lineTo(0,1258);x.closePath();x.fill();
+      block(x,P,w,1420,{});foot(x,P.ink,2330);},
+    /* 2 Big 21: a giant outlined 21 behind the words */
+    function(x,P,w,A){x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.save();x.font='800 1250px RBCHead';x.textAlign='center';x.lineWidth=8;x.strokeStyle=P.ink;x.globalAlpha=.22;x.strokeText('21',W/2+20,2760);x.globalAlpha=.08;x.fillStyle=P.ink;x.fillText('21',W/2+20,2760);x.restore();
+      var y=960;y+=crownAt(x,A,P.acc,W/2,y,110)+90;block(x,P,w,y,{});foot(x,P.ink,2420);},
+    /* 3 Stripes: the church's slanted stripes run across the top and bottom */
+    function(x,P,w,A){x.fillStyle=P.bg;x.fillRect(0,0,W,H);var cols=[P.sub,P.acc===P.bg?P.ink:P.acc,P.alt,P.ink,P.sub];
+      function band(y0,dir){for(var i=0;i<5;i++){x.fillStyle=cols[i];x.globalAlpha=i===3?.18:1;var yy=y0+i*46;x.beginPath();x.moveTo(-40,yy+dir*70);x.lineTo(W+40,yy-dir*70);x.lineTo(W+40,yy-dir*70+28);x.lineTo(-40,yy+dir*70+28);x.closePath();x.fill();}x.globalAlpha=1;}
+      band(720,1);band(2400,1);var y=1130;block(x,P,w,y,{});foot(x,P.ink,2300);},
+    /* 4 21-Day Tracker: 21 boxes to picture each day of the fast */
+    function(x,P,w,A){x.fillStyle=P.bg;x.fillRect(0,0,W,H);var y=960;x.textBaseline='alphabetic';x.textAlign='center';
+      x.fillStyle=P.ink;x.font='600 44px RBCHead';spaced(x,'21 DAYS OF PRAYER & FASTING',W/2,y,10);y+=60;
+      var bw=118,gap=22,cols=7,gx=(W-(cols*bw+(cols-1)*gap))/2;for(var i=0;i<21;i++){var cx=gx+(i%7)*(bw+gap),cy=y+Math.floor(i/7)*(bw+gap);x.strokeStyle=P.ink;x.globalAlpha=.55;x.lineWidth=4;x.strokeRect(cx,cy,bw,bw);x.globalAlpha=1;
+        x.fillStyle=P.acc;x.font='700 48px RBCHead';x.fillText(String(i+1),cx+bw/2,cy+bw/2+17);}
+      y+=3*bw+2*gap+150;block(x,P,w,y,{noLabel:1,big:220});foot(x,P.ink,2330);},
+    /* 5 Arch: a window shaped panel with soft rays behind it */
+    function(x,P,w,A){x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.save();x.translate(W/2,1500);x.strokeStyle=P.ink;x.globalAlpha=.08;x.lineWidth=14;for(var r=0;r<36;r++){x.rotate(Math.PI/18);x.beginPath();x.moveTo(0,0);x.lineTo(0,-1900);x.stroke();}x.restore();
+      var ax=110,aw=W-220,top=880,bot=2420,rad=aw/2;x.fillStyle=P.alt;x.beginPath();x.moveTo(ax,bot);x.lineTo(ax,top+rad);x.arc(W/2,top+rad,rad,Math.PI,0);x.lineTo(ax+aw,bot);x.closePath();x.fill();
+      x.strokeStyle=P.acc;x.lineWidth=6;x.beginPath();x.moveTo(ax+26,bot-26);x.lineTo(ax+26,top+rad);x.arc(W/2,top+rad,rad-26,Math.PI,0);x.lineTo(ax+aw-26,bot-26);x.closePath();x.stroke();
+      var y=top+150;y+=crownAt(x,A,P.acc,W/2,y,100)+80;block(x,P,w,y,{max:aw-160});foot(x,P.ink,2340);}
+  ];
+  function render(c,d,s){var x=c.getContext('2d'),k=c.width/W;return Promise.all([fonts(),crown(),hands(),bible()]).then(function(a){var A={crown:a[1],hands:a[2],bible:a[3]};
+    x.setTransform(k,0,0,k,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';D[d](x,PAL[s],words(),A);x.setTransform(1,0,0,1,0,0);});}
+  var thumbs=root.querySelectorAll('.p21-designs canvas'),tT=null;
+  function draw(){var p=render(cv,S.d,S.s);clearTimeout(tT);tT=setTimeout(function(){thumbs.forEach(function(t,i){render(t,i,S.s);});},120);return p;}
   function ui(){root.querySelectorAll('.p21-f').forEach(function(b){var on=b.getAttribute('data-f')===S.f;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
     root.querySelector('.p21-other').hidden=S.f!=='other';root.querySelector('[data-mk="other"]').value=S.o;
     ['n1','n2','n3'].forEach(function(k,i){root.querySelector('[data-mk="'+k+'"]').value=S.n[i]||'';});
     root.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===S.v);});
+    root.querySelectorAll('[data-d]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-d')===S.d);});
     root.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===S.s);});}
-  root.addEventListener('click',function(e){var b=e.target.closest('[data-f],[data-v],[data-s]');if(!b)return;
+  root.addEventListener('click',function(e){var b=e.target.closest('[data-f],[data-v],[data-s],[data-d]');if(!b)return;
     if(b.hasAttribute('data-f')){S.f=b.getAttribute('data-f');if(S.f==='other')setTimeout(function(){root.querySelector('[data-mk="other"]').focus();},30);}
-    else if(b.hasAttribute('data-v'))S.v=+b.getAttribute('data-v');else S.s=+b.getAttribute('data-s');keep();ui();draw();});
+    else if(b.hasAttribute('data-v'))S.v=+b.getAttribute('data-v');else if(b.hasAttribute('data-d'))S.d=+b.getAttribute('data-d');else S.s=+b.getAttribute('data-s');keep();ui();draw();});
   root.addEventListener('input',function(e){var k=e.target.getAttribute('data-mk');if(!k)return;if(k==='other')S.o=e.target.value;else S.n[+k.slice(1)-1]=e.target.value;keep();draw();});
   root.querySelector('.p21-save').addEventListener('click',function(){draw().then(function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'ravenswood-21-days-lock-screen.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'21 Days of Prayer & Fasting'}).catch(function(){});
