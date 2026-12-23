@@ -254,6 +254,25 @@ p+p{margin-top:16px;}
 #pray21 .p21-tropts button{padding:8px 14px;font-size:15px;}
 #pray21 .p21-trnote{margin:12px 0 0;font-size:14.5px;line-height:1.5;opacity:.8;}
 #pray21 .p21-trnote[hidden]{display:none;}
+#pray21 .p21-mfin,#pray21 .p21-zoom,#pray21 .p21-mtip{display:none;}
+#pray21 .p21-phone{cursor:zoom-in;position:relative;}
+#pray21 .p21-full{position:fixed;inset:0;z-index:10060;background:rgba(20,22,26,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;}
+#pray21 .p21-full img{max-height:calc(100vh - 150px);max-width:100%;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+#pray21 .p21-full .row{display:flex;gap:12px;align-items:center;}
+#pray21 .p21-x{background:none;border:2px solid #fff;color:#fff;font-family:'RBCHead',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;cursor:pointer;}
+@media(max-width:900px){
+#pray21 .p21-mk{display:flex;flex-direction:column;gap:0;}
+#pray21 .p21-mk .p21-prev{order:-1;align-self:stretch;position:sticky;top:var(--p21top,64px);z-index:20;display:grid;grid-template-columns:92px 1fr;gap:4px 16px;align-items:center;text-align:left;background:var(--soft);margin:0 -20px 14px;padding:10px 20px 12px;box-shadow:0 10px 14px -12px rgba(0,0,0,.35);}
+#pray21 .p21-mk .p21-phone{grid-row:1/3;max-width:92px;width:92px;border-radius:14px;padding:4px;margin:0;box-shadow:0 8px 18px rgba(0,0,0,.25);}
+#pray21 .p21-phone canvas{border-radius:11px;}
+#pray21 .p21-zoom{display:block;position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-family:'RBCHead',sans-serif;font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);border-radius:0 0 11px 11px;padding:3px 0;}
+#pray21 .p21-mk .p21-mtip{display:block;text-align:left;font-family:'RBCHead',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;align-self:end;}
+#pray21 .p21-prev .p21-save{margin-top:0;align-self:start;justify-self:start;padding:12px 18px;font-size:14px;}
+#pray21 .p21-prev .p21-how{display:none;}
+#pray21 .p21-mfin{display:block;}
+#pray21 .p21-mfin .p21-how{display:block;margin-top:14px;font-size:14px;}
+#pray21 .p21-designs{grid-template-columns:repeat(3,1fr);}
+}
 #pray21 .p21-designs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
 #pray21 .p21-designs button{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;}
 #pray21 .p21-designs canvas{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 2px #d6d7da;transition:box-shadow .2s ease;}
@@ -263,13 +282,13 @@ p+p{margin-top:16px;}
 #pray21 .p21-looks{display:flex;gap:12px;}
 #pray21 .p21-looks button{width:52px;height:52px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6d7da;cursor:pointer;}
 #pray21 .p21-looks button.on{box-shadow:0 0 0 3px var(--gunmetal);}
-#pray21 .p21-prev{position:sticky;top:110px;text-align:center;}
+#pray21 .p21-prev{position:sticky;top:calc(var(--p21top,90px) + 20px);text-align:center;}
 #pray21 .p21-phone{background:#111;border-radius:38px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:300px;margin:0 auto;}
 #pray21 .p21-phone canvas{display:block;width:100%;height:auto;border-radius:30px;}
 #pray21 .p21-save{margin-top:20px;}
 #pray21 .p21-how{font-size:13.5px;line-height:1.5;opacity:.75;margin-top:14px;text-align:left;}
 #pray21 .p21-mk .p21-wise{margin-top:16px;font-size:14.5px;}
-#pray21 section{position:relative;overflow:hidden;}
+#pray21 section{position:relative;overflow-x:hidden;overflow-x:clip;overflow-y:visible;}
 #pray21 .p21-todaysec{padding-top:90px;padding-bottom:90px;}
 #pray21 .p21-wm{position:absolute;left:-40px;top:50%;transform:translateY(-50%);font-family:'RBCHead',sans-serif;font-weight:800;font-size:clamp(380px,48vw,720px);line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.09);pointer-events:none;user-select:none;}
 #pray21 .p21-str{position:absolute;right:0;top:70px;width:22%;}
@@ -317,7 +336,7 @@ p+p{margin-top:16px;}
 #pray21 .p21-ctasec{padding-top:110px;padding-bottom:110px;}
 #pray21 .p21-ctabg{position:absolute;inset:0;background:url('img/p21_bible.jpg') center 40%/cover;filter:grayscale(1);opacity:.22;}
 #pray21 .p21-ctasec .wrap{position:relative;}
-@media(max-width:900px){#pray21 .p21-mk{grid-template-columns:1fr;}#pray21 .p21-prev{position:static;}}
+
 @media(max-width:560px){#pray21 .p21-mk .p21-fasts{grid-template-columns:1fr;}#pray21 .p21-names{grid-template-columns:1fr;}#pray21 .p21-st{padding:20px 18px;}}
 #pray21 .p21-steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;max-width:900px;}
 #pray21 .p21-steps li{counter-increment:s;position:relative;padding-left:52px;font-size:18px;line-height:1.5;}
@@ -5359,9 +5378,10 @@ html.rbc-lock-sv,html.rbc-lock-sv body{overflow:hidden;}
           <div class="p21-st"><div class="p21-sn"><b>5</b> Pick your colors</div>
             <div class="p21-looks" data-mkg="s"><button type="button" data-s="0" aria-label="Crimson" title="Crimson" style="background:linear-gradient(135deg,#2A0710,#F07A92)"></button><button type="button" data-s="1" aria-label="Charcoal" title="Charcoal" style="background:linear-gradient(135deg,#121315,#D8D9DB)"></button><button type="button" data-s="2" aria-label="Teal" title="Teal" style="background:linear-gradient(135deg,#052B2D,#8CE6E8)"></button><button type="button" data-s="3" aria-label="Light" title="Light" style="background:linear-gradient(135deg,#2B2E33,#F4F1EC)"></button></div>
           </div>
+        <div class="p21-st p21-mfin"><div class="p21-sn"><b>6</b> Save it to your phone</div><button type="button" class="btn btn-red p21-save2"><span>Save to Photos</span></button><p class="p21-how p21-how2"><b>iPhone:</b> save it, then go to Settings, Wallpaper, Add New Wallpaper, and choose it from Photos.<br><b>Android:</b> save it, then press and hold your home screen and choose Wallpaper.</p></div>
         </div>
         <div class="p21-prev">
-          <div class="p21-phone"><canvas width="1170" height="2532" aria-label="Your lock screen preview"></canvas></div>
+          <div class="p21-phone" role="button" tabindex="0" aria-label="View your lock screen full size"><canvas width="1170" height="2532" aria-label="Your lock screen preview"></canvas><span class="p21-zoom">Tap to view</span></div><div class="p21-mtip">Your lock screen</div>
           <button type="button" class="btn btn-red p21-save"><span>Save to Photos</span></button>
           <p class="p21-how"><b>iPhone:</b> save it, then go to Settings, Wallpaper, Add New Wallpaper, and choose it from Photos.<br><b>Android:</b> save it, then press and hold your home screen and choose Wallpaper.</p>
         </div>
@@ -6991,9 +7011,17 @@ v.innerHTML='';v.appendChild(f);v.classList.remove('vf');try{f.focus();}catch(x)
     if(b.hasAttribute('data-f')){S.f=b.getAttribute('data-f');if(S.f==='other')setTimeout(function(){root.querySelector('[data-mk="other"]').focus();},30);}
     else if(b.hasAttribute('data-v'))S.v=+b.getAttribute('data-v');else if(b.hasAttribute('data-d'))S.d=+b.getAttribute('data-d');else if(b.hasAttribute('data-t'))S.t=b.getAttribute('data-t');else S.s=+b.getAttribute('data-s');keep();ui();draw();});
   root.addEventListener('input',function(e){var k=e.target.getAttribute('data-mk');if(!k)return;if(k==='other')S.o=e.target.value;else S.n[+k.slice(1)-1]=e.target.value;keep();draw();});
-  root.querySelector('.p21-save').addEventListener('click',function(){draw().then(function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'ravenswood-21-days-lock-screen.png',{type:'image/png'});
+  function hdrTop(){var h=document.querySelector('header');var b=document.getElementById('wpadminbar');var t=(h?h.getBoundingClientRect().height:0)+(b&&getComputedStyle(b).position==='fixed'?b.offsetHeight:0);root.style.setProperty('--p21top',Math.round(t)+'px');}
+  hdrTop();window.addEventListener('resize',hdrTop);
+  function full(){draw().then(function(){var o=document.createElement('div');o.className='p21-full';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your lock screen');
+    o.innerHTML='<img alt="Your lock screen" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="row"><button type="button" class="btn btn-red"><span>Save to Photos</span></button><button type="button" class="p21-x"><span>Close</span></button></div>';
+    var close=function(){o.remove();document.removeEventListener('keydown',esc);},esc=function(e){if(e.key==='Escape')close();};
+    o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.p21-x'))close();});o.querySelector('.btn-red').addEventListener('click',save);document.addEventListener('keydown',esc);root.appendChild(o);o.querySelector('.p21-x').focus();});}
+  var ph=root.querySelector('.p21-phone');ph.addEventListener('click',full);ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();full();}});
+  function save(){draw().then(function(){cv.toBlob(function(b){if(!b)return;var f=new File([b],'ravenswood-21-days-lock-screen.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'21 Days of Prayer & Fasting'}).catch(function(){});
-    else{var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}},'image/png');});});
+    else{var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}},'image/png');});}
+  root.querySelector('.p21-save').addEventListener('click',save);root.querySelector('.p21-save2').addEventListener('click',save);
   ui();draw();
 })();
 </script>
