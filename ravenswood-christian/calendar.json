@@ -301,21 +301,6 @@
    "alt": null
   },
   {
-   "t": "Teacher Appreciation Week",
-   "start": "2027-05-03",
-   "d": "2027-05-07",
-   "until": "2027-05-07T23:59:59-05:00",
-   "lab": "May 3 to May 7",
-   "long": "Monday, May 3 through Friday, May 7",
-   "cat": "events",
-   "who": "School Events",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Spring Testing Days: Early Dismissal at 1:00 PM Monday & Tuesday) NO AFTERCARE",
    "start": "2027-05-03",
    "d": "2027-05-04",
@@ -324,6 +309,21 @@
    "long": "Monday, May 3 through Tuesday, May 4",
    "cat": "academics",
    "who": "Academics",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Teacher Appreciation Week",
+   "start": "2027-05-03",
+   "d": "2027-05-07",
+   "until": "2027-05-07T23:59:59-05:00",
+   "lab": "May 3 to May 7",
+   "long": "Monday, May 3 through Friday, May 7",
+   "cat": "events",
+   "who": "School Events",
    "about": "",
    "desc": "",
    "loc": "",
@@ -361,10 +361,10 @@
    "alt": null
   },
   {
-   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
+   "t": "End of the Year Celebration at 11:30 AM",
    "start": "2027-05-28",
    "d": "2027-05-28",
-   "until": "2027-05-28T10:30:00-05:00",
+   "until": "2027-05-28T12:00:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
@@ -376,10 +376,10 @@
    "alt": null
   },
   {
-   "t": "End of the Year Celebration at 11:30 AM",
+   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
    "start": "2027-05-28",
    "d": "2027-05-28",
-   "until": "2027-05-28T12:00:00-05:00",
+   "until": "2027-05-28T10:30:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
