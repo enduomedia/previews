@@ -301,21 +301,6 @@
    "alt": null
   },
   {
-   "t": "Spring Testing Days: Early Dismissal at 1:00 PM Monday & Tuesday) NO AFTERCARE",
-   "start": "2027-05-03",
-   "d": "2027-05-04",
-   "until": "2027-05-04T23:59:59-05:00",
-   "lab": "May 3 to May 4",
-   "long": "Monday, May 3 through Tuesday, May 4",
-   "cat": "academics",
-   "who": "Academics",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Teacher Appreciation Week",
    "start": "2027-05-03",
    "d": "2027-05-07",
@@ -324,6 +309,21 @@
    "long": "Monday, May 3 through Friday, May 7",
    "cat": "events",
    "who": "School Events",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Spring Testing Days: Early Dismissal at 1:00 PM Monday & Tuesday) NO AFTERCARE",
+   "start": "2027-05-03",
+   "d": "2027-05-04",
+   "until": "2027-05-04T23:59:59-05:00",
+   "lab": "May 3 to May 4",
+   "long": "Monday, May 3 through Tuesday, May 4",
+   "cat": "academics",
+   "who": "Academics",
    "about": "",
    "desc": "",
    "loc": "",
