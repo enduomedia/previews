@@ -361,10 +361,10 @@
    "alt": null
   },
   {
-   "t": "End of the Year Celebration at 11:30 AM",
+   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
    "start": "2027-05-28",
    "d": "2027-05-28",
-   "until": "2027-05-28T12:00:00-05:00",
+   "until": "2027-05-28T10:30:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
@@ -376,10 +376,10 @@
    "alt": null
   },
   {
-   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
+   "t": "End of the Year Celebration at 11:30 AM",
    "start": "2027-05-28",
    "d": "2027-05-28",
-   "until": "2027-05-28T10:30:00-05:00",
+   "until": "2027-05-28T12:00:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
