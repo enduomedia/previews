@@ -16,21 +16,6 @@
    "alt": "Christmas Vacation (School Closed) graphic"
   },
   {
-   "t": "Merry Christmas from RCS!",
-   "start": "2026-12-25",
-   "d": "2026-12-25",
-   "until": "2026-12-25T23:59:59-06:00",
-   "lab": "Fri, Dec 25",
-   "long": "Friday, December 25",
-   "cat": "school",
-   "who": "Whole School",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "New Year's Day",
    "start": "2027-01-01",
    "d": "2027-01-01",
@@ -361,6 +346,21 @@
    "alt": null
   },
   {
+   "t": "Last Day of School for 2026-2027 School Year",
+   "start": "2027-05-28",
+   "d": "2027-05-28",
+   "until": "2027-05-28T23:59:59-05:00",
+   "lab": "Fri, May 28",
+   "long": "Friday, May 28",
+   "cat": "school",
+   "who": "Whole School",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "RCS Graduation & Awards Ceremony @10:00 AM",
    "start": "2027-05-28",
    "d": "2027-05-28",
@@ -384,21 +384,6 @@
    "long": "Friday, May 28",
    "cat": "events",
    "who": "School Events",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Last Day of School for 2026-2027 School Year",
-   "start": "2027-05-28",
-   "d": "2027-05-28",
-   "until": "2027-05-28T23:59:59-05:00",
-   "lab": "Fri, May 28",
-   "long": "Friday, May 28",
-   "cat": "school",
-   "who": "Whole School",
    "about": "",
    "desc": "",
    "loc": "",
