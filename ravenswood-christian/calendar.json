@@ -346,6 +346,21 @@
    "alt": null
   },
   {
+   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
+   "start": "2027-05-28",
+   "d": "2027-05-28",
+   "until": "2027-05-28T10:30:00-05:00",
+   "lab": "Fri, May 28",
+   "long": "Friday, May 28",
+   "cat": "events",
+   "who": "School Events",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Last Day of School for 2026-2027 School Year",
    "start": "2027-05-28",
    "d": "2027-05-28",
@@ -365,21 +380,6 @@
    "start": "2027-05-28",
    "d": "2027-05-28",
    "until": "2027-05-28T12:00:00-05:00",
-   "lab": "Fri, May 28",
-   "long": "Friday, May 28",
-   "cat": "events",
-   "who": "School Events",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "RCS Graduation & Awards Ceremony @10:00 AM",
-   "start": "2027-05-28",
-   "d": "2027-05-28",
-   "until": "2027-05-28T10:30:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
