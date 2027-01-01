@@ -1,6 +1,23 @@
 {
  "events": [
   {
+   "t": "Winter Groups Begin",
+   "start": "2027-01-03",
+   "d": "2027-01-03",
+   "until": "2027-01-03T23:59:59-06:00",
+   "lab": "Sun, Jan 3",
+   "long": "Sunday, January 3",
+   "cat": "church",
+   "who": "Whole Church",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null,
+   "link": "https://ravenswood.church/groups/",
+   "btn": "Find a Group"
+  },
+  {
    "t": "Youth Fundraiser (Hot Chocolate)",
    "start": "2027-01-03",
    "d": "2027-01-03",
@@ -9,21 +26,6 @@
    "long": "Sunday, January 3",
    "cat": "youth",
    "who": "Ravenswood Youth",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Vision Sunday",
-   "start": "2027-01-03",
-   "d": "2027-01-03",
-   "until": "2027-01-03T23:59:59-06:00",
-   "lab": "Sun, Jan 3",
-   "long": "Sunday, January 3",
-   "cat": "church",
-   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
@@ -46,7 +48,7 @@
    "alt": null
   },
   {
-   "t": "Winter Groups Begin",
+   "t": "Vision Sunday",
    "start": "2027-01-03",
    "d": "2027-01-03",
    "until": "2027-01-03T23:59:59-06:00",
@@ -58,9 +60,7 @@
    "desc": "",
    "loc": "",
    "img": null,
-   "alt": null,
-   "link": "https://ravenswood.church/groups/",
-   "btn": "Find a Group"
+   "alt": null
   },
   {
    "t": "READY: How Christianity Confronts the Religions of the World (Jan 3, May 2)",
@@ -183,21 +183,6 @@
    "alt": null
   },
   {
-   "t": "Youth Fundraiser (Hot Chocolate)",
-   "start": "2027-02-07",
-   "d": "2027-02-07",
-   "until": "2027-02-07T23:59:59-06:00",
-   "lab": "Sun, Feb 7",
-   "long": "Sunday, February 7",
-   "cat": "youth",
-   "who": "Ravenswood Youth",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Missions Sunday with Dr. Tim Sisk",
    "start": "2027-02-07",
    "d": "2027-02-07",
@@ -221,6 +206,21 @@
    "long": "Sunday, February 7",
    "cat": "kids",
    "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Youth Fundraiser (Hot Chocolate)",
+   "start": "2027-02-07",
+   "d": "2027-02-07",
+   "until": "2027-02-07T23:59:59-06:00",
+   "lab": "Sun, Feb 7",
+   "long": "Sunday, February 7",
+   "cat": "youth",
+   "who": "Ravenswood Youth",
    "about": "",
    "desc": "",
    "loc": "",
@@ -258,6 +258,21 @@
    "alt": null
   },
   {
+   "t": "Kids Church",
+   "start": "2027-02-21",
+   "d": "2027-02-21",
+   "until": "2027-02-21T23:59:59-06:00",
+   "lab": "Sun, Feb 21",
+   "long": "Sunday, February 21",
+   "cat": "kids",
+   "who": "Ravenswood Kids",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Serve Sunday",
    "start": "2027-02-21",
    "d": "2027-02-21",
@@ -281,21 +296,6 @@
    "long": "Sunday, February 21",
    "cat": "church",
    "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Kids Church",
-   "start": "2027-02-21",
-   "d": "2027-02-21",
-   "until": "2027-02-21T23:59:59-06:00",
-   "lab": "Sun, Feb 21",
-   "long": "Sunday, February 21",
-   "cat": "kids",
-   "who": "Ravenswood Kids",
    "about": "",
    "desc": "",
    "loc": "",
@@ -470,6 +470,21 @@
    "alt": null
   },
   {
+   "t": "Singles Easter Lunch",
+   "start": "2027-03-28",
+   "d": "2027-03-28",
+   "until": "2027-03-28T23:59:59-05:00",
+   "lab": "Sun, Mar 28",
+   "long": "Sunday, March 28",
+   "cat": "singles",
+   "who": "Ravenswood Singles",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Kids Church/Easter Egg Hunt",
    "start": "2027-03-28",
    "d": "2027-03-28",
@@ -493,21 +508,6 @@
    "long": "Sunday, March 28",
    "cat": "church",
    "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "Singles Easter Lunch",
-   "start": "2027-03-28",
-   "d": "2027-03-28",
-   "until": "2027-03-28T23:59:59-05:00",
-   "lab": "Sun, Mar 28",
-   "long": "Sunday, March 28",
-   "cat": "singles",
-   "who": "Ravenswood Singles",
    "about": "",
    "desc": "",
    "loc": "",
@@ -560,21 +560,6 @@
    "alt": null
   },
   {
-   "t": "Lord's Supper",
-   "start": "2027-04-11",
-   "d": "2027-04-11",
-   "until": "2027-04-11T23:59:59-05:00",
-   "lab": "Sun, Apr 11",
-   "long": "Sunday, April 11",
-   "cat": "church",
-   "who": "Whole Church",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "Youth Fundraiser (Pizza)",
    "start": "2027-04-11",
    "d": "2027-04-11",
@@ -583,6 +568,21 @@
    "long": "Sunday, April 11",
    "cat": "youth",
    "who": "Ravenswood Youth",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
+   "t": "Lord's Supper",
+   "start": "2027-04-11",
+   "d": "2027-04-11",
+   "until": "2027-04-11T23:59:59-05:00",
+   "lab": "Sun, Apr 11",
+   "long": "Sunday, April 11",
+   "cat": "church",
+   "who": "Whole Church",
    "about": "",
    "desc": "",
    "loc": "",
