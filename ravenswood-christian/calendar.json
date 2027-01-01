@@ -16,21 +16,6 @@
    "alt": "Christmas Vacation (School Closed) graphic"
   },
   {
-   "t": "Report Card Pick-Up & PTM",
-   "start": "2026-12-31T15:00:00-06:00",
-   "d": "2026-12-31",
-   "until": "2026-12-31T15:30:00-06:00",
-   "lab": "Thu, Dec 31 · 3 to 4 PM",
-   "long": "Thursday, December 31, 3 to 4 PM",
-   "cat": "academics",
-   "who": "Academics",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
    "t": "New Year's Day",
    "start": "2027-01-01",
    "d": "2027-01-01",
@@ -361,6 +346,21 @@
    "alt": null
   },
   {
+   "t": "End of the Year Celebration at 11:30 AM",
+   "start": "2027-05-28",
+   "d": "2027-05-28",
+   "until": "2027-05-28T12:00:00-05:00",
+   "lab": "Fri, May 28",
+   "long": "Friday, May 28",
+   "cat": "events",
+   "who": "School Events",
+   "about": "",
+   "desc": "",
+   "loc": "",
+   "img": null,
+   "alt": null
+  },
+  {
    "t": "Last Day of School for 2026-2027 School Year",
    "start": "2027-05-28",
    "d": "2027-05-28",
@@ -380,21 +380,6 @@
    "start": "2027-05-28",
    "d": "2027-05-28",
    "until": "2027-05-28T10:30:00-05:00",
-   "lab": "Fri, May 28",
-   "long": "Friday, May 28",
-   "cat": "events",
-   "who": "School Events",
-   "about": "",
-   "desc": "",
-   "loc": "",
-   "img": null,
-   "alt": null
-  },
-  {
-   "t": "End of the Year Celebration at 11:30 AM",
-   "start": "2027-05-28",
-   "d": "2027-05-28",
-   "until": "2027-05-28T12:00:00-05:00",
    "lab": "Fri, May 28",
    "long": "Friday, May 28",
    "cat": "events",
